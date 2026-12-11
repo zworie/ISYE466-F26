@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Midterm preparation guide – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="ISYE466-566_Midterm_Prep_Guide.pdf" download>PDF</a> <a class="pill" href="ISYE466-566_Midterm_Prep_Guide.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="isye-466566-midterm-preparation-guide-fall-2026">ISYE 466/566 · Midterm Preparation Guide · Fall 2026</h1>
+<p><strong>When and where:</strong> Wednesday, October 14, in class, EB 211. 60 minutes, 100 points.</p>
+<p><strong>Scope:</strong> Chopra Chapters 1–4. Demand forecasting and Chapter 5 are not covered.</p>
+<p><strong>Materials:</strong> open book.</p>
+<p><strong>AI:</strong> allowed only for building the Problem 2 model. Every written answer must be your own.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 27%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Problem</th>
+<th style="text-align: left;">What it is</th>
+<th style="text-align: center;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Case study of a real company, with three short essay questions</td>
+<td style="text-align: center;">45</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Network design: build and solve a capacitated plant location model, then two variants</td>
+<td style="text-align: center;">55</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>This guide was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<p><strong>Public edition.</strong> The exams, the practice exams and their answer keys were distributed to enrolled students and are not part of this public edition. The homework, the lecture notes and the lab notebooks provide practice on the same material.</p>
+<hr />
+<h2 id="problem-1-case-study">Problem 1: case study</h2>
+<p>Three questions, one per topic:</p>
+<ul>
+<li><strong>Implied demand uncertainty (Ch. 2).</strong> Customer needs and how each raises or lowers implied uncertainty. The needs are quantity per purchase, response time, variety, service level, price and rate of innovation. Know how <em>implied</em> demand uncertainty differs from plain demand uncertainty.</li>
+<li><strong>Strategic fit (Ch. 2).</strong> The efficiency–responsiveness spectrum and the zone of strategic fit. One firm can sit at different points for different product groups.</li>
+<li><strong>Distribution network design (Ch. 4).</strong> Chopra describes three designs:
+<ul>
+<li>retail storage with customer pickup;</li>
+<li>distributor storage with package carrier delivery;</li>
+<li>manufacturer storage with direct shipping.</li>
+</ul>
+Know how cost and service change as inventory moves closer to the customer.</li>
+</ul>
+<p>Support every answer with facts from the case.</p>
+<h2 id="problem-2-network-design">Problem 2: network design</h2>
+<p>You must be able to <strong>build and solve the capacitated plant location model yourself, in Excel with Solver or in AMPL on Colab</strong>, starting from a data table:</p>
+<p><span class="math display">\[\min \sum_i f_i y_i + \sum_{i,j} c_{ij}x_{ij} \quad \text{s.t.} \quad \sum_i x_{ij} = D_j, \;\; \sum_j x_{ij} \le K_i y_i, \;\; y_i \in \{0,1\}, \;\; x_{ij} \ge 0.\]</span></p>
+<p>Expect a baseline and two variants drawn from the SunOil exercises:</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>SunOil exercise</th>
+<th>Variant</th>
+<th>How it changes the model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>One plant per region</td>
+<td>Add a constraint limiting the number of plants opened in each region</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Change in a fixed cost</td>
+<td>New <span class="math inline">\(f_i\)</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Demand growth</td>
+<td>New <span class="math inline">\(D_j\)</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>A plant required in a given location</td>
+<td>Fix <span class="math inline">\(y_i = 1\)</span> for that site</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Cost shock (e.g., tariff or labor cost)</td>
+<td>Higher <span class="math inline">\(c_{ij}\)</span> on the affected lanes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Single sourcing</td>
+<td>Binary <span class="math inline">\(z_{ij}\)</span> with <span class="math inline">\(\sum_i z_{ij} = 1\)</span> and <span class="math inline">\(x_{ij} = D_j z_{ij}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>For each variant, report the new solution and its cost, and explain <em>why</em> the network changed: which site opened or closed, which zones moved, and which capacity is full.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

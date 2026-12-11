@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Chapter 11 at a glance – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="ch11-concept-map-handout.pdf" download>PDF</a> <a class="pill" href="ch11-concept-map-handout.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="chapter-11-at-a-glance-safety-inventory">Chapter 11 at a Glance: Safety Inventory</h1>
+<p><em>ISYE 466/566 · Analysis and Design of Supply Chain Systems · Handout · S22</em></p>
+<blockquote>
+<p><strong>Learning objective.</strong> Relate each concept and model in Chopra Ch. 11 to the single trade-off that underlies the chapter, product availability against holding cost under uncertainty, and identify the depth at which each is expected.</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Ch. 11, Learning Objectives 11.1–11.8.</p>
+<p><strong>AI use.</strong> Permitted without restriction.</p>
+</blockquote>
+<p><em>This handout was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="the-logic-of-the-chapter">1. The logic of the chapter</h2>
+<p><img src="ch11-concept-map.svg" alt="Chapter 11 concept map" /></p>
+<p>Safety inventory is the stock carried beyond expected lead-time demand, ss = ROP − D·L, and more of it buys availability at the price of holding cost (LO 11.1). Four factors set how much is needed (LO 11.2): the availability target, demand uncertainty, supply uncertainty, and the replenishment policy. The availability target is expressed as a cycle service level or a fill rate, each with a model that converts it into a safety inventory (LO 11.3). Supply uncertainty enters through a variable lead time (LO 11.4), and periodic review lengthens the period of exposure from L to T + L (LO 11.6). Demand uncertainty is the factor most open to redesign: aggregation lowers the uncertainty itself (LO 11.5). Multiechelon coordination (LO 11.7) and the managerial levers (LO 11.8) close the chapter. Orange boxes mark the four factors, blue boxes the core models, white boxes supporting results, and the green box the levers.</p>
+<h2 id="concepts-and-models-what-each-answers-and-at-what-depth">2. Concepts and models: what each answers, and at what depth</h2>
+<p><strong>Depth key.</strong> <em>Compute</em>: set up and solve a numerical problem. <em>Explain</em>: state the result, its direction, and its reason. <em>Recognize</em>: know the term and what it addresses.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>LO</th>
+<th>Concept or model</th>
+<th>Question it answers</th>
+<th>Depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11.1</td>
+<td>Safety inventory, ROP</td>
+<td>How much stock is held beyond expected lead-time demand, and what does it buy?</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>11.2</td>
+<td>CSL vs. fill rate</td>
+<td>What is the difference between the fraction of cycles without a stockout and the fraction of demand filled?</td>
+<td>Explain</td>
+</tr>
+<tr>
+<td>11.2</td>
+<td>Continuous vs. periodic review</td>
+<td>When is an order placed, and for how much, under each policy?</td>
+<td>Explain</td>
+</tr>
+<tr>
+<td>11.3</td>
+<td>CSL model</td>
+<td>What CSL does a given ROP deliver, and what ss does a target CSL require?</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>11.3</td>
+<td>Fill rate (ESC)</td>
+<td>What fill rate does a given ss deliver, and what ss does a target fill rate require?</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>11.3</td>
+<td>Lumpiness and seasonality</td>
+<td>How should ss be adjusted for large customer orders and seasonal demand?</td>
+<td>Explain</td>
+</tr>
+<tr>
+<td>11.4</td>
+<td>Uncertain lead time</td>
+<td>How much does lead-time variability add to the required ss?</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>11.5</td>
+<td>Aggregation, square-root law</td>
+<td>How much ss is saved by pooling demand, and how does correlation change the saving?</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>11.5</td>
+<td>Trade-offs of centralization</td>
+<td>What does physical centralization cost in response time and transportation?</td>
+<td>Explain</td>
+</tr>
+<tr>
+<td>11.5</td>
+<td>Information centralization, specialization, substitution, commonality, postponement</td>
+<td>How can demand be pooled without consolidating every warehouse?</td>
+<td>Explain</td>
+</tr>
+<tr>
+<td>11.6</td>
+<td>Periodic review</td>
+<td>What ss and order-up-to level does a review interval T require?</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>11.7</td>
+<td>Echelon inventory</td>
+<td>Why should stages set safety inventory jointly?</td>
+<td>Recognize</td>
+</tr>
+<tr>
+<td>11.8</td>
+<td>Managerial levers</td>
+<td>Which lever addresses which driver of safety inventory?</td>
+<td>Explain</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="directional-checks">3. Directional checks</h2>
+<p>Each statement follows from the models above. Figures in parentheses are from the Chopra companion spreadsheets for the example named.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>If …</th>
+<th>then …</th>
+<th>because …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the lead time quadruples (no lead-time variability)</td>
+<td>safety inventory doubles</td>
+<td>ss ∝ √L</td>
+</tr>
+<tr>
+<td>the standard deviation of demand doubles</td>
+<td>safety inventory doubles</td>
+<td>ss ∝ σ<sub>D</sub></td>
+</tr>
+<tr>
+<td>the target CSL rises from 0.90 to 0.95</td>
+<td>safety inventory rises about 28%</td>
+<td>the normal quantile rises from 1.28 to 1.64</td>
+</tr>
+<tr>
+<td>the lot size doubles with ss unchanged</td>
+<td>the fill rate rises</td>
+<td>the expected shortage per cycle is spread over more units</td>
+</tr>
+<tr>
+<td>lead-time SD rises from 0 to 7 days (Ex. 11-7)</td>
+<td>safety inventory rises from about 1,695 to about 22,491 units</td>
+<td>the D²s<sub>L</sub>² term dominates σ<sub>L</sub></td>
+</tr>
+<tr>
+<td>four independent, identical outlets are served from one stock (Ex. 11-8)</td>
+<td>total safety inventory halves (36.2 → 18.1)</td>
+<td>ss falls by √k</td>
+</tr>
+<tr>
+<td>demand at the outlets is perfectly positively correlated</td>
+<td>aggregation saves nothing</td>
+<td>σ<sub>C</sub> equals the sum of the σ<sub>i</sub></td>
+</tr>
+<tr>
+<td>a high-cv item (cv = 2) and a low-cv item (cv = 0.1) are each centralized (Ex. 11-10)</td>
+<td>the high-cv item saves far more per unit sold (3.1% vs. 0.15% of product cost)</td>
+<td>savings rise with the coefficient of variation</td>
+</tr>
+<tr>
+<td>a component is shared by nine products instead of one (Ex. 11-11)</td>
+<td>its safety inventory falls by a factor of 3</td>
+<td>ss falls by √9; each added product saves less</td>
+</tr>
+<tr>
+<td>100 paint colors are mixed at the store from one base (Ex. 11-12)</td>
+<td>safety inventory falls tenfold</td>
+<td>ss falls by √100</td>
+</tr>
+<tr>
+<td>a 4-week periodic review replaces continuous review, L = 2 weeks (Ex. 11-13)</td>
+<td>safety inventory rises from 906 to 1,570 units</td>
+<td>exposure lengthens from √L to √(T+L)</td>
+</tr>
+<tr>
+<td>customer orders arrive in large lots</td>
+<td>safety inventory rises by half the average order size</td>
+<td>demand within a cycle is lumpy</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="worked-examples-used-in-class">4. Worked examples used in class</h2>
+<p>All are Chopra (8th ed.) examples; companion spreadsheets are in the Chapter 11 example files.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Example</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11-1, 11-2</td>
+<td>Safety inventory and CSL given a reorder point</td>
+</tr>
+<tr>
+<td>11-3</td>
+<td>Safety inventory given a target CSL</td>
+</tr>
+<tr>
+<td>11-4, 11-5</td>
+<td>Fill rate given ss; ss given a target fill rate (Goal Seek)</td>
+</tr>
+<tr>
+<td>11-6</td>
+<td>Reducing lead time and forecast error</td>
+</tr>
+<tr>
+<td>11-7</td>
+<td>Lead-time uncertainty</td>
+</tr>
+<tr>
+<td>11-8, 11-9</td>
+<td>Value of aggregation; trade-offs of physical centralization</td>
+</tr>
+<tr>
+<td>11-10</td>
+<td>Coefficient of variation and the value of aggregation (Home Depot)</td>
+</tr>
+<tr>
+<td>11-11</td>
+<td>Component commonality</td>
+</tr>
+<tr>
+<td>11-12</td>
+<td>Postponement (paint)</td>
+</tr>
+<tr>
+<td>11-13</td>
+<td>Periodic review</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

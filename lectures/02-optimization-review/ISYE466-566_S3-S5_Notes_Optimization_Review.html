@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Week 2: Optimization review – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../../index.html">Home</a></li><li><a href="../../weeks.html" aria-current="page">Weeks</a></li><li><a href="../../homework.html">Homework</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../../weeks.html">← Weeks</a><span class="dl"><a class="pill" href="ISYE466-566_S3-S5_Notes_Optimization_Review.pdf" download>PDF</a> <a class="pill" href="ISYE466-566_S3-S5_Notes_Optimization_Review.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="isye-466566-analysis-and-design-of-supply-chain-systems-lecture-notes">ISYE 466/566: Analysis and Design of Supply Chain Systems — Lecture Notes</h1>
+<h2 id="review-of-optimization-modeling-and-the-linear-programming-solver">Review of Optimization Modeling and the Linear-Programming Solver</h2>
+<p><strong>Northern Illinois University — Department of Industrial &amp; Systems Engineering</strong> | Fall 2026</p>
+<p><strong>Instructor:</strong> Dr. Ziteng Wang | <strong>Reading:</strong> none — these notes are the reading. | <strong>Companion:</strong> <code>ISYE466-566_S5_Lab_AMPL_Solving_Sensitivity.ipynb</code></p>
+<p><strong>Learning objective.</strong> Translate a supply-chain decision into a linear optimization model, solve it in Google Colab with AMPL, and read the full solver output — plan, binding constraints, shadow prices, reduced costs, and the ranges over which each holds — to answer a management question the plan alone cannot answer.</p>
+<p><strong>Where this maps in the course.</strong> These two sessions are a toolkit review, not a Chopra chapter. The five model families return throughout the term: capacity and product mix in aggregate planning (Chopra 7–8), least-cost input blends in sourcing (Chapter 14), workforce covering in aggregate planning (Chapter 7), the multi-period production–inventory plan in aggregate planning and sales-and-operations planning (Chapters 7–8), and the transportation model in network design and transportation (Chapters 4 and 13).</p>
+<p><em>These notes were prepared with the assistance of Claude (Anthropic). The five worked problems are original, instructor-constructed examples written in a supply-chain style; they are not drawn from Chopra. The instructor is responsible for all content and any errors. Every reported figure was computed with a solver, not asserted.</em></p>
+<hr />
+<h2 id="why-a-supply-chain-course-reviews-linear-optimization">1 Why a Supply-Chain Course Reviews Linear Optimization</h2>
+<p>Supply-chain design is a sequence of decisions made under scarce capacity: how much to make and when, where to source inputs, how to staff a facility, how much inventory to carry across a season, and how to move product through a distribution network. Each of these is a decision about <em>how much</em> of several competing activities to choose, subject to limits, at least cost or greatest margin. That is exactly the shape of a <strong>linear optimization model</strong> — a <em>linear program</em>, or LP — and it is why the analytical spine of this course is optimization before it is anything else.</p>
+<p>A model is an LP when three conditions hold: the objective is a weighted sum of the decision variables; every constraint is a weighted sum of the decision variables compared to a number by <span class="math inline">\(\le\)</span>, <span class="math inline">\(=\)</span>, or <span class="math inline">\(\ge\)</span>; and the variables can take any value in a continuous range. That is a narrow definition, and three properties justify beginning there.</p>
+<p><strong>Linear models scale to a real network.</strong> A modern solver handles a linear program with hundreds of thousands of variables in seconds, without tuning. The distribution-network and aggregate-planning models later in this course are large, and it is the linear structure that keeps them solvable.</p>
+<p><strong>Linear models report more than the answer.</strong> The second half of these notes covers the sensitivity report: what one more unit of capacity is worth, which constraint is holding the plan back, how far a cost can drift before the plan changes. That report is a by-product of the linear structure, and to a supply-chain manager deciding whether to authorize overtime, accept a rush order, or expand a facility, it is often worth more than the plan itself.</p>
+<p><strong>Linearity is the vocabulary the rest of the course is built on.</strong> Network-design models with facility-open decisions (Chapter 4–5) are linear models with some variables restricted to whole numbers; the transportation and aggregate-planning models are linear directly.</p>
+<p>This review assumes you have seen linear programming in prior operations-research coursework. It moves quickly through formulation and spends its weight on reading solver output, because that is the skill the rest of the semester leans on.</p>
+<hr />
+<h2 id="formulation-in-three-questions">2 Formulation in Three Questions</h2>
+<p>The mathematics of formulation is arithmetic; the difficulty is the translation from a paragraph a planner wrote to a model a solver can read. Three questions, asked in this order, on every problem:</p>
+<blockquote>
+<p><strong>1. What do I get to choose?</strong> → decision variables <strong>2. What am I trying to make large or small?</strong> → objective function <strong>3. What is off limits?</strong> → constraints</p>
+</blockquote>
+<p><strong>Variables are defined in words before they appear in mathematics.</strong> A complete definition names three things — the quantity, the time period, and the unit of measure:</p>
+<blockquote>
+<p><span class="math inline">\(x_1\)</span> = units of the mounting bracket produced <strong>next week</strong>, in <strong>units</strong></p>
+</blockquote>
+<p>A missing part corrupts the constraints in a way that is nearly impossible to locate later, and an undefined variable is the most reliable place to catch an AI-generated formulation: asked to model a staffing problem, an AI tool will produce <span class="math inline">\(x_i\)</span> without ever saying whether it counts <em>people working shift <span class="math inline">\(i\)</span></em> or <em>shifts worked by person <span class="math inline">\(i\)</span></em> — different models with different answers.</p>
+<p><strong>Units constrain the constraints.</strong> Every term inside one constraint carries the same unit. If the left side accumulates hours, the right side is hours; dollars cannot be added to pounds. Checking units takes thirty seconds and catches a large fraction of all formulation errors.</p>
+<p><strong>Decision variable versus parameter.</strong> A quantity that can be looked up, requested from someone, or read from a spreadsheet is a <em>parameter</em>, known before the solver runs. A quantity that exists only after somebody decides is a <em>decision variable</em>, unknown until the solver runs. This distinction causes the most trouble under time pressure.</p>
+<h3 id="notation-briefly">2.1 Notation, briefly</h3>
+<p>Two products can be called <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>; forty cannot. Write <span class="math inline">\(x_j\)</span> for <span class="math inline">\(j \in P\)</span>, where the subscript <span class="math inline">\(j\)</span> is an <strong>index</strong> — a label — and <span class="math inline">\(P\)</span> is the <strong>index set</strong> it runs over. Summation is shorthand for addition over the set:</p>
+<p><span class="math display">\[\sum_{j \in P} c_j x_j \;=\; c_1 x_1 + c_2 x_2 + \cdots\]</span></p>
+<p>If <span class="math inline">\(c_j\)</span> is the margin per unit of product <span class="math inline">\(j\)</span> and <span class="math inline">\(x_j\)</span> the quantity produced, the sum is total margin. A constraint written with one index summed away and one left <strong>free</strong> is not one constraint but one copy per value of the free index:</p>
+<p><span class="math display">\[\sum_{j \in J} x_{ij} \le s_i \qquad \text{for all } i \in I\]</span></p>
+<p>is one capacity constraint <em>per plant <span class="math inline">\(i\)</span></em>. Reading that correctly — “for each plant, total shipped out is at most its supply” — is most of what reading a formulation means.</p>
+<h3 id="what-linear-assumes">2.2 What “linear” assumes</h3>
+<p>Four assumptions, each of which fails somewhere; naming which one broke is how a model that produced an unacceptable plan gets diagnosed. <strong>Proportionality</strong>: doubling a decision doubles its contribution — fails under quantity discounts, learning curves, and fixed setup costs. <strong>Additivity</strong>: contributions add with no interaction — fails in sequence-dependent changeovers. <strong>Divisibility</strong>: fractional answers are meaningful — fine for pounds of an input, not for 2.4 warehouses or 22.33 workers. <strong>Certainty</strong>: every parameter is known — margins, yields, and demands are estimates. A failed assumption is not a reason to abandon the LP; it is a reason to state the assumption, solve the model, and say in which direction reality bends the answer.</p>
+<hr />
+<h2 id="five-supply-chain-model-families">3 Five Supply-Chain Model Families</h2>
+<p>The rest of these notes is five worked models. They are five recurring <em>shapes</em>; once the shapes are familiar, most supply-chain problems declare which one they are within a paragraph. Each is built below with data, and every reported figure was computed.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Family</th>
+<th>The decision</th>
+<th>The signature constraint</th>
+<th>Returns in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Resource allocation / product mix</td>
+<td>How much of each product to make</td>
+<td><span class="math inline">\(\le\)</span> on a shared resource</td>
+<td>Aggregate planning (Ch 7–8)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Blending / sourcing</td>
+<td>What proportions to combine inputs in</td>
+<td>Composition spec, plus a batch total</td>
+<td>Sourcing (Ch 14)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Covering</td>
+<td>How many of a resource to schedule</td>
+<td><span class="math inline">\(\ge\)</span> on a requirement, with overlap</td>
+<td>Aggregate planning (Ch 7)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Multi-period planning</td>
+<td>How much to do in each period</td>
+<td>An <span class="math inline">\(=\)</span> balance linking period to period</td>
+<td>Aggregate planning / S&amp;OP (Ch 7–8)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Transportation</td>
+<td>How much to move between locations</td>
+<td>Supply out, demand in, on two indices</td>
+<td>Network design, transportation (Ch 4, 13)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="model-1-resource-allocation-what-should-the-supplier-make">3.1 Model 1 — Resource Allocation: What Should the Supplier Make?</h3>
+<p><strong>The situation.</strong> Kishwaukee Fabrication is a contract metal shop and a Tier-1 supplier to several OEMs. It makes three products — a <strong>mounting bracket</strong>, a <strong>pump housing</strong>, and a <strong>drive frame</strong> — each of which passes through machining, welding, and inspection in different proportions. Capacity is fixed for the coming week; the shop cannot hire a welder by Tuesday. One OEM holds a standing agreement for at least 120 brackets a week. The plant manager wants next week’s most profitable schedule. This is the supply side of an aggregate-planning problem, at one facility over one period.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Product</th>
+<th>Contribution margin</th>
+<th>Machining (h/unit)</th>
+<th>Welding (h/unit)</th>
+<th>Inspection (h/unit)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mounting bracket</td>
+<td>$20</td>
+<td>0.5</td>
+<td>0.2</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Pump housing</td>
+<td>$42</td>
+<td>0.8</td>
+<td>0.6</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Drive frame</td>
+<td>$90</td>
+<td>2.0</td>
+<td>1.0</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>Available this week</strong></td>
+<td></td>
+<td><strong>340 h</strong></td>
+<td><strong>190 h</strong></td>
+<td><strong>80 h</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisions.</strong> <span class="math inline">\(x_1, x_2, x_3\)</span> = units of bracket, housing, and frame produced next week.</p>
+<p><strong>Objective.</strong> Total contribution margin per week: <span class="math inline">\(\max\; 20x_1 + 42x_2 + 90x_3\)</span>.</p>
+<p><strong>Constraints.</strong> One per department — hours consumed cannot exceed hours available — plus the contract floor:</p>
+<p><span class="math display">\[
+\begin{aligned}
+0.5x_1 + 0.8x_2 + 2.0x_3 &amp;\le 340 &amp;&amp;\text{(machining, h)}\\
+0.2x_1 + 0.6x_2 + 1.0x_3 &amp;\le 190 &amp;&amp;\text{(welding, h)}\\
+0.1x_1 + 0.2x_2 + 0.5x_3 &amp;\le 80 &amp;&amp;\text{(inspection, h)}\\
+x_1 &amp;\ge 120 &amp;&amp;\text{(OEM contract, units)}\\
+x_1,\, x_2,\, x_3 &amp;\ge 0
+\end{aligned}
+\]</span></p>
+<p><strong>In general form</strong>, with products <span class="math inline">\(P\)</span> and resources <span class="math inline">\(R\)</span>, margin <span class="math inline">\(c_j\)</span>, usage <span class="math inline">\(a_{rj}\)</span>, and availability <span class="math inline">\(b_r\)</span>:</p>
+<p><span class="math display">\[\max \sum_{j \in P} c_j x_j \quad \text{s.t.} \quad \sum_{j \in P} a_{rj} x_j \le b_r \;\; \forall r \in R, \qquad x_j \ge 0 \;\; \forall j \in P.\]</span></p>
+<p>Three products and three resources, or three hundred: the formulation does not change.</p>
+<p><strong>The answer</strong> (computed): make <strong>200</strong> brackets, <strong>150</strong> housings, and <strong>60</strong> frames, for <strong>$15,700</strong> a week.</p>
+<p><strong>Margin per unit is the wrong ranking.</strong> The optimal plan is not “make the highest-margin product.” Drive frames earn $90 each, four and a half times a bracket, yet the model makes only 60 of them. Per <em>inspection hour</em> — the scarcest resource in the shop — a frame returns $180 and a bracket $200. No amount of experience makes the correct ranking obvious when three resources compete at once, which is the argument for the method.</p>
+<hr />
+<h3 id="model-2-blending-sourcing-what-inputs-in-what-proportion-at-least-cost">3.2 Model 2 — Blending / Sourcing: What Inputs, in What Proportion, at Least Cost?</h3>
+<p><strong>The situation.</strong> Prairie Alloy Works pours a 1,000-pound batch of bearing bronze. Its procurement group can charge the furnace from four inputs: two grades of purchased scrap, and pure copper and pure tin ingot to trim the chemistry. The finished batch must analyze between 86% and 89% copper and at least 9% tin. Scrap is cheap and variable in composition; ingot is expensive and exact. The question — least-cost input mix that meets a specification — is a <strong>sourcing</strong> decision, and blending is its canonical model.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Cost ($/lb)</th>
+<th>Copper</th>
+<th>Tin</th>
+<th>Available (lb)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copper scrap</td>
+<td>2.90</td>
+<td>92%</td>
+<td>5%</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Bronze scrap</td>
+<td>2.40</td>
+<td>84%</td>
+<td>10%</td>
+<td>700</td>
+</tr>
+<tr>
+<td>Pure copper</td>
+<td>4.10</td>
+<td>100%</td>
+<td>0%</td>
+<td>unlimited</td>
+</tr>
+<tr>
+<td>Pure tin</td>
+<td>9.50</td>
+<td>0%</td>
+<td>100%</td>
+<td>unlimited</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisions.</strong> <span class="math inline">\(x_j\)</span> = pounds of input <span class="math inline">\(j\)</span> charged into this batch.</p>
+<p><strong>Objective.</strong> Total charge cost: <span class="math inline">\(\min\; 2.90x_1 + 2.40x_2 + 4.10x_3 + 9.50x_4\)</span>.</p>
+<p><strong>Constraints.</strong> A blending model always carries a <strong>batch-size</strong> constraint, and it is an <em>equality</em> — the batch is exactly 1,000 pounds. Then the <strong>composition</strong> constraints; 86% of a 1,000-pound batch is 860 pounds of copper:</p>
+<p><span class="math display">\[
+\begin{aligned}
+x_1 + x_2 + x_3 + x_4 &amp;= 1000 &amp;&amp;\text{(batch, lb)}\\
+0.92x_1 + 0.84x_2 + 1.00x_3 &amp;\ge 860 &amp;&amp;\text{(copper} \ge 86\%\text{, lb)}\\
+0.92x_1 + 0.84x_2 + 1.00x_3 &amp;\le 890 &amp;&amp;\text{(copper} \le 89\%\text{, lb)}\\
+0.05x_1 + 0.10x_2 + 1.00x_4 &amp;\ge 90 &amp;&amp;\text{(tin} \ge 9\%\text{, lb)}\\
+x_1 \le 600,\quad x_2 &amp;\le 700 &amp;&amp;\text{(scrap availability, lb)}\\
+x_1,\, x_2,\, x_3,\, x_4 &amp;\ge 0
+\end{aligned}
+\]</span></p>
+<p><strong>Write the ratio first, then clear it.</strong> A specification is naturally a <em>ratio</em> — “copper is at least 86% of the batch” is <span class="math inline">\((0.92x_1 + 0.84x_2 + 1.00x_3)/(x_1+x_2+x_3+x_4) \ge 0.86\)</span> — and a ratio of variables is <strong>not linear</strong>. Multiplying through by the (positive) denominator makes it linear. Here the batch is fixed at 1,000, so the right side is simply 860 and the step is invisible; when the batch size is itself a decision, the denominator must be cleared explicitly. AI-drafted blending models fail here more often than anywhere else, comparing a pound count to a percentage.</p>
+<p><strong>The answer</strong> (computed): <strong>320.0 lb</strong> copper scrap, <strong>673.3 lb</strong> bronze scrap, <strong>0 lb</strong> pure copper, <strong>6.7 lb</strong> pure tin, at <strong>$2,607.33</strong>. The plan buys no pure copper at all — §6.2 explains at what price it would.</p>
+<hr />
+<h3 id="model-3-covering-how-many-associates-starting-when">3.3 Model 3 — Covering: How Many Associates, Starting When?</h3>
+<p><strong>The situation.</strong> A regional distribution center runs its inbound dock around the clock. Staffing requirements vary sharply by time of day; dock associates work eight-hour shifts — two consecutive four-hour blocks — starting at one of six times. Because the day wraps, the crew starting at 2:00 a.m. covers the 2:00–6:00 a.m. and 6:00–10:00 a.m. blocks. Night shifts carry a pay differential. The operations manager wants the cheapest weekly staffing plan that never leaves the dock short. This is workforce planning, the labor half of aggregate planning.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Block</th>
+<th>Hours</th>
+<th>Associates required</th>
+<th>Weekly cost per associate starting here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6 a.m. – 10 a.m.</td>
+<td>8</td>
+<td>$160</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10 a.m. – 2 p.m.</td>
+<td>12</td>
+<td>$160</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2 p.m. – 6 p.m.</td>
+<td>15</td>
+<td>$170</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6 p.m. – 10 p.m.</td>
+<td>10</td>
+<td>$185</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10 p.m. – 2 a.m.</td>
+<td>6</td>
+<td>$200</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2 a.m. – 6 a.m.</td>
+<td>4</td>
+<td>$200</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisions.</strong> The natural choice — “how many people are on the dock during block <span class="math inline">\(j\)</span>” — is a <em>consequence</em>, not a choice: the manager schedules <strong>shift starts</strong>, and presence follows. So <span class="math inline">\(s_k\)</span> = number of associates whose shift <strong>starts</strong> at block <span class="math inline">\(k\)</span>, for <span class="math inline">\(k = 1, \dots, 6\)</span>.</p>
+<p><strong>Objective.</strong> Weekly labor cost: <span class="math inline">\(\min \sum_{k=1}^{6} w_k s_k\)</span>, with <span class="math inline">\(w = (160, 160, 170, 185, 200, 200)\)</span>.</p>
+<p><strong>Constraints.</strong> Block <span class="math inline">\(j\)</span> is staffed by the crew that started at block <span class="math inline">\(j\)</span> and the crew that started at block <span class="math inline">\(j-1\)</span> and is still there. The requirement is a floor, so the sense is <span class="math inline">\(\ge\)</span>, and the day wraps (<span class="math inline">\(s_0 \equiv s_6\)</span>):</p>
+<p><span class="math display">\[s_{j-1} + s_j \ge r_j \qquad \text{for } j = 1, \dots, 6, \quad s_0 \equiv s_6.\]</span></p>
+<p><strong>The signature of this family is the overlap.</strong> In an allocation model each constraint owns a distinct resource; in a covering model the same decision appears in several constraints, because one hire covers more than one period. Hiring for the 2 p.m. peak also staffs the 6 p.m. block, so the peak and evening requirements are not two separate hiring decisions.</p>
+<p><strong>The answer</strong> (computed): <strong>8, 7, 8, 2, 4, 0</strong> associates starting at blocks 1–6; <strong>29</strong> associates, <strong>$4,930</strong> a week. Five blocks are covered exactly; block 2 is staffed 15 against a requirement of 12, because the eight associates needed at 6 a.m. are still on the clock at 10 a.m. The overcoverage is structural, not an oversight. Here every value came out whole, which is luck — change the requirements and the same model could report 22.33 associates, and rounding a covering plan up is always feasible but frequently not optimal.</p>
+<hr />
+<h3 id="model-4-multi-period-planning-how-much-and-when">3.4 Model 4 — Multi-Period Planning: How Much, and When?</h3>
+<p><strong>The situation.</strong> A consumer-goods plant builds one product against a seasonal demand forecast for the next four months — the core aggregate-planning problem. Regular-time capacity is 600 units a month at $20 a unit; overtime adds up to 200 more at $28. Units produced early and not shipped sit in inventory at $3 per unit per month. There are 100 units on hand today, and the plant has committed to finish the horizon with at least 50 in stock. Demand is 400, 700, 900, and 500.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Month 1</th>
+<th>Month 2</th>
+<th>Month 3</th>
+<th>Month 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demand (units)</td>
+<td>400</td>
+<td>700</td>
+<td>900</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Regular capacity</td>
+<td>600</td>
+<td>600</td>
+<td>600</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Overtime capacity</td>
+<td>200</td>
+<td>200</td>
+<td>200</td>
+<td>200</td>
+</tr>
+</tbody>
+</table></div>
+<p>Month 3 demands 900 against a regular capacity of 600. The plant can cover the gap with overtime in month 3, or by building ahead in months 1–2 and carrying the units. Overtime costs $8 a unit extra; carrying costs $3 a unit per month. That trade-off is the problem, and it cannot be settled one month at a time.</p>
+<p><strong>Decisions</strong>, indexed by <span class="math inline">\(t \in T = \{1,2,3,4\}\)</span>: <span class="math inline">\(R_t\)</span> = regular-time units, <span class="math inline">\(O_t\)</span> = overtime units, <span class="math inline">\(I_t\)</span> = units in inventory at the <strong>end</strong> of month <span class="math inline">\(t\)</span>. <span class="math inline">\(I_t\)</span> is the new element — a decision variable even though nobody sets it directly, since inventory is whatever production and demand leave behind. Declaring it a variable is what links one month to the next.</p>
+<p><strong>Objective.</strong> <span class="math inline">\(\min \sum_{t \in T} (20 R_t + 28 O_t + 3 I_t)\)</span>.</p>
+<p><strong>Constraints.</strong> The <strong>inventory-balance</strong> equation is the signature of this family, and it reads as a sentence: <em>what you had, plus what you made, minus what you shipped, is what you have left.</em></p>
+<p><span class="math display">\[I_{t-1} + R_t + O_t - D_t = I_t \qquad \forall t \in T, \quad I_0 = 100.\]</span></p>
+<p>It is an <strong>equality</strong>. Written <span class="math inline">\(\le\)</span>, the month may end holding more than it started with and made — the model manufactures units from nothing and returns a fiction that solves cleanly (§8.3). Then <span class="math inline">\(R_t \le 600\)</span>, <span class="math inline">\(O_t \le 200\)</span>, <span class="math inline">\(I_4 \ge 50\)</span>, and <span class="math inline">\(R_t, O_t, I_t \ge 0\)</span>. The non-negativity on <span class="math inline">\(I_t\)</span> is what forbids backorders; a business that allows backlog needs a different model splitting <span class="math inline">\(I_t\)</span> into a positive stock variable and a positive shortage variable.</p>
+<p><strong>The answer</strong> (computed; total cost <strong>$51,450</strong>):</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Month 1</th>
+<th>Month 2</th>
+<th>Month 3</th>
+<th>Month 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regular production</td>
+<td>600</td>
+<td>600</td>
+<td>600</td>
+<td>550</td>
+</tr>
+<tr>
+<td>Overtime production</td>
+<td>0</td>
+<td>0</td>
+<td><strong>100</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Ending inventory</td>
+<td>300</td>
+<td>200</td>
+<td>0</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Months 1 and 2 run at capacity even though demand does not require it, building 300 units of stock that is drawn down through month 3 — which still needs 100 units of overtime, because building ahead was not enough by itself against a capped regular capacity. The model located a crossover that depends on four numbers no planner holds in mind simultaneously: the overtime premium, the holding rate, the capacity, and the demand shape. Add a product index and this becomes multi-product planning; add a plant index and it becomes a supply-chain plan. The balance constraint is the same sentence every time.</p>
+<hr />
+<h3 id="model-5-transportation-what-moves-from-where">3.5 Model 5 — Transportation: What Moves From Where?</h3>
+<p><strong>The situation.</strong> A manufacturer ships a single commodity from three plants to four distribution centers. Plant capacities and center requirements are known for the month, and the freight cost per unit depends on the lane. Total supply equals total demand. What is the cheapest shipping plan? This is the transportation model at the heart of Chapters 4 and 13.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cost ($/unit)</th>
+<th>DC 1</th>
+<th>DC 2</th>
+<th>DC 3</th>
+<th>DC 4</th>
+<th><strong>Supply</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plant 1</strong></td>
+<td>4</td>
+<td>6</td>
+<td>9</td>
+<td>5</td>
+<td><strong>300</strong></td>
+</tr>
+<tr>
+<td><strong>Plant 2</strong></td>
+<td>7</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td><strong>500</strong></td>
+</tr>
+<tr>
+<td><strong>Plant 3</strong></td>
+<td>6</td>
+<td>8</td>
+<td>4</td>
+<td>3</td>
+<td><strong>400</strong></td>
+</tr>
+<tr>
+<td><strong>Demand</strong></td>
+<td><strong>250</strong></td>
+<td><strong>350</strong></td>
+<td><strong>300</strong></td>
+<td><strong>300</strong></td>
+<td>1,200</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisions.</strong> One quantity for every lane, which is what the second index is for: <span class="math inline">\(x_{ij}\)</span> = units shipped from plant <span class="math inline">\(i\)</span> to DC <span class="math inline">\(j\)</span> this month. Three plants times four centers is twelve variables.</p>
+<p><strong>Objective.</strong> Total freight cost: <span class="math inline">\(\min \sum_{i \in I} \sum_{j \in J} c_{ij} x_{ij}\)</span>.</p>
+<p><strong>Constraints.</strong> Two families; the free index tells you how many constraints each produces:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{j \in J} x_{ij} &amp;\le s_i &amp;&amp; \forall i \in I \quad \text{(one per plant: don&#39;t ship more than it has)}\\
+\sum_{i \in I} x_{ij} &amp;\ge d_j &amp;&amp; \forall j \in J \quad \text{(one per center: every center gets what it needs)}\\
+x_{ij} &amp;\ge 0 &amp;&amp; \forall i \in I,\, j \in J
+\end{aligned}
+\]</span></p>
+<p>The summed index is the one being added across; the free index is the one copies are made for. Reversing the two is the most common error in this family, and the check is mechanical: name the constraint out loud.</p>
+<p><strong>The answer</strong> (computed; total freight <strong>$4,400</strong>):</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Units shipped</th>
+<th>DC 1</th>
+<th>DC 2</th>
+<th>DC 3</th>
+<th>DC 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plant 1</td>
+<td><strong>250</strong></td>
+<td>0</td>
+<td>0</td>
+<td><strong>50</strong></td>
+</tr>
+<tr>
+<td>Plant 2</td>
+<td>0</td>
+<td><strong>350</strong></td>
+<td><strong>150</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Plant 3</td>
+<td>0</td>
+<td>0</td>
+<td><strong>150</strong></td>
+<td><strong>250</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Plant 2 has the cheapest lane into DC 3 at $5, yet DC 3’s requirement is split with plant 3 at $4, because plant 3’s capacity is also wanted at DC 4, where it holds the cheapest lane in the table. Cheapest-lane-first is not the optimal plan, for the same reason highest-margin-first was not in §3.1. <strong>Integrality comes free here</strong>: every shipment came out whole, and nothing in the formulation asked for it — transportation and network models return integer solutions automatically when supplies and demands are integers.</p>
+<hr />
+<h2 id="reading-solver-output-in-order">4 Reading Solver Output in Order</h2>
+<p>A linear-programming solver returns four things: a <strong>status</strong> (whether a best plan exists at all), the <strong>objective value</strong>, the <strong>variable values</strong> (the plan), and <strong>sensitivity information</strong> (how the answer responds to changes in the inputs). The first three answer the question that was asked; the fourth answers the questions that were not, and it is the reason a linear model is worth building rather than a spreadsheet of scenarios. Nothing in the rest of these notes requires new mathematics — the whole of it is reading.</p>
+<p>Output is read in a fixed order, and skipping ahead is the most common way to reach a confident wrong answer.</p>
+<p><strong>First, the status.</strong> A solver that fails still leaves numbers in the variables. Those numbers are residue from an abandoned search and mean nothing. Reading them is the single most expensive mistake available.</p>
+<p><strong>Second, the objective value.</strong> One number, checked against a rough expectation formed before the run. An objective ten times larger than anticipated indicates a units error or a missing constraint, not a discovery.</p>
+<p><strong>Third, the plan.</strong> The variable values, checked against the definitions in words. A negative quantity where none should exist, or a product not made at all, is a question to ask.</p>
+<p><strong>Fourth, what is tight.</strong> Which constraints have no room left — what is actually limiting the operation, which is rarely what the people in the room believe it is.</p>
+<p><strong>Fifth, what each tight constraint is worth.</strong> The shadow prices — the output a manager can act on.</p>
+<hr />
+<h2 id="binding-constraints-slack-and-surplus">5 Binding Constraints, Slack, and Surplus</h2>
+<p>A constraint is <strong>binding</strong> at a solution when it is satisfied with no room left, and <strong>non-binding</strong> when there is room to spare. The room has a name that depends on the direction: for <span class="math inline">\(\sum a_j x_j \le b\)</span> it is <strong>slack</strong> (<span class="math inline">\(b - \sum a_j x_j\)</span>, unused capacity); for <span class="math inline">\(\sum a_j x_j \ge b\)</span> it is <strong>surplus</strong> (a requirement exceeded). Both are zero exactly when the constraint binds.</p>
+<p>The binding constraints are the ones responsible for the answer. Deleting every non-binding constraint changes nothing about the solution; deleting a binding one usually changes both the plan and the objective. A facility’s problem is not the sum of its limits — it is the two or three limits that happen to be tight. In Model 1, all three departments bind and the OEM contract floor does not:</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Available</th>
+<th>Used</th>
+<th>Slack / surplus</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machining</td>
+<td>340 h</td>
+<td>340 h</td>
+<td>0</td>
+<td>binding</td>
+</tr>
+<tr>
+<td>Welding</td>
+<td>190 h</td>
+<td>190 h</td>
+<td>0</td>
+<td>binding</td>
+</tr>
+<tr>
+<td>Inspection</td>
+<td>80 h</td>
+<td>80 h</td>
+<td>0</td>
+<td>binding</td>
+</tr>
+<tr>
+<td>Bracket contract (<span class="math inline">\(\ge 120\)</span>)</td>
+<td>120 units</td>
+<td>200 units</td>
+<td>80 surplus</td>
+<td>not binding</td>
+</tr>
+</tbody>
+</table></div>
+<p>The contract requiring at least 120 brackets is not costing the plant anything, because the profitable plan makes 200 of them regardless. Whether that contract is a burden is a live question in most shops, and the model has just answered it: it is not.</p>
+<p><em>Usually</em>, not always. A constraint can bind and still do no work, because another constraint holds the plan at the same point. §6.1 returns to this — it is why “binding” and “responsible for the answer” are not quite synonyms.</p>
+<hr />
+<h2 id="sensitivity-analysis-the-five-models-read">6 Sensitivity Analysis: The Five Models, Read</h2>
+<h3 id="shadow-prices-and-the-ranking-that-reverses-model-1">6.1 Shadow prices and the ranking that reverses (Model 1)</h3>
+<p>The <strong>shadow price</strong> (dual value) of a constraint is the rate at which the optimal objective changes per unit increase in that constraint’s right-hand side. Three things follow from the definition. It is a <strong>rate, not a total</strong> — dollars per hour, per pound, per unit of demand — and reporting it without its denominator is the error that converts a correct number into a wrong recommendation. A <strong>non-binding constraint has a shadow price of zero</strong>. And it is a <strong>marginal value, not a market price</strong>: what one more unit is worth <em>inside this model</em>, which is the number a capital request compares against what the unit costs to buy.</p>
+<p>A note on signs: a solver reports the shadow price as the signed rate of change of the objective per unit increase in the right-hand side, so the sign follows from the model. In a maximization, a capacity row carrying <span class="math inline">\(+20\)</span> means one more hour adds $20; in a minimization, a supply row carrying <span class="math inline">\(-1\)</span> means one more unit available <em>reduces</em> cost by $1. These notes report the business quantity (“worth $20 an hour”); the notebook prints the signed rate. They are the same number.</p>
+<p>For Model 1:</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Department</th>
+<th>Shadow price</th>
+<th>Allowable range</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machining</td>
+<td>$20/h</td>
+<td>332 h – 370 h</td>
+<td>One more machining hour raises weekly margin by $20</td>
+</tr>
+<tr>
+<td>Welding</td>
+<td>$30/h</td>
+<td>160 h – 220 h</td>
+<td>One more welding hour raises weekly margin by $30</td>
+</tr>
+<tr>
+<td>Inspection</td>
+<td>$40/h</td>
+<td>75.7 h – <strong>82 h</strong></td>
+<td>One more inspection hour raises margin by $40 — but only up to 82 hours</td>
+</tr>
+<tr>
+<td>Bracket contract</td>
+<td>$0/unit</td>
+<td>—</td>
+<td>Not binding; relaxing it changes nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>A shadow price is valid only over an interval of right-hand-side values, the <strong>allowable range</strong>, because the rate holds only while the same set of constraints is binding. Inspection capacity is worth $40 an hour <em>for two hours</em>: the 81st and 82nd hours earn $40 each, the 83rd earns nothing, because by then brackets have fallen to the contractual floor of 120 and the plan can shift no further toward frames.</p>
+<p>This produces the central lesson of sensitivity analysis. Kishwaukee is offered <strong>20 additional hours in one department of its choosing</strong>. The shadow prices rank inspection first. Re-solving tells the truth:</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Department</th>
+<th>Shadow price</th>
+<th>Predicted value of 20 h</th>
+<th><strong>Actual value of 20 h</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machining</td>
+<td>$20/h</td>
+<td>$400</td>
+<td><strong>$400</strong></td>
+</tr>
+<tr>
+<td>Welding</td>
+<td>$30/h</td>
+<td>$600</td>
+<td><strong>$600</strong></td>
+</tr>
+<tr>
+<td>Inspection</td>
+<td>$40/h</td>
+<td>$800</td>
+<td><strong>$80</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The ranking inverts. Welding is the correct choice and inspection the worst, because inspection’s allowable increase is two hours and the remaining eighteen are worthless. A shadow price answers “what is one more unit worth,” not “what are twenty more units worth,” and purchasing, capital, and overtime decisions are almost never about one unit.</p>
+<blockquote>
+<p><strong>The practical rule:</strong> a shadow price multiplied by a quantity is a valid estimate only while that quantity stays inside the allowable increase. Beyond it, re-solve.</p>
+</blockquote>
+<h3 id="reduced-cost-as-the-price-at-which-a-decision-changes-model-2">6.2 Reduced cost as the price at which a decision changes (Model 2)</h3>
+<p>A shadow price describes a constraint; a <strong>reduced cost</strong> describes a variable, and it is reported for variables the plan sets to zero. It is the amount by which a variable’s objective coefficient must <strong>improve</strong> (fall, in a minimization) before the variable becomes worth using. In Model 2 the optimal charge uses no pure copper, which carries a reduced cost of <strong>$0.70/lb</strong> against a price of $4.10. The reading: pure copper enters the charge at $3.40 a pound or below, and not before. A supplier offering a 10% discount — to $3.69 — is offering nothing the metallurgist can use. Re-solving confirms it, and shows that at exactly $3.40 the two charges tie and either may be reported; the plan changes strictly beyond it. A reduced cost converts a purchasing conversation into a single number — the price at which the answer changes — which is more useful to a buyer than the plan is.</p>
+<p>The two specification floors (copper <span class="math inline">\(\ge 860\)</span>, tin <span class="math inline">\(\ge 90\)</span>) bind and the copper ceiling does not, so the cheapest legal blend sits against the <em>bottom</em> of the copper band. Neither scrap runs out — both availability constraints have slack and shadow prices of zero — so negotiating a larger scrap allocation is worth nothing at current prices. One caution specific to blending: because both specifications are stated as percentages of the batch, enlarging the batch scales the requirements with it, and a shadow price on the batch constraint does not carry its usual isolated meaning. Where a constraint’s right-hand side also appears inside other constraints, the honest instrument is a re-solve, not a dual.</p>
+<h3 id="a-shadow-price-is-one-sided-model-3">6.3 A shadow price is one-sided (Model 3)</h3>
+<p>The covering model’s shadow prices are <strong>coupled</strong>, because one decision appears in several constraints:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Requirement</th>
+<th>Coverage</th>
+<th>Shadow price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (6 a.m.)</td>
+<td>8</td>
+<td>8</td>
+<td>$160</td>
+</tr>
+<tr>
+<td>2 (10 a.m.)</td>
+<td>12</td>
+<td><strong>15</strong></td>
+<td><strong>$0</strong></td>
+</tr>
+<tr>
+<td>3 (2 p.m.)</td>
+<td>15</td>
+<td>15</td>
+<td>$160</td>
+</tr>
+<tr>
+<td>4 (6 p.m.)</td>
+<td>10</td>
+<td>10</td>
+<td>$10</td>
+</tr>
+<tr>
+<td>5 (10 p.m.)</td>
+<td>6</td>
+<td>6</td>
+<td>$175</td>
+</tr>
+<tr>
+<td>6 (2 a.m.)</td>
+<td>4</td>
+<td>4</td>
+<td>$25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Block 2 is covered 15 against a requirement of 12, and its shadow price is zero: relaxing a requirement already exceeded saves nothing. The interesting entries are blocks 4 and 6, where a required associate costs $10 and $25 while the same requirement costs $160 elsewhere. Those blocks are covered exactly, so the difference is not spare capacity — it is that the schedule can <strong>rearrange</strong>. Requiring one more associate at 6 p.m. does not add a hire; it moves one from a 10 a.m. start to a 2 p.m. start, paid for out of block 2’s three units of overcoverage, and the extra $10 is the difference in what those two shifts cost. A requirement is cheap exactly where the schedule has somewhere to shift work from.</p>
+<p>This is the general point that <strong>a shadow price is one-sided</strong>: a constraint can bind and carry a shadow price of zero, and the two directions can cost different amounts. Where two constraints hold the plan at the same point, moving one outward is free and moving it inward is not; the solver reports one of the two rates. The check is mechanical and costs one re-solve: change the right-hand side by one unit <em>in the direction of interest</em> and read the objective. Where a reported shadow price and a re-solve disagree, the re-solve is correct. Nobody starts a shift at 2 a.m., and that start has a reduced cost of <strong>$15</strong> — it would have to fall from $200 to $185 a week before the schedule used it.</p>
+<h3 id="duals-that-price-time-model-4">6.4 Duals that price time (Model 4)</h3>
+<p>The multi-period model repays sensitivity analysis more than any of the others, because its constraints are equalities linking one period to the next and their duals <strong>price time</strong>. The shadow price on the month-<span class="math inline">\(t\)</span> balance is the cost of serving one more unit of demand in month <span class="math inline">\(t\)</span>:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Month 1</th>
+<th>Month 2</th>
+<th>Month 3</th>
+<th>Month 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marginal cost of one more unit of demand</td>
+<td>$22</td>
+<td>$25</td>
+<td>$28</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>Value of one more unit of regular capacity</td>
+<td>$2</td>
+<td>$5</td>
+<td>$8</td>
+<td>$0</td>
+</tr>
+</tbody>
+</table></div>
+<p>A rush order is priced differently depending on when it lands, and only month 4 costs the $20 regular rate. A month-3 unit costs $28, the overtime rate, because month 3 is already on overtime. A month-1 unit costs $22, and the arithmetic is worth following: month 1 is at capacity, so the unit comes out of the stock month 3 was counting on; month 3 replaces it on overtime at $28; and two months of holding at $3 are no longer incurred — <span class="math inline">\(28 - 6 = 22\)</span>. <strong>The cost of a month-1 order is set in month 3.</strong> Quoting the $20 unit cost on any of these orders sells it below cost.</p>
+<p>Regular capacity is worth four times as much in month 3 ($8) as in month 1 ($2) and nothing in month 4 — a capacity project justified on an annual average would be justified on a number that describes no month in the horizon. The <strong>closing commitment</strong> to end month 4 with 50 units carries a shadow price of $23 a unit, so the promise the plant made in a meeting costs $1,150; it is now a decision rather than a habit. And a sweep of the holding cost finds that build-ahead unwinds in <strong>two</strong> steps: at $4/unit-month the plant stops building in month 1 for month 3 (carrying two months at $4 equals the $8 overtime premium), and at $8 it stops building in month 2 as well (one month of carrying against the same premium). A coarse sweep of $3, $6, $9 would have found the second breakpoint and missed the first — which is the argument for sweeping a range rather than two endpoints.</p>
+<h3 id="contention-not-utilization-model-5">6.5 Contention, not utilization (Model 5)</h3>
+<p>The transportation model’s <strong>supply shadow prices</strong> measure contention, not utilization:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Plant 1</th>
+<th>Plant 2</th>
+<th>Plant 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value of one more unit of capacity</td>
+<td>$0</td>
+<td>$1</td>
+<td>$2</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three plants ship out everything they have, yet their capacities are worth $0, $1, and $2. Plant 1’s is worth nothing — not because its lanes are expensive, but because it is already serving the two centers where it is competitive and an extra unit has no better use. Plant 3 holds the cheapest lane into DC 4 and is simultaneously pulled to DC 3, so one more unit there relieves a genuine conflict. The <strong>reduced costs on the unused lanes</strong> state how much cheaper each would have to become to enter the plan — the plant 1–DC 2 lane by $2, the plant 3–DC 2 lane by $6 — exactly the table a logistics manager wants before renegotiating carrier contracts, produced as a by-product of a solve run for another reason.</p>
+<p><strong>A warning specific to a balanced model.</strong> Total supply equals total demand exactly, at 1,200 units. Raising any single center’s requirement by one unit therefore makes the model <strong>infeasible</strong> — not expensive, infeasible — and there is no shadow price for a demand constraint that cannot be relaxed at all. A model balanced this tightly answers no “what if demand grows” question without an accompanying supply change. That is a limitation of the model, not of the method, and it recurs whenever a network-design model is built with supply and demand set equal.</p>
+<h3 id="objective-coefficient-ranging">6.6 Objective-coefficient ranging</h3>
+<p>Shadow prices describe changes to the right-hand sides; <strong>objective-coefficient ranging</strong> describes changes to the coefficients — margins, costs, prices — and answers how far a coefficient can move before the <em>plan</em> changes. For Model 1, the plan is unchanged over $18–21 for the bracket margin, $36–46 for the housing, and $87.14–100 for the frame; inside these intervals the optimal quantities are identical and only the total margin shifts. This matters because objective coefficients are the least reliable numbers in most models — a contribution margin embeds an allocated overhead figure somebody chose. A margin known to $$ with an allowable range of $$ is not worth arguing about; the same margin with a range of $$ means the recommendation rests on an accounting convention and should be presented that way.</p>
+<hr />
+<h2 id="how-models-are-written-from-here-on-.mod-.dat">7 How Models Are Written from Here On: <code>.mod</code> + <code>.dat</code></h2>
+<p>For the rest of the course a model is written as <strong>two files</strong>, and the companion notebook builds all five this way.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+<th>Changes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>something.mod</code></td>
+<td>The <strong>structure</strong> — sets, parameters, variables, objective, constraints</td>
+<td>The business logic changes</td>
+</tr>
+<tr>
+<td><code>something.dat</code></td>
+<td>The <strong>numbers</strong> — which products, which departments, what they cost</td>
+<td>Next period’s figures arrive</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>.mod</code> file never names a specific product or capacity. It says <em>for every product</em> and <em>for every department</em>, using the summation notation of §2.1 in a form the solver reads directly; the free index becomes a single line that generates one constraint per department. The <code>.dat</code> file names three products — it could name three hundred without a character changing in the <code>.mod</code>. Two payoffs show up immediately: asking what one more machining hour is worth becomes <em>change one number and re-solve</em> rather than retyping the model, and when something breaks, <strong>the file you had to edit tells you what kind of error it is</strong> — a wrong number is a data error, a wrong constraint is a model error, and §8 shows they are diagnosed differently.</p>
+<p>The notebook uses <strong>AMPL</strong> (A Mathematical Programming Language) with the Gurobi solver, run in Google Colab through the <code>amplpy</code> interface. AMPL is chosen because its syntax reads almost exactly like the algebra above — <code>sum {p in PRODUCTS} margin[p] * Make[p]</code> is <span class="math inline">\(\sum_{j \in P} c_j x_j\)</span> — so the model file is legible next to the formulation. Excel with Solver remains fully supported in this course and is the native environment for Chopra’s examples; the two paths reach the same numbers, and an assignment will say when it requires one.</p>
+<hr />
+<h2 id="when-the-solver-does-not-return-a-plan">8 When the Solver Does Not Return a Plan</h2>
+<p>Three failures account for essentially all bad solves. The first two announce themselves; the third does not.</p>
+<p><strong>Infeasible.</strong> No point satisfies every constraint. Infeasibility is a statement about the model, but often a true statement about the business — a commitment that cannot be met with the capacity on hand — so the first question is whether the model has correctly reported that the plan being contemplated is impossible. It is diagnosed not by staring at the formulation but by removing one constraint at a time and re-solving until the model becomes feasible; the last constraint removed is the one in conflict. <strong>The distinction that matters:</strong> a constraint removed to <em>diagnose</em> an infeasibility is put back; a constraint removed to <em>fix</em> one is a decision that the requirement it encoded no longer applies, and that is a business decision, not a modeling one.</p>
+<p><strong>Unbounded.</strong> The objective improves without limit — always a modeling error, because no real operation has unlimited profit. It means a constraint that exists in the world is absent from the model. Deleting the capacity rows from Model 1 reproduces it immediately.</p>
+<p><strong>Solves, but wrong.</strong> The status is <code>solved</code>, the plan is reported, and both are the correct answer to a model that does not describe the situation. This failure has no signature in the output. The clearest example is the inventory balance of §3.4: written as <span class="math inline">\(\le\)</span> instead of <span class="math inline">\(=\)</span>, the four-month model permits a month to end holding more than it started with and made, and the solver reports a total cost of <strong>$150</strong> against a plan that produces <strong>nothing at all</strong> — 0.3% of the true $51,450, internally consistent, solved to optimality, and fiction. It is caught only by checking: an English list of constraints counted against the model, a tiny instance worked by hand, and a perturbation of one input to confirm the answer moves in the obvious direction. A plan that reports zero production against positive demand fails the third check in under a minute.</p>
+<p><strong>Where AI helps and where it does not.</strong> AI tools are reliable at AMPL syntax, at converting a formulation you have already written into working code, and at explaining an error message. They are unreliable at the translation step: they read “at least four units per order” as “exactly four,” drop a constraint that appeared only in the last sentence of a paragraph, and return a well-formatted model of a problem adjacent to the one asked. Two failure modes recur in sensitivity work specifically: multiplying a shadow price by a quantity without checking the allowable range (the §6.1 error, off by an order of magnitude), and “fixing” an infeasibility by silently deleting a real requirement (the §8 error). Draft with AI, then verify against your own English constraint list before running anything. Under the course policy, a constraint may be removed from a model only by a stated decision that the requirement it encoded does not apply — removing it because the solver was unhappy is not a decision.</p>
+<hr />
+<h2 id="summary-the-vocabulary">9 Summary — the Vocabulary</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear program (LP)</td>
+<td>Linear objective, linear constraints, continuous variables</td>
+</tr>
+<tr>
+<td>Free index</td>
+<td>An index not summed away; it replicates a constraint, one copy per value</td>
+</tr>
+<tr>
+<td>Binding constraint</td>
+<td>Satisfied with no room left. Usually what limits the plan, though two constraints can bind at the same point and only one do any work (§6.3)</td>
+</tr>
+<tr>
+<td>Slack / surplus</td>
+<td>Unused capacity on a <span class="math inline">\(\le\)</span> constraint / amount a <span class="math inline">\(\ge\)</span> requirement is exceeded</td>
+</tr>
+<tr>
+<td>Shadow price (dual value)</td>
+<td>Rate of change of the optimal objective per unit increase in a right-hand side</td>
+</tr>
+<tr>
+<td>Allowable range</td>
+<td>The interval of right-hand-side values over which a shadow price holds</td>
+</tr>
+<tr>
+<td>Reduced cost</td>
+<td>How much a variable’s objective coefficient must improve before the variable is used</td>
+</tr>
+<tr>
+<td>Objective-coefficient ranging</td>
+<td>The interval over which a coefficient can move with the plan unchanged</td>
+</tr>
+<tr>
+<td>Infeasible / unbounded</td>
+<td>No plan satisfies every constraint / the objective improves without limit (a missing constraint)</td>
+</tr>
+<tr>
+<td><code>.mod</code> / <code>.dat</code></td>
+<td>Structure held apart from numbers, so re-solving is changing one number</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="practice-before-the-companion-notebook">Practice — Before the Companion Notebook</h2>
+<p>Ungraded, and worth twenty minutes. For 1–2, name the family from §3 and define the decision variables in words; do not solve. For 3–5, answer from the reported figures above.</p>
+<ol type="1">
+<li>A regional 3PL operates four cross-dock doors and six customer accounts and wants next week’s most profitable door assignment under a service-level floor for one account.</li>
+<li>A food manufacturer must combine five ingredient lots so a finished batch has at least 40% protein and at most 0.5% of a contaminant, at minimum cost.</li>
+<li>In Model 1, the machining shadow price is $20/h with an allowable increase to 370 h. State, without re-solving, the value of 25 additional machining hours, and why the same reasoning cannot be applied to inspection.</li>
+<li>In Model 5, plant 1’s supply has a shadow price of $0 while plant 3’s is $2. Explain the difference in terms of which lanes each plant holds.</li>
+<li>In Model 4, a customer offers to move a 100-unit order from month 3 to month 4. State what that offer is worth from the duals, and name the one thing the duals do not settle about it.</li>
+</ol>
+<hr />
+<hr />
+<h2 id="sources-and-references">Sources and References</h2>
+<p><strong>Origin.</strong> Written for this course by the instructor, with the assistance of Claude (Anthropic), from the instructor’s own prior course materials, re-leveled for ISYE 466/566. The five worked problems are original. No passage is copied from a textbook.</p>
+<p><strong>Textbook (optional reference).</strong> Chopra, S. <em>Supply Chain Management: Strategy, Planning, and Operation</em>, 8th ed. Pearson Education, 2026. The model families reappear in Ch. 4 (Network Design in the Supply Chain), Ch. 7 (Planning Supply in a Supply Chain: Aggregate Planning), Ch. 8 (Sales and Operations Planning in a Supply Chain), Ch. 13 (Transportation in a Supply Chain) and Ch. 14 (Sourcing Decisions in a Supply Chain).</p>
+<p><strong>Named models and methods.</strong></p>
+<ul>
+<li>Dantzig, G. B. (1963). <em>Linear Programming and Extensions</em>. Princeton University Press.</li>
+<li>Hitchcock, F. L. (1941). The distribution of a product from several sources to numerous localities. <em>Journal of Mathematics and Physics</em>, 20, 224–230.</li>
+<li>Stigler, G. J. (1945). The cost of subsistence. <em>Journal of Farm Economics</em>, 27(2), 303–314.</li>
+</ul>
+<p><strong>Software.</strong></p>
+<ul>
+<li>Fourer, R., Gay, D. M., &amp; Kernighan, B. W. (2003). <em>AMPL: A Modeling Language for Mathematical Programming</em> (2nd ed.). Duxbury Press.</li>
+<li>amplpy, the AMPL Python interface: https://github.com/ampl/amplpy</li>
+<li>Gurobi Optimizer, Gurobi Optimization, LLC: https://www.gurobi.com</li>
+</ul>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

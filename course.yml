@@ -1,0 +1,267 @@
+# Course website configuration, read by tools/build.py.
+# Everything specific to this course lives here; tools/build.py and assets/ are shared
+# across courses (template: zworie/course-site-template).
+#
+# Paths are relative to the repository root. A link to a .md file becomes its .html page,
+# a link to an .ipynb file opens in Google Colab, anything else is linked as is.
+# Text fields marked "html" may contain inline HTML; {repo_url} and {branch} are filled in.
+
+repo: zworie/ISYE466-F26
+branch: main
+
+site:
+  title: Analysis and Design of Supply Chain Systems
+  short: ISYE 466/566
+  logo: "466"
+  tagline: Analysis and Design of Supply Chain Systems
+  description: "Analysis and Design of Supply Chain Systems: open course materials based on ISYE 466/566 at Northern Illinois University."
+  footer: NIU · Fall 2026 · Dr. Ziteng Wang
+  content_license: {label: CC BY-NC-SA 4.0, page: LICENSE-CONTENT.md}
+  code_license: {label: MIT (code), file: LICENSE}
+
+nav:
+  - [Home, index.html]
+  - [Weeks, weeks.html]
+  - [Homework, homework.html]
+  - [Resources, resources.html]
+  - [Project, project/ISYE 466 566 project requirements.md]
+  - [Syllabus, syllabus/Syllabus - 466 566 - Fall 2026.md]
+
+docs:
+  dirs: [syllabus, lectures, readings, homework, handouts, exam-prep, project]
+  root: [REFERENCES.md, LICENSE-CONTENT.md]
+  sections:
+    lectures: Weeks
+    readings: Resources
+    homework: Homework
+    handouts: Resources
+    exam-prep: Resources
+    REFERENCES.md: Resources
+    project: Project
+    syllabus: Syllabus
+  titles:
+    syllabus/Syllabus - 466 566 - Fall 2026.md: Syllabus
+    project/ISYE 466 566 project requirements.md: Course project
+    LICENSE-CONTENT.md: Content license
+
+home:
+  kicker: Open course materials · Fall 2026
+  title_html: Analysis and Design of <span class="ac">Supply Chain Systems</span>
+  based_on: "Based on NIU course ISYE 466/566: Analysis and Design of Supply Chain Systems, a cross-listed undergraduate and graduate course in industrial and systems engineering."
+  lede: Treat each supply chain decision as a modeling problem, and build the models in Excel with Solver and Python in Google Colab.
+  buttons:
+    - {label: Explore the weeks, link: weeks.html, style: primary}
+    - {label: Syllabus, link: syllabus/Syllabus - 466 566 - Fall 2026.md, style: ghost}
+  start:
+    - {title: Read the syllabus, text: How the course runs, link: syllabus/Syllabus - 466 566 - Fall 2026.md}
+    - {title: Start Week 1, text: Introduction to supply chains, link: "weeks.html#w1"}
+  audience:
+    - title: Students
+      html: "Start with the syllabus. For each topic, read the lecture note, then run its notebook in Colab. The homework sets are for practice; solutions are not published."
+    - title: Instructors
+      html: 'Reuse and adapt freely for noncommercial teaching under <a href="LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a>. For homework keys, sample exams and keys, contact <a href="mailto:zwang3@niu.edu">Dr. Ziteng Wang</a>.'
+  timeline_title: The semester at a glance
+  timeline:
+    - {part: p1}
+    - {milestone: Midterm, badge: "8", note: Chopra Ch. 1–4, link: exam-prep/ISYE466-566_Midterm_Prep_Guide.md}
+    - {part: p2}
+    - {milestone: Final, badge: "16", note: "Chopra Ch. 7, 10, 11", link: exam-prep/ISYE466-566_Final_Study_Guide.md}
+  tiles:
+    - {title: Weeks, text: Notes and Colab labs, link: weeks.html}
+    - {title: Homework, text: Practice sets, link: homework.html}
+    - {title: Resources, text: Readings, handouts and exam prep, link: resources.html}
+    - {title: Project, text: Requirements, link: project/ISYE 466 566 project requirements.md}
+  fineprint:
+    - '<b>AMPL license.</b> Optimization labs need a free <a href="https://ampl.com/ce">AMPL Community Edition</a> UUID in place of <code>YOUR-AMPL-LICENSE-UUID</code>.'
+    - '<b>Textbook.</b> Chopra, <i>Supply Chain Management: Strategy, Planning, and Operation</i>, 8th ed. (Pearson, 2026). <a href="REFERENCES.html">References</a>.'
+    - '<b>AI assistance.</b> Prepared by the instructor with Claude (Anthropic). The instructor is responsible for all content.'
+    - '<b>Files.</b> <a href="{repo_url}/archive/refs/heads/{branch}.zip">Download everything</a> or <a href="{repo_url}/issues">report an error</a>.'
+
+parts:
+  - {id: p1, label: Part 1 · Strategy and network design}
+  - {id: p2, label: Part 2 · Planning and operations}
+
+weeks_intro: Read the lecture note, then run the notebook.
+
+# Item kinds (chip style): notes, slides, lab, data, reading, exercise, extra, prep.
+weeks:
+  - n: "1"
+    part: p1
+    title: Introduction to supply chains
+    summary: Course overview, the tools and AI workflow, and what a supply chain is.
+    items:
+      - [reading, LEGO, readings/lego-supply-chain.md]
+    hw: ["1"]
+  - n: "2"
+    part: p1
+    title: Optimization review
+    summary: Translate a supply chain decision into a linear optimization model.
+    items:
+      - [notes, Notes, lectures/02-optimization-review/ISYE466-566_S3-S5_Notes_Optimization_Review.md]
+    hw: []
+  - n: "3"
+    part: p1
+    title: Solving LPs in AMPL
+    summary: Solve the supply chain LP models in Colab and read the full sensitivity report.
+    items:
+      - [lab, Lab, lectures/02-optimization-review/ISYE466-566_S5_Lab_AMPL_Solving_Sensitivity.ipynb]
+      - [lab, Step-by-step lab, lectures/02-optimization-review/ISYE466-566_S5_Lab_AMPL_StepByStep.ipynb]
+      - [reading, Apple, readings/apple-supply-chain.md]
+    hw: []
+  - n: "4"
+    part: p1
+    title: Strategic fit and drivers
+    summary: Strategic fit and the supply chain drivers, compared across four furniture chains.
+    items:
+      - [reading, IKEA, readings/ikea-supply-chain.md]
+      - [reading, Wayfair, readings/wayfair-supply-chain.md]
+      - [reading, "Macy's", readings/macys-supply-chain.md]
+      - [reading, Ethan Allen, readings/ethan-allen-supply-chain.md]
+      - [reading, Synthesis, readings/furniture-comparison-synthesis.md]
+      - [exercise, Handout, handouts/handout-design-your-furniture-supply-chain.md]
+      - [lab, SunOil lab, lectures/04-network-design/ISYE466-566_S7_Lab_AMPL_CapacitatedPlantLocation_SunOil.ipynb]
+      - [notes, Indexing note, lectures/04-network-design/indexing-convention-capacitated-plant-location.md]
+    hw: []
+  - n: "5"
+    part: p1
+    title: Distribution networks
+    summary: Three broad distribution network designs and how each performs on service and cost.
+    items:
+      - [notes, Notes, lectures/03-distribution-networks/Distribution-Networks-Amazon-lecture-note.md]
+      - [slides, Slides, lectures/03-distribution-networks/Distribution-Networks-Amazon.pdf]
+      - [reading, Network designs, readings/distribution-network-designs.md]
+      - [reading, Amazon, readings/amazon-supply-chain.md]
+    hw: []
+  - n: "6–7"
+    part: p1
+    title: Network design
+    summary: The four network design decisions, the models that make them, and midterm review.
+    items:
+      - [notes, SHIELD Illinois, lectures/04-network-design/SHIELD-Illinois-network-design-lecture-note.md]
+      - [slides, Slides, lectures/04-network-design/SHIELD-Illinois-network-design.pdf]
+      - [reading, Reading, readings/SHIELD-Illinois-network-design-reading.md]
+      - [notes, Design procedure, lectures/04-network-design/network-design-procedure-lecture-note.md]
+      - [lab, Gravity lab, lectures/04-network-design/ISYE466-566_Ch4_AMPL_Gravity_SteelAppliances.ipynb]
+      - [lab, Merger lab, lectures/04-network-design/ISYE466-566_Ch4_AMPL_TelecomOptic_Merger.ipynb]
+      - [exercise, Tallgrass exercise, handouts/tallgrass-linked-network-design-exercise.md]
+      - [lab, Tallgrass lab, lectures/04-network-design/ISYE466-566_S11_Lab_AMPL_Tallgrass_LinkedNetworkDesign.ipynb]
+      - [extra, shield_network.py, lectures/04-network-design/shield_network.py]
+      - [prep, Midterm prep, exam-prep/ISYE466-566_Midterm_Prep_Guide.md]
+    hw: []
+  - n: "8"
+    part: p2
+    title: Demand forecasting
+    summary: Forecast a demand series with a fixed procedure and time-series methods. Midterm on Wednesday.
+    items:
+      - [notes, Procedure, lectures/05-demand-forecasting/Forecasting-Standard-Procedure.md]
+      - [lab, Champagne lab, lectures/05-demand-forecasting/Forecasting-Champagne-Lecture.ipynb]
+      - [slides, Champagne case, lectures/05-demand-forecasting/Forecasting-Champagne-Case.pdf]
+      - [data, champagne_sales.csv, lectures/05-demand-forecasting/data/champagne_sales.csv]
+      - [lab, Template, lectures/05-demand-forecasting/Forecasting-Template.ipynb]
+      - [extra, forecast_toolkit.py, lectures/05-demand-forecasting/forecast_toolkit.py]
+    hw: []
+  - n: "9"
+    part: p2
+    title: Forecasting with machine learning; aggregate planning
+    summary: Demand forecasting as supervised learning, then aggregate planning as a linear program.
+    items:
+      - [lab, "Dominick's lab", lectures/05-demand-forecasting/Forecasting-ML-Dominicks-OJ-Lecture.ipynb]
+      - [slides, Slides, lectures/05-demand-forecasting/Forecasting-ML-Dominicks-OJ-Slides.pdf]
+      - [data, Sales, lectures/05-demand-forecasting/data/dominicks_frj_4upc.csv]
+      - [data, Demographics, lectures/05-demand-forecasting/data/dominicks_store_demographics.csv]
+      - [data, Traffic, lectures/05-demand-forecasting/data/dominicks_store_traffic.csv]
+      - [lab, Red Tomato lab, lectures/06-aggregate-planning/ISYE466-566_Ch7_AMPL_RedTomato_AggregatePlanning.ipynb]
+    hw: ["F"]
+  - n: "10"
+    part: p2
+    title: Sales and operations planning; cycle inventory
+    summary: Extend aggregate planning to promotions, then derive the economic order quantity.
+    items:
+      - [lab, S&OP lab, lectures/06-aggregate-planning/ISYE466-566_Ch8_AMPL_RedTomato_SalesOperationsPlanning.ipynb]
+      - [notes, Cycle inventory I, lectures/07-inventory/ch10-L1-cycle-inventory-fixed-costs-lecture-note.md]
+    hw: ["5"]
+  - n: "11"
+    part: p2
+    title: Cycle and safety inventory
+    summary: Quantity discounts and trade promotions, then safety inventory.
+    items:
+      - [notes, Cycle inventory II, lectures/07-inventory/ch10-L2-cycle-inventory-price-discounts-lecture-note.md]
+      - [exercise, Refrigerator handout, handouts/ch10-fridge-discussion-handout.md]
+      - [extra, Ch. 10 map, handouts/ch10-concept-map-handout.md]
+      - [extra, Ch. 11 map, handouts/ch11-concept-map-handout.md]
+    hw: []
+  - n: "12"
+    part: p2
+    title: Product availability; transportation
+    summary: Product availability, then transportation chosen jointly with inventory and facilities.
+    items:
+      - [extra, Ch. 12 map, handouts/ch12-concept-map-handout.md]
+      - [notes, Transportation, lectures/08-transportation/ch13-transportation-lecture-note.md]
+    hw: ["6"]
+  - n: "13"
+    part: p2
+    title: Transportation designs
+    summary: Walmart and Amazon, two transportation designs for one customer.
+    items:
+      - [notes, Walmart and Amazon, lectures/08-transportation/ch13-walmart-amazon-transportation-note.md]
+    hw: []
+  - n: "14"
+    part: p2
+    title: Final exam review
+    summary: Review for the final exam. No class Wednesday (Thanksgiving).
+    items:
+      - [prep, Final study guide, exam-prep/ISYE466-566_Final_Study_Guide.md]
+    hw: []
+  - n: "15"
+    part: p2
+    title: Project presentations
+    summary: Advanced topics and course project presentations.
+    items:
+      - [extra, Project requirements, project/ISYE 466 566 project requirements.md]
+    hw: []
+
+homework_intro: Practice sets. Solutions are not published.
+
+homework:
+  - {n: "1", topic: A supply chain perspective from your own experience (discussion forum), week: Week 1, file: homework/2026 Fall ISYE 466 566 Homework 1.md, part: p1}
+  - {n: "F", topic: Forecasting demand for a plastics product (Chopra Ch. 6), week: Week 9, file: homework/HW-Forecasting-Plastics.md, part: p2}
+  - {n: "5", topic: Aggregate planning (Chopra Ch. 7), week: Week 10, file: homework/2026 Fall ISYE 466 566 Homework 5.md, part: p2}
+  - {n: "6", topic: Cycle and safety inventory (Chopra Ch. 10 and 11), week: Week 12, file: homework/2026 Fall ISYE 466 566 Homework 6.md, part: p2}
+
+resources_intro: Readings, handouts and exam prep.
+
+resources:
+  - title: Company profiles
+    intro: Seven companies and a synthesis of the four furniture chains.
+    items:
+      - [LEGO, readings/lego-supply-chain.md]
+      - [Apple, readings/apple-supply-chain.md]
+      - [Amazon, readings/amazon-supply-chain.md]
+      - [IKEA, readings/ikea-supply-chain.md]
+      - [Wayfair, readings/wayfair-supply-chain.md]
+      - ["Macy's Furniture", readings/macys-supply-chain.md]
+      - [Ethan Allen, readings/ethan-allen-supply-chain.md]
+      - ["Four furniture chains: a synthesis", readings/furniture-comparison-synthesis.md]
+  - title: Topic readings
+    intro: Network design, Chopra Ch. 4.
+    items:
+      - [Distribution network design, readings/distribution-network-designs.md]
+      - [SHIELD Illinois, readings/SHIELD-Illinois-network-design-reading.md]
+  - title: Handouts
+    intro: In-class exercises and chapter concept maps.
+    items:
+      - [Design your furniture supply chain, handouts/handout-design-your-furniture-supply-chain.md]
+      - ["Tallgrass Pump Company: one network, four models", handouts/tallgrass-linked-network-design-exercise.md]
+      - [The refrigerator as an inventory system, handouts/ch10-fridge-discussion-handout.md]
+      - [Chapter 10 at a glance, handouts/ch10-concept-map-handout.md]
+      - [Chapter 11 at a glance, handouts/ch11-concept-map-handout.md]
+      - [Chapter 12 at a glance, handouts/ch12-concept-map-handout.md]
+  - title: Exam prep
+    intro: Scope and format. Exams are not published.
+    items:
+      - [Midterm preparation guide, exam-prep/ISYE466-566_Midterm_Prep_Guide.md]
+      - [Final exam study guide, exam-prep/ISYE466-566_Final_Study_Guide.md]
+  - title: References
+    intro: Textbook chapter map, methods, data and software.
+    items:
+      - [Consolidated references, REFERENCES.md]

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>IKEA – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="ikea-supply-chain.pdf" download>PDF</a> <a class="pill" href="ikea-supply-chain.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="ikea-a-supply-chain-that-works">IKEA — a supply chain that works</h1>
+<p>ISYE 466/566. Fall 2026.</p>
+<blockquote>
+<p><strong>Learning objective.</strong> After this reading you should be able to describe how IKEA makes and moves its product; explain why its deliberately <strong>narrow</strong> range is the <em>precondition</em> for make-to-stock rather than a sacrifice; explain how <strong>flat-pack</strong> works as a freight (cube-utilization) decision and why customer assembly follows from it; and locate IKEA’s push/pull boundary opposite Ethan Allen’s.</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Chapter 1 (push/pull view), Chapter 2 (strategic fit), Chapter 3 (the six drivers). Forward links: Chapter 6 (demand forecasting: the variety-and-uncertainty link), Chapter 13 (transportation), Chapter 4 (network design).</p>
+<p><strong>AI use.</strong> Background reading. Use AI freely.</p>
+<p><strong>A note on sources and on IKEA’s opacity.</strong> IKEA is <em>not one company</em>, and it publishes no single consolidated “IKEA” income statement or clean global store count. It is a franchise system: <strong>Inter IKEA Group</strong> owns the brand, designs the range, and runs supply (franchisor and wholesaler), while <strong>Ingka Group</strong> is the largest of thirteen franchisee groups and operates most stores (retailer). Where a figure is not disclosed cleanly, this reading says so. Figures dated; originals marked. Current as of <strong>August 2026</strong>.</p>
+</blockquote>
+<p><em>This reading was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="why-ikea-is-worth-studying">1. Why IKEA is worth studying</h2>
+<p>IKEA is the make-to-stock answer to the question Ethan Allen answered with make-to-order. Both sell furniture (bulky, low value-to-weight ratio, delivery-intensive, bought rarely) and build almost opposite supply chains to do it. Ethan Allen waits for the order, then manufactures. IKEA manufactures to a forecast, stacks the product in the store, and waits for the customer to carry it home and assemble it. The IKEA bookcase was made months ago in a long run; the Ethan Allen piece did not exist until it was ordered.</p>
+<p>The model works only because of two design choices that look like limitations and are in fact the load-bearing structure: a <strong>deliberately narrow range</strong> (about 9,500 products held roughly stable, where a retailer its size could sell far more) and furniture that ships and stores <strong>flat</strong>. The narrow range makes demand forecastable enough to stock against; flat-pack makes it economic to source that stock from far away and hold it in every store. Remove either and the model stops closing.</p>
+<hr />
+<h2 id="the-business-in-brief">2. The business in brief</h2>
+<p>Because of the franchise structure, “how big is IKEA” has three honest answers, and naming the entity matters. For the financial year ended August 31, 2025 (FY25): <strong>Inter IKEA Group</strong> reported total revenue of about <strong>€26.3 billion</strong> (wholesale sales to franchisees plus royalties); <strong>total IKEA retail sales</strong> across all franchisees, the sell-through to consumers, were about <strong>€44.6 billion</strong>; and <strong>Ingka Group</strong>, the dominant retailer, reported revenue of about <strong>€41.5 billion</strong>, operating in 31 markets and accounting for roughly 88% of all IKEA retail sales. The system recorded about <strong>915 million store visits</strong>, with online at about <strong>28% of sales</strong>, and employed around <strong>222,000</strong> co-workers across franchisees.</p>
+<p>The structural fact everything rests on: <strong>IKEA designs the range and controls supply but outsources most of the manufacturing.</strong> It works with roughly <strong>2,100 direct suppliers, of which about 800 are home-furnishing (product) suppliers</strong>, across 54 countries, with about two-thirds of production in Europe. It is not a factory owner but a design-and-sourcing organization, pushing a small, stable, flat-packed range through a wholesale-to-retail franchise system. (IKEA publishes the ~9,500 range size and ~800 supplier count as standing round numbers, not audited annual disclosures; treat them as order-of-magnitude, current for 2024-25.)</p>
+<hr />
+<h2 id="ikeas-competitive-strategy">3. IKEA’s competitive strategy</h2>
+<p>IKEA competes on <strong>low price</strong>, treating price as the first design input rather than an outcome. In its own words, “the first thing we design is the price tag”: a target retail price is set, then the product, materials, packaging, and sourcing are engineered to come in under it at an acceptable margin. This is target costing at catalogue scale.</p>
+<p>In Chopra’s terms these are <strong>functional products with low implied demand uncertainty.</strong> Demand for a basic bookcase next quarter looks much like demand last quarter. That low uncertainty is what a make-to-stock, efficiency-first chain needs, and it is no accident of the category: IKEA <em>manufactures</em> it by keeping the range narrow.</p>
+<hr />
+<h2 id="the-supply-chain-described">4. The supply chain, described</h2>
+<p><strong>Make versus buy.</strong> IKEA mostly buys. It designs every product but contracts production to its ~800 home-furnishing suppliers, keeping design, specification, and supply-planning in-house. This inverts Ethan Allen’s vertical integration, for a different goal: cost reduction on a stable, high-volume range rather than control of manufacturing.</p>
+<p><strong>The flow.</strong> A product is designed to a price and a flat package, produced in large runs by suppliers (mostly in Europe), and shipped flat and densely stacked to distribution centers and stores, where it is shown in a showroom and held in bulk in a self-serve warehouse. From there the customer carries it home and assembles it: transport and assembly fall to the customer, not to IKEA.</p>
+<p><strong>The network and the shift.</strong> The classic IKEA node is the large edge-of-town store that doubles as its own warehouse. That is still the backbone, but the model is loosening: online reached about 28% of sales in FY25, and Ingka has added smaller city-center formats, plan-and-order points, home delivery, and an IKEA Pre-owned resale marketplace. IKEA publishes no store-format breakdown and no home-delivery volume series, so treat the shift as real and directional but <strong>not cleanly quantified.</strong></p>
+<!-- FIGURE: original. Narrow variety → low CoV → make-to-stock, plus flat-pack cube utilization -->
+<p><img src="img/ikea-two-mechanisms.png" alt="Two mechanisms that carry IKEA: narrow variety makes demand forecastable; flat-pack makes distant sourcing and store stocking economic" /></p>
+<p><em>Figure 1 (original). Left: fewer SKUs concentrate demand into each one, lowering its coefficient of variation and making forecasts accurate enough for make-to-stock. Right: flat packaging raises the number of units per truck or container, converting furniture from low-density to high-density freight.</em></p>
+<hr />
+<h2 id="strategic-fit-chopra-ch.-2">5. Strategic fit (Chopra Ch. 2)</h2>
+<p>IKEA sits at the <strong>efficient</strong> end of Chopra’s responsiveness spectrum, matched to the <strong>low</strong> implied uncertainty of a narrow, functional range: long production runs, made to forecast, held as finished goods, moved cheaply. The fit is clean; the question is <em>how</em> IKEA made the uncertainty low enough for an efficient chain to fit.</p>
+<p><strong>Narrow variety is the precondition, not a sacrifice.</strong> The reasoning is a theorem, not a story about IKEA. Spread a fixed total demand across <em>fewer</em> products, and each absorbs <em>more</em> of it. A higher-volume item has a lower <strong>coefficient of variation</strong> (its demand is proportionally steadier), because randomness in individual purchases averages out more at higher volume. Lower coefficient of variation means a more accurate forecast, which is what make-to-stock needs to avoid stockouts and markdowns. So a <em>narrow</em> range is what makes a <em>forecast-driven, stock-everything</em> model viable at all. <em>(derived result: this is the statistics of aggregation; it is true regardless of whether IKEA exists. The same fact reappears in the inventory unit as the basis for risk pooling and the square-root law.)</em></p>
+<p>This reframes IKEA’s most-criticized trait. “IKEA doesn’t sell what I want” reads as a customer sacrifice, but the narrow range is what makes the low prices possible: the same lever LEGO pulled in Reading 1, reached from a different starting point.</p>
+<hr />
+<h2 id="the-six-drivers-chopra-ch.-3">6. The six drivers (Chopra Ch. 3)</h2>
+<p>One pattern runs across the six: <strong>every IKEA driver is set to drive cost out of a stable, standardized range, and the two that do the most work are inventory-through-variety and transportation-through-flat-pack.</strong></p>
+<h3 id="facilities">6.1 Facilities</h3>
+<p>IKEA’s signature facility is the <strong>store that is also a warehouse.</strong> The classic store holds its own sellable inventory in a self-serve warehouse the customer walks into, decentralizing finished goods to every store, a choice that appears to violate a rule students meet later. <em>Net: facilities serve efficiency and self-service.</em></p>
+<h3 id="inventory">6.2 Inventory</h3>
+<p>IKEA is <strong>make-to-stock</strong>: finished goods are produced to forecast and held, decentralized, in stores. What makes this affordable rather than ruinous is the narrow range from §5: high demand per SKU, low coefficient of variation, forecastable. Ethan Allen centralizes production and holds <em>inputs</em>; IKEA <strong>decentralizes finished goods to hundreds of stores.</strong> Students who have just met the square-root law will expect centralization to win on inventory cost. It does not, and the reason is a boundary condition on that law: the gains from aggregation are largest when per-SKU demand is <em>low and variable</em>, smallest when it is <em>high and stable</em>, the regime IKEA engineered itself into. <em>(derived result meeting its boundary condition: the square-root law is a theorem; whether its savings are large enough to force centralization depends on the demand regime, and IKEA’s regime makes them small. The synthesis reading develops this.)</em> <em>Net: inventory serves efficiency; decentralization is affordable because variety is narrow.</em></p>
+<h3 id="transportation">6.3 Transportation</h3>
+<p>This is IKEA’s second mechanism: <strong>flat-pack as cube utilization.</strong> Furniture is normally poor freight: mostly air, low value per cubic metre. Designed to ship flat and stack densely, IKEA products fit far more units into every truck, container, and railcar. IKEA states the logic plainly (“we genuinely dislike wasting resources by transporting air”), though it publishes no fill-rate numbers. Dense freight is what makes it economic to <strong>source from low-cost suppliers far from the market and still hold finished goods in every store.</strong> Flat-pack is not a packaging detail; it is the transportation decision that unlocks sourcing and inventory. <em>(mechanism with boundary conditions: it converts furniture to high-density freight; the boundary is that it only works for products that </em>can* be sold flat and assembled later, which is why it shapes the product design, not just the box.)* <em>Net: transportation serves efficiency and is the hinge the rest of the model swings on.</em></p>
+<h3 id="information">6.4 Information</h3>
+<p>IKEA plans a stable range through forecast-driven replenishment, wholesaling to franchisees who order ahead of demand. The task is easy <em>because</em> the range is narrow and demand steady: complexity sits at the design gate, not downstream. <em>Net: information serves efficiency.</em></p>
+<h3 id="sourcing">6.5 Sourcing</h3>
+<p>IKEA <strong>buys rather than makes</strong>, designing in-house and contracting production to ~800 home-furnishing suppliers, chosen for cost at volume. Sourcing is organized around the price target: suppliers are selected and products re-engineered until the price tag set first can be met. <em>Net: sourcing serves cost.</em></p>
+<h3 id="pricing">6.6 Pricing</h3>
+<p>Low price is the organizing principle, “the welcome committee,” designed in from the start rather than discounted later. Stable low prices keep demand steady and high-volume, holding the coefficient of variation low: pricing and the forecasting advantage reinforce each other. <em>Net: pricing serves efficiency, and stabilizes the very demand the rest of the chain depends on.</em></p>
+<hr />
+<h2 id="putting-it-together">7. Putting it together</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Driver</th>
+<th>IKEA’s choice</th>
+<th>Leans…</th>
+<th>Serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facilities</td>
+<td>Store-as-warehouse; finished goods decentralized to every store</td>
+<td>Efficient</td>
+<td>Self-service, low handling</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Make-to-stock on a narrow range; high demand per SKU</td>
+<td>Efficient</td>
+<td>Forecastable stock; affordable decentralization</td>
+</tr>
+<tr>
+<td>Transportation</td>
+<td>Flat-pack; dense freight; customer does the last mile</td>
+<td>Efficient</td>
+<td>Distant sourcing and store stocking made economic</td>
+</tr>
+<tr>
+<td>Information</td>
+<td>Forecast-driven wholesale replenishment</td>
+<td>Efficient</td>
+<td>Simple planning on a stable range</td>
+</tr>
+<tr>
+<td>Sourcing</td>
+<td>Design in-house, buy production from ~800 suppliers</td>
+<td>Efficient</td>
+<td>Cost at volume</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>Low price designed in first</td>
+<td>Efficient</td>
+<td>Steady, high-volume, forecastable demand</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The through-line.</strong> Narrow variety and flat-pack are the two hinges: the first lowers each SKU’s coefficient of variation until make-to-stock is forecastable, the second turns furniture into dense freight cheap to source far away and hold in every store, with the customer taking the last mile and the assembly. Customer assembly is best understood not as an independent decision to shift labor onto the customer but as a <strong>consequence</strong> of flat-pack: once a product must ship flat to be cheap freight, it must be assembled somewhere, and the cheapest place is the customer’s living room. The rest follows.</p>
+<hr />
+<h2 id="historical-note">8. Historical note</h2>
+<p>IKEA’s model is old and remarkably stable. Flat-pack dates to the early 1950s: the origin story is that a co-worker removed the legs from a table to fit it into a car, and the packaging idea followed. The point is not the anecdote but its durability: a chain built on narrow variety, flat-pack freight, store-as-warehouse stocking, and customer self-service has held its shape for seventy years while the company grew to tens of billions in sales. <em>(The table-legs origin is an <strong>anecdote</strong>: a single illustrative instance, not evidence for anything; the durability of the model is the substantive point.)</em></p>
+<p>The classic model assumed the customer would drive to a large edge-of-town store and load the car. E-commerce, city living, and home delivery pull against all of those: online is now about 28% of sales, city-format stores are multiplying, and home delivery of flat boxes reintroduces the last-mile cost IKEA had designed onto the customer. How it absorbs the last mile without surrendering the cost advantage self-service bought is the open question, and a good one to hold against Wayfair in Reading 5, which never had the option of pushing the last mile onto the customer at all.</p>
+<hr />
+<h2 id="questions-to-think-about">9. Questions to think about</h2>
+<ol type="1">
+<li>“IKEA doesn’t sell enough variety.” Using the coefficient-of-variation reasoning in §5, argue that IKEA’s narrow range is the <em>cause</em> of its low prices, not a <em>cost</em> of them. Then name a condition under which widening it would be worth it anyway.</li>
+<li>The square-root law seems to say centralization should win on inventory cost, yet IKEA decentralizes finished goods to hundreds of stores. Explain why the law does not force it to centralize: what about IKEA’s demand makes the gains from aggregation small?</li>
+<li>Is customer assembly an independent cost-shifting choice, or a consequence of flat-pack? Defend your answer, and say what would have to be true for IKEA to keep flat-pack freight economics <em>and</em> assemble the product for the customer.</li>
+<li>Flat-pack lets IKEA source far from its markets and still stock every store. If ocean freight costs doubled permanently, which parts of the model would bend first, and would narrow variety help or hurt?</li>
+<li>As online sales grow, IKEA increasingly delivers flat boxes to homes, paying a last-mile cost it had designed onto the customer. Which driver would you adjust to protect the cost advantage, and what would you give up?</li>
+</ol>
+<hr />
+<h2 id="sources-verification">10. Sources &amp; verification</h2>
+<p><strong>Well-sourced (with dates).</strong> FY25 (ended August 31, 2025) figures come from Inter IKEA Group’s and Ingka Group’s FY25 results (October-November 2025) and IKEA’s FY25 retail-sales summary: Inter IKEA Group revenue ~€26.3 bn, total IKEA retail sales ~€44.6 bn, Ingka Group revenue ~€41.5 bn across 31 markets (~88% of retail sales), ~915 million store visits, online ~28% of sales, ~222,000 co-workers, 13 franchisee groups. Supplier base (~2,100 direct suppliers, ~800 home-furnishing, 54 countries, ~two-thirds of production in Europe) and the ~9,500-product range from IKEA’s published supplier and company-information pages. “Design the price tag first,” “transporting air,” low price as “the welcome committee,” and the flat-pack freight logic are direct from IKEA’s value-chain and museum materials. Flat-pack’s early-1950s origin from IKEA Museum.</p>
+<p><strong>Generated for this course (analysis and framing).</strong> The “narrow variety is the precondition” argument via coefficient of variation; the reading of decentralized store inventory as the square-root law meeting its boundary condition; the “flat-pack as cube utilization, assembly as consequence” framing; the driver-by-driver interpretation and through-line; and the original figure (<code>ikea-two-mechanisms</code>).</p>
+<p><strong>Thinner or contested.</strong> IKEA does <strong>not</strong> publish: a single consolidated income statement (the three revenue figures measure different entities and must not be added); a clean total worldwide store or market count (third-party trackers cite ~480 stores / ~60+ markets, unverified against a primary source); specific truck or container <strong>fill-rate</strong> numbers for flat-pack (the freight logic is stated qualitatively only; any hard fill-rate figure is third-party or estimated); or a store-format breakdown or home-delivery volume series (the shift toward online and city formats is directional, not cleanly quantified). The ~9,500 range size and ~800 supplier count are standing round numbers, not audited annual disclosures.</p>
+<p><strong>Further reading.</strong> - Inter IKEA Group and Ingka Group FY25 results (corporate newsrooms, 2025): https://www.inter.ikea.com and https://www.ingka.com - IKEA, “The IKEA value chain” and “For suppliers”: https://www.ikea.com/global/en/our-business/ - IKEA Museum, “Flatpacks”: https://ikeamuseum.com/en/explore/the-story-of-ikea/flatpacks/</p>
+<hr />
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

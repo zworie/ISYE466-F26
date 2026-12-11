@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Final exam study guide – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="ISYE466-566_Final_Study_Guide.pdf" download>PDF</a> <a class="pill" href="ISYE466-566_Final_Study_Guide.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="isye-466566-final-exam-study-guide-fall-2026">ISYE 466/566 · Final Exam Study Guide · Fall 2026</h1>
+<p><strong>When and where:</strong> Monday, December 7, 12:00–1:50 pm, Logistics Lab.</p>
+<p><strong>Scope:</strong> Chopra Chapters 7 (aggregate planning), 10 (cycle inventory) and 11 (safety inventory). Demand forecasting, Chapter 8 and Chapter 12 are not covered. The midterm material (Chapters 1–4) is not covered.</p>
+<p><strong>Materials:</strong> open book; you may use any material related to this course including textbook, homework, solution keys, Excel files, Colab notebooks, etc.</p>
+<p><strong>Tools:</strong> Problem 1 must be solved in Excel with Solver. Problem 2 may be done in Excel or with a calculator.</p>
+<p><strong>Use of AI:</strong> allowed and must be disclosed.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 27%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">Problem</th>
+<th style="text-align: left;">What it is</th>
+<th style="text-align: center;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Aggregate planning: build and solve an LP in Excel, then two variants</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Cycle and safety inventory: four computational parts, each with a short explanation</td>
+<td style="text-align: center;">50</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>This guide was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<p><strong>Public edition.</strong> The exams, the practice exams and their answer keys were distributed to enrolled students and are not part of this public edition. The homework, the lecture notes and the lab notebooks provide practice on the same material.</p>
+<hr />
+<h2 id="problem-1-aggregate-planning">Problem 1: aggregate planning</h2>
+<p>You must be able to <strong>build and solve the Red Tomato aggregate planning model yourself, in Excel with Solver</strong>, starting from a data table. The decision variables for each month <span class="math inline">\(t = 1, \dots, 6\)</span> follow Chopra’s notation: workforce <span class="math inline">\(W_t\)</span>, hired <span class="math inline">\(H_t\)</span>, laid off <span class="math inline">\(L_t\)</span>, overtime hours <span class="math inline">\(O_t\)</span>, inventory <span class="math inline">\(I_t\)</span>, backlog <span class="math inline">\(S_t\)</span>, subcontracted units <span class="math inline">\(C_t\)</span> and production <span class="math inline">\(P_t\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\min \; &amp; \sum_{t} \big( w\, r\, W_t + o\, O_t + c_H H_t + c_L L_t + h\, I_t + b\, S_t + m\, P_t + s\, C_t \big) \\
+\text{s.t. } &amp; W_t = W_{t-1} + H_t - L_t &amp;&amp; \text{(workforce balance)} \\
+&amp; a\, P_t \le r\, W_t + O_t &amp;&amp; \text{(labor capacity)} \\
+&amp; O_t \le \bar{o}\, W_t &amp;&amp; \text{(overtime limit)} \\
+&amp; I_{t-1} - S_{t-1} + P_t + C_t = D_t + I_t - S_t &amp;&amp; \text{(inventory balance)} \\
+&amp; W_t \le W^{\max} &amp;&amp; \text{(floor space)} \\
+&amp; I_6 \ge I^{\text{end}}, \;\; S_6 = 0, \;\; W_6 \ge W^{\text{end}} &amp;&amp; \text{(end of horizon)} \\
+&amp; \text{all variables} \ge 0
+\end{aligned}
+\]</span></p>
+<p>Here <span class="math inline">\(a\)</span> is labor hours per unit, <span class="math inline">\(r\)</span> is regular hours per worker per month, <span class="math inline">\(\bar{o}\)</span> is the overtime limit in hours per worker, <span class="math inline">\(w\)</span> and <span class="math inline">\(o\)</span> are the regular and overtime wages per hour, and <span class="math inline">\(m\)</span> is material cost per unit. Solve as a linear program (Simplex LP, no integer constraints).</p>
+<p><strong>What to report for any plan:</strong></p>
+<ul>
+<li>the monthly plan and the total cost by component;</li>
+<li>the binding constraints (floor space, overtime limit, end-of-horizon conditions);</li>
+<li>which levers absorb the seasonal peak, and in which order.</li>
+</ul>
+<p><strong>Variants.</strong> Expect a baseline and two variants drawn from this list:</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Example</th>
+<th>How it changes the model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A cost change</td>
+<td>Overtime wage, subcontracting price, hiring or layoff cost, holding or backlog cost</td>
+<td>New cost coefficient</td>
+</tr>
+<tr>
+<td>An ending-inventory or no-backlog rule</td>
+<td>Higher ending inventory; no backlog in any month</td>
+<td>New right-hand side, or <span class="math inline">\(S_t = 0\)</span> for every <span class="math inline">\(t\)</span></td>
+</tr>
+<tr>
+<td>A capacity change</td>
+<td>Floor space for more or fewer workers; a new overtime limit</td>
+<td>New <span class="math inline">\(W^{\max}\)</span> or <span class="math inline">\(\bar{o}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>For each variant, report the new plan and its cost, and explain <em>why</em> the plan changed: which lever took up the change, which constraint became binding or slack, and how the actual change in cost compares with the change if the old plan were kept.</p>
+<h2 id="problem-2-cycle-and-safety-inventory">Problem 2: cycle and safety inventory</h2>
+<p><strong>Chapter 10.</strong></p>
+<ul>
+<li>EOQ: <span class="math inline">\(Q^* = \sqrt{2DS/(hC)}\)</span>. Total annual cost: <span class="math inline">\((D/Q)S + (Q/2)hC + DC\)</span>. Cycle inventory is <span class="math inline">\(Q/2\)</span>.</li>
+<li>All-unit quantity discounts: for each price, compute the EOQ, move it up to the break point if it falls below, skip the price if the EOQ is above the next break point, and compare total annual cost including material.</li>
+<li>Explain why lot-size-based discounts raise cycle inventory, and why suppliers offer them.</li>
+</ul>
+<p><strong>Chapter 11.</strong></p>
+<ul>
+<li>Safety inventory: <span class="math inline">\(ss = ROP - D_L\)</span>, with <span class="math inline">\(D_L = D\,L\)</span> and <span class="math inline">\(\sigma_L = \sqrt{L}\,\sigma_D\)</span>.</li>
+<li>Cycle service level: <span class="math inline">\(CSL = F(ROP, D_L, \sigma_L)\)</span>. In Excel: <code>NORMDIST(ROP, D_L, sigma_L, 1)</code>.</li>
+<li>Safety inventory for a target CSL: <span class="math inline">\(ss = F_S^{-1}(CSL)\,\sigma_L\)</span>. In Excel: <code>NORMSINV(CSL)*sigma_L</code>, or equivalently <code>NORMINV(CSL, D_L, sigma_L) - D_L</code>.</li>
+<li>Fill rate: <span class="math inline">\(fr = 1 - ESC/Q\)</span>, with <span class="math inline">\(ESC = -ss\,[1 - F_S(ss/\sigma_L)] + \sigma_L\, f_S(ss/\sigma_L)\)</span>. In Excel: <code>-ss*(1-NORMDIST(ss/sigma_L,0,1,1)) + sigma_L*NORMDIST(ss/sigma_L,0,1,0)</code>.</li>
+<li>These are the function names used in Chopra’s slides and spreadsheets. Current Excel keeps them for compatibility. The newer <code>NORM.DIST</code>, <code>NORM.INV</code>, <code>NORM.S.INV</code> and <code>NORM.S.DIST</code> return the same values, and either form is accepted.</li>
+<li>Uncertain lead time: <span class="math inline">\(\sigma_L = \sqrt{L\,\sigma_D^2 + D^2 s_L^2}\)</span>.</li>
+<li>Aggregation of <span class="math inline">\(k\)</span> regions with equal <span class="math inline">\(\sigma_L\)</span> and pairwise correlation <span class="math inline">\(\rho\)</span>: central <span class="math inline">\(\sigma = \sigma_L\sqrt{k + k(k-1)\rho}\)</span>. With <span class="math inline">\(\rho = 0\)</span>, safety inventory falls by the factor <span class="math inline">\(\sqrt{k}\)</span>.</li>
+<li>Explain the difference between CSL and fill rate, the effect of <span class="math inline">\(Q\)</span> on each, the effect of lead-time variability, and the trade-offs of centralization (response time, transportation cost, correlation).</li>
+</ul>
+<p>Show the formula and the inputs for every calculation.</p>
+<h2 id="excel-normal-distribution-functions-textbook-and-current-names">Excel normal-distribution functions: textbook and current names</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Textbook function (Chopra)</th>
+<th>Use in Ch. 11</th>
+<th>Excel versions</th>
+<th>Current function</th>
+<th>Equivalent in current Excel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORMDIST(x, mean, sd, 1)</code></td>
+<td>CSL from a reorder point: <code>NORMDIST(ROP, D_L, sigma_L, 1)</code></td>
+<td>Kept for backward compatibility in Excel 2010 and later. Microsoft lists it for Excel for Microsoft 365, 2024, 2021, 2019 and 2016 (Windows and Mac).</td>
+<td><code>NORM.DIST</code> (Excel 2010 and later)</td>
+<td><code>NORM.DIST(ROP, D_L, sigma_L, TRUE)</code></td>
+</tr>
+<tr>
+<td><code>NORMDIST(z, 0, 1, 1)</code></td>
+<td>Standard normal CDF <span class="math inline">\(F_S\)</span> in ESC</td>
+<td>Same as above</td>
+<td><code>NORM.S.DIST</code> (Excel 2010 and later)</td>
+<td><code>NORM.S.DIST(ss/sigma_L, TRUE)</code></td>
+</tr>
+<tr>
+<td><code>NORMDIST(z, 0, 1, 0)</code></td>
+<td>Standard normal density <span class="math inline">\(f_S\)</span> in ESC</td>
+<td>Same as above</td>
+<td><code>NORM.S.DIST</code> (Excel 2010 and later)</td>
+<td><code>NORM.S.DIST(ss/sigma_L, FALSE)</code></td>
+</tr>
+<tr>
+<td><code>NORMSDIST(z)</code></td>
+<td>Standard normal CDF (cumulative only)</td>
+<td>Same as above</td>
+<td><code>NORM.S.DIST</code> (Excel 2010 and later)</td>
+<td><code>NORM.S.DIST(z, TRUE)</code></td>
+</tr>
+<tr>
+<td><code>NORMSINV(p)</code></td>
+<td>Safety inventory for a target CSL: <code>NORMSINV(CSL)*sigma_L</code></td>
+<td>Same as above</td>
+<td><code>NORM.S.INV</code> (Excel 2010 and later)</td>
+<td><code>NORM.S.INV(CSL)*sigma_L</code></td>
+</tr>
+<tr>
+<td><code>NORMINV(p, mean, sd)</code></td>
+<td>Reorder point for a target CSL: <code>NORMINV(CSL, D_L, sigma_L)</code></td>
+<td>Same as above</td>
+<td><code>NORM.INV</code> (Excel 2010 and later)</td>
+<td><code>NORM.INV(CSL, D_L, sigma_L)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both forms return the same values in current Excel, and both are accepted on the exam. In the newer functions, the last argument is <code>TRUE</code> for the cumulative distribution and <code>FALSE</code> for the density. The textbook writes the same choice as <code>1</code> or <code>0</code>. Microsoft notes that the older functions may not be available in future versions of Excel.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

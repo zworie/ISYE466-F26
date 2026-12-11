@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Apple – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="apple-supply-chain.pdf" download>PDF</a> <a class="pill" href="apple-supply-chain.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="apple-a-supply-chain-that-works">Apple — a supply chain that works</h1>
+<p><em>ISYE 466/566 · “Supply chains that work” reading series · Reading 6</em></p>
+<blockquote>
+<p><strong>Learning objective.</strong> After this reading you should be able to distinguish demand uncertainty from implied demand uncertainty; explain how a firm’s own product decisions manufacture the uncertainty its supply chain must then absorb; place several products of a single firm at different points on Chopra’s implied uncertainty spectrum; and identify which of the five levers of Chapter 2 — capacity, inventory, time, information, price — Apple leans on and which it deliberately refuses.</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Chapter 2 (achieving strategic fit; Tables 2-1, 2-2, 2-3; Figures 2-2, 2-5, 2-7), Chapter 3 (the six drivers). Forward links: Chapter 13 (transportation and mode choice), Chapter 14 (sourcing), Chapter 18 (segmentation and tailoring), Chapter 19 (resilience).</p>
+<p><strong>AI use.</strong> Background reading, not a graded task. Use AI freely to check a term or push deeper. When Apple appears in a graded assignment, that assignment will state its own AI rule.</p>
+<p><strong>Expected time on task.</strong> About 30–40 minutes.</p>
+<p><strong>A note on sources.</strong> Every load-bearing fact is dated and cited in §10, which separates what Apple discloses from what the press reports and from what was generated for this course. This reading was written on the morning of <strong>September 9, 2026</strong>, hours before Apple’s “Surprise and Shine” event, so the sections describing that launch describe <em>expectations</em>, clearly labelled as such. Facts about the launch will be settled by the time you read this; the framework will not change.</p>
+</blockquote>
+<p><em>This reading was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="why-apple-is-worth-studying">1. Why Apple is worth studying</h2>
+<p>Every reading in this series so far has examined a firm that repeats itself. LEGO molds the same brick it molded in 1958. IKEA narrows its range so demand becomes forecastable. Ethan Allen builds to order. Macy’s and Wayfair distribute goods other people made. All five are, in the end, supply chains built to serve demand that history has something to say about.</p>
+<p>Apple’s hardest supply chain problem is the one where history has nothing to say. On <strong>September 9, 2026</strong>, Apple is expected to announce its first foldable iPhone. Whatever it costs and whatever it is called, three things about it are already certain. It is a product category Apple has never shipped, so there is no prior-generation sales curve to scale. It will be available for pre-order within days and on sale within weeks, so the quantity decision cannot wait for evidence. And a large fraction of the units sold in its first quarter will have been committed to production before a single customer had the chance to want one.</p>
+<p>That is the decision problem Chopra’s Chapter 2 exists to describe, and it is worth being precise about whose problem it is. Nobody imposed it on Apple. Apple chose to enter a category seven years after the first competitor, chose to launch on a fixed annual calendar, chose to promise launch-day availability in most of the world simultaneously, and chose to sell several models in several finishes and several storage tiers rather than one phone in one configuration. <strong>Each of those choices raised the uncertainty its own supply chain then had to absorb.</strong> Reading Apple as a firm that is unusually good at forecasting gets the causation backwards. Apple is a firm that is unusually good at <em>not needing</em> to forecast well, which is a different and more interesting skill.</p>
+<p>The single number that makes the point is on the balance sheet, and §6.2 returns to it: at the end of fiscal 2025, Apple held <strong>9.4 days of inventory</strong>. A company that manufactures and sells hundreds of millions of physical devices a year, into the highest-uncertainty launches in consumer electronics, keeps roughly a week and a half of stock. Something absorbs that uncertainty, and it is not inventory. Working out what does is the point of this reading.</p>
+<hr />
+<h2 id="the-business-in-brief">2. The business in brief</h2>
+<p>Apple Inc. designs and sells consumer hardware — iPhone, Mac, iPad, Watch, AirPods, Vision Pro — together with the software and services that run on it. In fiscal 2025, the year ended <strong>September 27, 2025</strong>, it reported <strong>net sales of $416,161 million</strong> (up from $391,035 million the prior year), <strong>cost of sales of $220,960 million</strong>, and therefore a gross margin of <strong>46.9 percent</strong>. On the balance sheet at that date, <strong>inventories were $5,718 million</strong> and accounts receivable were $39,777 million.</p>
+<p>Two structural facts govern everything that follows.</p>
+<p>First, <strong>Apple does not own the factories that make its products.</strong> Final assembly is performed by contract manufacturers, and components come from a large, published supplier base: Apple’s supplier list covering fiscal 2023 states that it “represents 98 percent of our direct spend for materials, manufacturing, and assembly of our products worldwide,” and runs to roughly two hundred supplier entries. The manufacturing locations in that list are heavily concentrated in <strong>China mainland</strong>, followed by Taiwan, Japan, South Korea, Southeast Asia, and the United States.</p>
+<p>But the second fact qualifies the first, and getting the qualification right is essential. <strong>Apple does not merely buy finished parts; it specifies, funds, and co-develops the processes that make them.</strong> Tooling, production lines, and process development at supplier sites are Apple-specified and frequently Apple-financed. The consequence for our framework is that “outsourced manufacturing” is a misleading description. Apple has outsourced the <em>ownership</em> of capacity while retaining the <em>design</em> of capacity — which, as §6.1 argues, is what lets it treat capacity as a lever it can pull rather than an asset it must live with.</p>
+<p>The through-line: Apple owns the product design, the customer relationship, the demand-shaping instruments, and the specification of how things are made. It does not own the buildings.</p>
+<hr />
+<h2 id="apples-competitive-strategy">3. Apple’s competitive strategy</h2>
+<p>Chopra begins with customer needs, because the needs a firm chooses to serve determine the supply chain it must build. Apple competes on <strong>product innovation</strong>, on <strong>integration</strong> between hardware, software, and services, on <strong>brand</strong>, and — critically for us — on <strong>availability at launch</strong>. It does not compete on price; it charges a premium and earns a 47 percent gross margin doing so.</p>
+<p>Table 2-1 lists six customer-need attributes and the direction each pushes implied demand uncertainty. Apple’s strategy moves five of the six the wrong way:</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Table 2-1 attribute</th>
+<th>Apple’s choice</th>
+<th>Effect on implied uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range of quantity required</td>
+<td>Launch-week demand spikes far above steady state</td>
+<td>Increases</td>
+</tr>
+<tr>
+<td>Response time tolerated</td>
+<td>Pre-order Saturday, delivery the following Friday</td>
+<td>Increases</td>
+</tr>
+<tr>
+<td>Variety of products required</td>
+<td>Multiple models × finishes × storage tiers</td>
+<td>Increases</td>
+</tr>
+<tr>
+<td>Required service level</td>
+<td>Launch-day availability, most markets at once</td>
+<td>Increases</td>
+</tr>
+<tr>
+<td>Rate of innovation</td>
+<td>Annual cycle; a new category in 2026</td>
+<td>Increases</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Apple retail, apple.com, carriers, third-party retail</td>
+<td>Increases</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is not a firm minimizing its exposure. It is a firm accepting maximum exposure on every axis because the margin available from doing so exceeds the cost of absorbing it. This is Table 2-2’s correlation seen from the inside: high implied uncertainty travels with high product margin, and Apple’s 46.9 percent gross margin is the compensation for a demand profile it manufactured on purpose.</p>
+<p><strong>Apple’s demand is a portfolio, not a point.</strong> At least four profiles coexist:</p>
+<p>The <strong>new category</strong> — the foldable in 2026, Vision Pro in 2024 — carries the highest implied demand uncertainty in the company. No history, no established segment size, no reliable read on price elasticity.</p>
+<p>The <strong>annual flagship refresh</strong> — the Pro models — carries high but <em>structured</em> uncertainty. Total volume is forecastable within a range from prior generations; what is not forecastable is the split across finishes, capacities, and markets. The aggregate is knowable; the mix is not.</p>
+<p>The <strong>carry-over lineup</strong> — prior-year models kept in the range at lower prices — is the most forecastable hardware Apple sells. A year of observed demand exists, the process is fully mature, and the price point is stable.</p>
+<p><strong>Accessories and services</strong> sit at the bottom of the spectrum: high volume, stable demand, negligible innovation risk per unit.</p>
+<p>A supply chain fitted to the average of those four would serve none of them. §5 is about what Apple does instead.</p>
+<hr />
+<h2 id="the-supply-chain-described">4. The supply chain, described</h2>
+<p><strong>Make versus buy.</strong> Buy, with control. No owned volume manufacturing; components from a global supplier base; final assembly by contract manufacturers concentrated in China mainland and increasingly in India and Vietnam.</p>
+<p><strong>The flow.</strong> Components are fabricated and sub-assembled across East and Southeast Asia — displays, processors, sensors, casings, batteries — and converge on assembly sites, where finished devices are built, tested, and packed. From there, finished goods move to regional markets and into four channels: Apple’s own retail stores, apple.com, carrier partners, and third-party retail. The reverse flow (trade-in, repair, recycling) is real but outside this reading.</p>
+<p><strong>The critical asymmetry: components move slowly, finished goods move fast.</strong> A display panel or a processor is committed months ahead — fabrication capacity is booked, tooling is cut, yields are qualified. The finished device, by contrast, is often <strong>air-freighted</strong>, at a per-unit cost that is a multiple of ocean freight, because a phone’s value-to-weight ratio makes that arithmetic work and because the calendar does not permit five weeks at sea. Compare Wayfair from Reading 5, whose low value-to-weight ratio makes fast transport ruinous. Apple sits at the opposite extreme of exactly the same trade-off: a small, light, expensive product is the ideal candidate for buying time with freight.</p>
+<p><strong>Where the push/pull boundary sits, and what moves it.</strong> For most of the lineup the boundary sits at finished goods: devices are built to forecast and pulled from stock. The launch of a new product is the case where that boundary is uncomfortably far forward — units must be built before demand is observed. <strong>Pre-order is the instrument that drags the boundary backwards.</strong> In the window between announcement and availability, orders arrive at configuration level while a substantial share of the quarter’s production is still being built or is in transit. Demand becomes <em>observed</em> rather than <em>forecast</em> before the expensive commitments are locked. §6.4 treats this as the information lever, which is where it belongs.</p>
+<hr />
+<h2 id="strategic-fit-chopra-ch.-2">5. Strategic fit (Chopra Ch. 2)</h2>
+<p>Chopra’s test is that supply chain responsiveness should match the implied uncertainty the competitive strategy creates, with the additional discipline that responsiveness costs money and should be bought only where uncertainty justifies it. Figure 2-2 is titled the implied uncertainty <em>(demand <strong>and</strong> supply)</em> spectrum, and Apple is the case that shows why both words earn their place.</p>
+<p><strong>The demand axis is straightforward</strong>: the four profiles of §3, spread from the foldable at the top to accessories at the bottom.</p>
+<p><strong>The supply axis is where the 2026 foldable becomes instructive.</strong> Table 2-3 lists the supply-source conditions that raise supply uncertainty: frequent breakdowns, unpredictable and low yields, poor quality, limited capacity, inflexible capacity, and an evolving production process. A first-generation foldable scores badly on most of them. Press reporting indicates that Samsung Display, working as Apple’s <strong>exclusive</strong> supplier of the foldable panel, was required to clear yields <strong>above 80 percent</strong> before being approved to produce modules, with initial volumes on the order of <strong>three million panels</strong> for 2026 — figures attributed to <em>The Elec</em> and reported secondhand, so indicative rather than disclosed.</p>
+<p>Two structural readings of those numbers matter more than their precision. First, at an 80 percent yield on the device’s most expensive component, <strong>panel capacity is not panel output</strong>: one in five is scrapped, and the gap between what a line can run and what it can ship is itself a source of uncertainty. Second, <strong>a single exclusive supplier is inflexible supply capacity by definition</strong> — there is no second source to shift volume to if yields disappoint or a line goes down.</p>
+<p>So the foldable sits in the upper-right region of Figure 2-2: high demand uncertainty <em>and</em> high supply uncertainty, the hardest position in the chapter. The Pro models sit high on demand and low on supply — mature processes, multiple qualified suppliers, known yields. Accessories sit low on both.</p>
+<p><strong>The fit argument is therefore a tailoring argument.</strong> Apple does not run one supply chain at one level of responsiveness. It runs a highly responsive chain for new categories and launch quarters — flexible bought capacity, air freight, pre-order information, premium pricing — and a comparatively efficient one for carry-over models and accessories, where ocean freight, longer lead times, and steady replenishment are adequate. The two share nearly all their assets: the same suppliers, the same assembly partners, the same distribution network, the same stores. That shared-asset, differentiated-service pattern is Chapter 2’s tailoring section, and it is Chapter 18 in miniature.</p>
+<hr />
+<h2 id="the-six-drivers-chopra-ch.-3">6. The six drivers (Chopra Ch. 3)</h2>
+<p>Chapter 3 sets out six drivers — three logistical (facilities, inventory, transportation) and three cross-functional (information, sourcing, pricing). Chapter 2 sets out five levers for absorbing uncertainty. They are not two unrelated lists; they are the same machinery described at two levels, and lining them up is the most useful thing this reading can do:</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ch. 2 lever (Fig. 2-7)</th>
+<th>Ch. 3 driver</th>
+<th>Apple’s setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capacity</td>
+<td>Facilities</td>
+<td>Heavy — bought and specified, not owned</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Inventory</td>
+<td>Deliberately thin — 9.4 days</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Transportation</td>
+<td>Heavy — air freight, both directions of the lever</td>
+</tr>
+<tr>
+<td>Information</td>
+<td>Information</td>
+<td>Heaviest — pre-order as a measurement instrument</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Pricing</td>
+<td>Heavy — premium pricing as a supply-management tool</td>
+</tr>
+<tr>
+<td><em>(no lever)</em></td>
+<td>Sourcing</td>
+<td>Arguably Apple’s primary instrument — see §6.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The mismatch in the last row is not a defect in the textbook to be papered over. It is the most interesting thing on the table, and §6.5 takes it seriously.</p>
+<h3 id="facilities">6.1 Facilities</h3>
+<p>Apple’s facilities decision is to <strong>buy capacity rather than own it, while specifying how it is built.</strong> Assembly and component capacity sit on other companies’ balance sheets, in other companies’ buildings, but to Apple’s design and often on Apple’s money.</p>
+<p>The reason this is a <em>lever</em> and not merely a cost structure is that excess capacity and flexible capacity are the two things Chapter 2 asks of this lever, and paying a partner to hold both is cheaper than owning both. When a mix forecast is wrong — the darker finish outsells the lighter one two to one — the correction requires capacity that can be redirected, and redirecting a supplier’s line under contract is faster than retooling a line you own. The price of this arrangement is paid in §6.5: control over capacity that you do not own is control that must be continuously purchased and negotiated.</p>
+<p><em>Net: capacity is bought heavily and used as the primary physical buffer, in place of inventory.</em></p>
+<h3 id="inventory">6.2 Inventory</h3>
+<p>The defining number of this reading. Apple’s fiscal 2025 inventories of <strong>$5,718 million</strong> against cost of sales of <strong>$220,960 million</strong> work out to:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Calculation</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days of inventory</td>
+<td>365 × 5,718 / 220,960</td>
+<td><strong>9.45 days</strong></td>
+</tr>
+<tr>
+<td>Inventory turns</td>
+<td>220,960 / 5,718</td>
+<td><strong>38.6× per year</strong></td>
+</tr>
+<tr>
+<td>Inventory as share of net sales</td>
+<td>5,718 / 416,161</td>
+<td><strong>1.37%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Set that beside Reading 5. Wayfair’s inventory is about 0.6 percent of sales — lower — but Wayfair achieves it by <strong>not owning the goods at all</strong>: suppliers hold the stock and drop-ship it. Apple owns what it sells, manufactures physical hardware in enormous volume, and still holds nine and a half days of it.</p>
+<p>This is a refusal to use the most common lever in practice. Chapter 2 is explicit that inventory is the lever firms reach for first, and Apple reaches for it least. The refusal is only viable because the other four levers are pulled hard: capacity flexibility substitutes for buffer stock, air freight substitutes for forward positioning, pre-order information substitutes for a forecast cushion, and premium pricing pays for all three. <strong>Read the nine days as a result, not a policy.</strong> It is what is left over when uncertainty has been absorbed everywhere else.</p>
+<p><em>Net: inventory is the lever Apple declines to use, which is only possible because it over-invests in the rest.</em></p>
+<h3 id="transportation">6.3 Transportation</h3>
+<p>Transportation is the <strong>time</strong> lever, and Chapter 2 defines that lever as the combination of speedy supply and customers’ willingness to wait. Apple works both halves.</p>
+<p>On the supply side, finished devices move by <strong>air</strong> from Asian assembly to distant markets. Air freight costs a large multiple of ocean freight per unit, and for a device with a high value-to-weight ratio and a launch date the arithmetic favours it: weeks of commitment lag are converted into days. The best-documented single instance is not a launch at all. In <strong>April 2025</strong>, ahead of anticipated tariffs, Apple airlifted roughly <strong>600 tonnes — more than a million iPhones — out of India</strong>, with March air shipments reported at about <strong>$2 billion</strong>. That was a tariff response rather than a launch ramp, and it should not be presented as one; what it demonstrates is the <em>magnitude</em> of the time lever Apple is willing and able to pull when the value of speed spikes.</p>
+<p>On the demand side, the lever runs the other way, and this half is easy to miss. A launch-day queue, a pre-order window, and a “ships in 3–4 weeks” estimate are all instances of <strong>the customer supplying tolerance for delay</strong>. Willingness to wait is the cheapest form of the time lever in the chapter, and a strong brand is what makes it available. Apple’s ability to sell a device that will arrive in a month is a supply chain asset created by marketing.</p>
+<p><em>Net: transportation is bought expensively on the supply side and granted freely by customers on the demand side.</em></p>
+<h3 id="information">6.4 Information</h3>
+<p>If one driver explains Apple, it is this one, and the argument of this reading is that <strong>pre-order is best understood as a measurement instrument rather than a sales channel.</strong></p>
+<p>Consider what the pre-order window does. Announcement and availability are separated by a few days, and in that interval Apple receives a large, self-selected sample of real demand at <strong>configuration level</strong> — model, finish, capacity, market, channel — expressed by customers who have committed money. This happens <em>before</em> the bulk of the quarter’s production has been built, and while a large share of what has been built is still in the air. Three consequences follow:</p>
+<ul>
+<li><strong>The mix decision becomes reversible.</strong> Aggregate volume was always roughly forecastable; the mix never was. Pre-order data arrives precisely on the dimension where forecasting fails, and early enough to redirect capacity (§6.1) and re-route freight (§6.3).</li>
+<li><strong>The forecast is replaced by an observation.</strong> Chapter 2 says information reduces uncertainty. Pre-order does not improve a forecast; it substitutes measurement for forecasting on the highest-uncertainty items in the range.</li>
+<li><strong>It makes the thin inventory position survivable.</strong> Nine days of stock is only tolerable if you learn what to build very early. Pre-order is how the learning happens.</li>
+</ul>
+<p>Pre-order is also, of course, marketing: it concentrates demand, generates coverage, and secures cash. Both readings are true. The operational reading is the one that explains the balance sheet.</p>
+<p><em>Net: information is the lever Apple leans on hardest, and it is what finances the restraint on every other lever.</em></p>
+<h3 id="sourcing-the-driver-with-no-lever">6.5 Sourcing — the driver with no lever</h3>
+<p>Chapter 2 has five levers; Chapter 3 has six drivers; <strong>sourcing is the driver with no corresponding lever.</strong> For most firms in the textbook the omission is harmless. For Apple it is the omission that matters most, because supplier selection and supplier development are plausibly its primary uncertainty-absorbing activity.</p>
+<p>Consider what sits in this driver and nowhere else. The decision to fund and specify a supplier’s production process, so that a component that did not previously exist at volume can be manufactured to a yield that makes a product viable — the Samsung Display foldable panel is exactly this. The decision to qualify one supplier exclusively, accepting inflexible capacity in exchange for capability and secrecy. The decision to concentrate assembly in China mainland, and the slower decision to diversify toward India and Vietnam. None of these is capacity, inventory, time, information, or price. All of them determine how much uncertainty exists to be absorbed in the first place.</p>
+<p>This is worth stating precisely, because it is a claim about the framework rather than about Apple. <strong>The five levers are instruments for absorbing a given quantity of uncertainty. Sourcing changes the quantity.</strong> A supplier whose yields improve from 60 to 80 percent has not been buffered against; the uncertainty has been reduced at source. That is a different kind of act, and Chapter 2’s lever list does not contain it — which is one good reason Chapter 3 adds a sixth driver and Chapter 14 devotes a chapter to it.</p>
+<p>The bill for this driver comes due in Chapter 19. A supplier base concentrated in one country, with single-sourced critical components, is efficient, capable, and exposed. The April 2025 airlift is a small, visible instance of paying that bill.</p>
+<p><em>Net: sourcing is where Apple reduces uncertainty rather than absorbing it — and where its concentration risk lives.</em></p>
+<h3 id="pricing">6.6 Pricing</h3>
+<p>Apple prices new products high and holds premium pricing over the life of the range, discounting through carry-over models rather than markdowns on current ones.</p>
+<p>Chapter 2 gives the first reason: Table 2-2 pairs high implied uncertainty with high margin, and 46.9 percent gross margin is what pays for flexible bought capacity, air freight, forecast error, and the occasional write-off. A low-margin firm cannot afford Apple’s levers.</p>
+<p>The second reason is that <strong>price is a supply-management instrument, not only a revenue one.</strong> A launch price at or above $2,000 for a first-generation foldable rations genuinely scarce early supply toward the customers who value it most, and it does so without a queue, a lottery, or a stockout that damages the brand. The same logic covers Vision Pro’s $3,499 launch price. Reported expectations of a $100–$300 increase on the 2026 Pro line, if they prove correct, belong in the same category: a price that both captures margin and shapes the quantity that must be built.</p>
+<p>Read this way, price and inventory are substitutes. A firm unwilling to hold stock against uncertain demand can instead set a price that reduces and stabilizes the quantity demanded. Apple does the latter.</p>
+<p><em>Net: pricing funds the responsive chain and shapes demand into something the thin one can serve.</em></p>
+<hr />
+<h2 id="putting-it-together">7. Putting it together</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Apple’s choice</th>
+<th>Leans…</th>
+<th>Serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facilities</td>
+<td>Buy and specify capacity; own no volume plants</td>
+<td>Responsive</td>
+<td>Flexibility without fixed assets</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>9.4 days; 38.6 turns; 1.4% of sales</td>
+<td>Efficient (extreme)</td>
+<td>Low obsolescence on fast-cycling products</td>
+</tr>
+<tr>
+<td>Transportation</td>
+<td>Air freight for finished goods; customer willingness to wait</td>
+<td>Responsive (costly)</td>
+<td>Buying back commitment lag</td>
+</tr>
+<tr>
+<td>Information</td>
+<td>Pre-order as configuration-level measurement</td>
+<td>Responsive (core)</td>
+<td>Replacing forecast with observation</td>
+</tr>
+<tr>
+<td>Sourcing</td>
+<td>Fund and specify supplier processes; exclusive critical parts</td>
+<td>Both</td>
+<td>Reducing uncertainty at source; the concentration risk</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>Premium at launch; discount via carry-over models</td>
+<td>Responsive</td>
+<td>Margin to fund the levers; rationing scarce supply</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The through-line.</strong> Apple manufactures its own implied demand uncertainty — through variety, innovation, a fixed annual calendar, and a launch-day availability promise — and then absorbs it almost everywhere except inventory. The lever it pulls hardest is information: pre-order converts the launch forecast into a launch measurement early enough that capacity can be redirected and freight re-routed while the product is still in the air. Premium pricing pays for that machinery and shapes demand into something nine days of stock can serve. <strong>The nine days are not the strategy; they are what the strategy leaves behind.</strong></p>
+<hr />
+<h2 id="what-kind-of-claim-is-apples-supply-chain-is-excellent">8. What kind of claim is “Apple’s supply chain is excellent”?</h2>
+<p>Reading 5 drew a distinction worth applying here. Some results in this course are <strong>derived</strong> — the square-root law, the risk-pooling result — and hold regardless of which firms exist. Others are <strong>codified practices</strong>: observed to work, named afterwards, repeated. “Hold minimal inventory and buy flexibility instead” is the second kind, and Apple is the exemplar rather than the proof.</p>
+<p>The boundary conditions are visible in Apple’s own design. The pattern requires a <strong>high value-to-weight ratio</strong>, or air freight is not affordable (Wayfair’s furniture fails this). It requires <strong>high gross margin</strong>, or the flexible capacity and expedited freight cannot be paid for. It requires a <strong>brand strong enough that customers will wait</strong>, or the time lever loses its cheap half. And it requires <strong>enough scale to fund a supplier’s tooling</strong>, or the sourcing driver of §6.5 is unavailable. Remove any one and the design collapses. A mid-market manufacturer that copies Apple’s nine days of inventory without Apple’s margin, freight economics, brand patience, or supplier leverage has not adopted a best practice; it has removed its only buffer.</p>
+<p>The concentration risk is the other half of the honest account. A supplier base heavily concentrated in one country, with critical components single-sourced for capability and secrecy, is what makes the capability possible and what makes the chain fragile. That is Chapter 19’s subject, and it is not a flaw in Apple’s design so much as the price of it.</p>
+<hr />
+<h2 id="questions-to-think-about">9. Questions to think about</h2>
+<ol type="1">
+<li>Apple holds 9.4 days of inventory; Wayfair holds about 0.6 percent of sales but owns almost none of its goods. Which firm is taking more inventory <em>risk</em>, and what does the comparison show about reading a balance-sheet ratio without knowing who holds title?</li>
+<li>Pre-order is described here as the information lever rather than a sales channel. Construct the counter-argument — that pre-order is primarily marketing and its operational value is incidental. What evidence would settle it?</li>
+<li>A first-generation foldable sits high on both axes of Figure 2-2. If you could reduce only one of the two uncertainties, which would you choose, and which lever or driver would you use?</li>
+<li>Chapter 2 offers five levers; Chapter 3 offers six drivers; sourcing is the driver with no lever. Is that a gap in the framework or a signal that sourcing is a different kind of act? Defend one reading.</li>
+<li>Apple’s design requires high margin, high value-to-weight ratio, a patient brand, and supplier leverage. Name a firm that has two of the four, and say which element of Apple’s approach it could adopt and which would destroy it.</li>
+<li>Suppose the foldable’s panel yield came in at 55 percent rather than above 80. Walk through which of the five levers Apple would have to pull harder, and estimate what each would cost it.</li>
+<li>Apple’s air freight and its concentrated supplier base both buy responsiveness while creating exposure. Which is easier to unwind under pressure, and what does that imply about which risk to hedge first?</li>
+</ol>
+<hr />
+<h2 id="sources-verification">10. Sources &amp; verification</h2>
+<p><strong>Disclosed by Apple (with dates).</strong> Fiscal 2025 net sales of $416,161M, prior-year net sales of $391,035M, cost of sales of $220,960M, inventories of $5,718M, and accounts receivable of $39,777M, for the year ended September 27, 2025 — Apple Q4 FY2025 consolidated financial statements. Supplier list header language (“98 percent of our direct spend for materials, manufacturing, and assembly of our products worldwide”) and the roughly two hundred supplier entries with manufacturing locations concentrated in China mainland — Apple Supplier List covering <strong>fiscal year 2023</strong>; a more recent edition may exist and was not consulted. CEO transition effective September 1, 2026, with John Ternus as CEO and Tim Cook as executive chairman — Apple Newsroom, April 2026. Event date, name, and 10:00 a.m. Pacific start — Apple Events.</p>
+<p><strong>Press reporting of expectations, unconfirmed at the time of writing.</strong> Foldable iPhone configuration and a launch price “at least $2,000”; iPhone 18 Pro finishes and a reported $100–$300 increase; pre-order Saturday September 12 and availability Friday September 18; deferral of the standard iPhone 18 to spring 2027 — MacRumors September 2026 event preview and TechCrunch, September 8, 2026. Samsung Display as exclusive foldable panel supplier, yields above 80 percent prior to approval, and approximately three million panels for 2026 — AppleInsider, June 22, 2026, attributing <em>The Elec</em>; this is secondhand and not disclosed by either company.</p>
+<p><strong>Reported facts, dated.</strong> The April 2025 airlift of roughly 600 tonnes and more than one million iPhones from India, and approximately $2 billion of air shipments in March 2025 — Reuters, as reported by CNBC and Fortune, April 2025. Note that this was a response to anticipated tariffs, not a product launch.</p>
+<p><strong>Generated for this course (analysis and framing).</strong> The mapping of Apple’s strategy onto all six rows of Table 2-1; the four-profile reading of Apple’s demand; the placement of the foldable in the high-demand, high-supply-uncertainty corner of Figure 2-2; the lever-to-driver crosswalk table in §6; the argument that pre-order is best read as a measurement instrument; the argument that Apple’s nine days of inventory is a residual rather than a policy; the claim that sourcing changes the quantity of uncertainty rather than absorbing it; the boundary-condition analysis in §8; and the Wayfair comparisons.</p>
+<p><strong>Thinner, and flagged.</strong> Vision Pro’s $3,499 launch price is Apple’s announced U.S. figure but was not re-verified for this reading; check it before using it in a graded task. The characterization of Apple as funding and specifying supplier tooling and process development is well established in trade reporting and in Apple’s own descriptions of its supplier programs, but no single citation is offered here and no dollar figures are asserted. The claim that finished iPhones move predominantly by air is well established in practice; <strong>Apple does not disclose its mode split</strong>, and no percentage is asserted. Per-model production volumes, launch-quarter inventory positions, supplier capacity figures, and the split of assembly among China, India, and Vietnam are <strong>not disclosed</strong> and are not asserted anywhere above.</p>
+<p><strong>Further reading.</strong> - Apple Inc., Q4 FY2025 consolidated financial statements: https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf - Apple Inc., fiscal 2025 Form 10-K (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm - Apple Newsroom, “Tim Cook to become Apple executive chairman; John Ternus to become Apple CEO” (April 2026): https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/ - AppleInsider, “Samsung Display milestone moves the iPhone Fold beyond rumor territory” (June 22, 2026): https://appleinsider.com/articles/26/06/22/samsung-display-milestone-moves-the-iphone-fold-beyond-rumor-territory - CNBC, “Apple airlifted iPhones worth a record $2 billion from India in March” (April 15, 2025): https://www.cnbc.com/2025/04/15/apple-airlifted-iphones-worth-a-record-2-billion-from-india-in-march-as-trump-tariffs-loomed.html - Chopra, <em>Supply Chain Management</em>, 8th ed., Chapters 2 and 3; forward to 13, 14, 18, 19.</p>
+<hr />
+<p><em>Reading 6 in the “Supply chains that work” series. Written September 9, 2026, before Apple’s “Surprise and Shine” event; launch specifics are labelled as expectations throughout.</em></p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

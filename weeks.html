@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Weeks – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="index.html">Home</a></li><li><a href="weeks.html" aria-current="page">Weeks</a></li><li><a href="homework.html">Homework</a></li><li><a href="resources.html">Resources</a></li><li><a href="project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+<section class="hero"><div class="wrap"><h1>Weeks</h1><p>Read the lecture note, then run the notebook.</p></div></section>
+<main id="main" class="wrap">
+<p class="legend"><span class="chip notes">Notes</span><span class="chip lab">Lab · Colab</span><span class="chip hw">Homework</span><span class="chip extra">Extra</span></p><h2 class="section-title p1">Part 1 · Strategy and network design</h2><div class="cards"><article class="week p1" id="w1">
+  <header><span class="badge" aria-hidden="true">1</span><hgroup><p class="eyebrow">Week 1</p><h2>Introduction to supply chains</h2></hgroup></header>
+  <p>Course overview, the tools and AI workflow, and what a supply chain is.</p>
+  <footer><a class="chip reading" href="readings/lego-supply-chain.html">LEGO</a><a class="chip hw" href="homework/2026 Fall ISYE 466 566 Homework 1.html">HW 1</a></footer>
+</article><article class="week p1" id="w2">
+  <header><span class="badge" aria-hidden="true">2</span><hgroup><p class="eyebrow">Week 2</p><h2>Optimization review</h2></hgroup></header>
+  <p>Translate a supply chain decision into a linear optimization model.</p>
+  <footer><a class="chip notes" href="lectures/02-optimization-review/ISYE466-566_S3-S5_Notes_Optimization_Review.html">Notes</a></footer>
+</article><article class="week p1" id="w3">
+  <header><span class="badge" aria-hidden="true">3</span><hgroup><p class="eyebrow">Week 3</p><h2>Solving LPs in AMPL</h2></hgroup></header>
+  <p>Solve the supply chain LP models in Colab and read the full sensitivity report.</p>
+  <footer><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/02-optimization-review/ISYE466-566_S5_Lab_AMPL_Solving_Sensitivity.ipynb" target="_blank" rel="noopener">Lab<span class="sr"> (opens in Colab)</span></a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/02-optimization-review/ISYE466-566_S5_Lab_AMPL_StepByStep.ipynb" target="_blank" rel="noopener">Step-by-step lab<span class="sr"> (opens in Colab)</span></a><a class="chip reading" href="readings/apple-supply-chain.html">Apple</a></footer>
+</article><article class="week p1" id="w4">
+  <header><span class="badge" aria-hidden="true">4</span><hgroup><p class="eyebrow">Week 4</p><h2>Strategic fit and drivers</h2></hgroup></header>
+  <p>Strategic fit and the supply chain drivers, compared across four furniture chains.</p>
+  <footer><a class="chip reading" href="readings/ikea-supply-chain.html">IKEA</a><a class="chip reading" href="readings/wayfair-supply-chain.html">Wayfair</a><a class="chip reading" href="readings/macys-supply-chain.html">Macy&#x27;s</a><a class="chip reading" href="readings/ethan-allen-supply-chain.html">Ethan Allen</a><a class="chip reading" href="readings/furniture-comparison-synthesis.html">Synthesis</a><a class="chip exercise" href="handouts/handout-design-your-furniture-supply-chain.html">Handout</a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/04-network-design/ISYE466-566_S7_Lab_AMPL_CapacitatedPlantLocation_SunOil.ipynb" target="_blank" rel="noopener">SunOil lab<span class="sr"> (opens in Colab)</span></a><a class="chip notes" href="lectures/04-network-design/indexing-convention-capacitated-plant-location.html">Indexing note</a></footer>
+</article><article class="week p1" id="w5">
+  <header><span class="badge" aria-hidden="true">5</span><hgroup><p class="eyebrow">Week 5</p><h2>Distribution networks</h2></hgroup></header>
+  <p>Three broad distribution network designs and how each performs on service and cost.</p>
+  <footer><a class="chip notes" href="lectures/03-distribution-networks/Distribution-Networks-Amazon-lecture-note.html">Notes</a><a class="chip slides" href="lectures/03-distribution-networks/Distribution-Networks-Amazon.pdf">Slides</a><a class="chip reading" href="readings/distribution-network-designs.html">Network designs</a><a class="chip reading" href="readings/amazon-supply-chain.html">Amazon</a></footer>
+</article><article class="week p1" id="w6">
+  <header><span class="badge" aria-hidden="true">6–7</span><hgroup><p class="eyebrow">Week 6–7</p><h2>Network design</h2></hgroup></header>
+  <p>The four network design decisions, the models that make them, and midterm review.</p>
+  <footer><a class="chip notes" href="lectures/04-network-design/SHIELD-Illinois-network-design-lecture-note.html">SHIELD Illinois</a><a class="chip slides" href="lectures/04-network-design/SHIELD-Illinois-network-design.pdf">Slides</a><a class="chip reading" href="readings/SHIELD-Illinois-network-design-reading.html">Reading</a><a class="chip notes" href="lectures/04-network-design/network-design-procedure-lecture-note.html">Design procedure</a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/04-network-design/ISYE466-566_Ch4_AMPL_Gravity_SteelAppliances.ipynb" target="_blank" rel="noopener">Gravity lab<span class="sr"> (opens in Colab)</span></a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/04-network-design/ISYE466-566_Ch4_AMPL_TelecomOptic_Merger.ipynb" target="_blank" rel="noopener">Merger lab<span class="sr"> (opens in Colab)</span></a><a class="chip exercise" href="handouts/tallgrass-linked-network-design-exercise.html">Tallgrass exercise</a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/04-network-design/ISYE466-566_S11_Lab_AMPL_Tallgrass_LinkedNetworkDesign.ipynb" target="_blank" rel="noopener">Tallgrass lab<span class="sr"> (opens in Colab)</span></a><a class="chip extra" href="lectures/04-network-design/shield_network.py">shield_network.py</a><a class="chip prep" href="exam-prep/ISYE466-566_Midterm_Prep_Guide.html">Midterm prep</a></footer>
+</article></div><h2 class="section-title p2">Part 2 · Planning and operations</h2><div class="cards"><article class="week p2" id="w8">
+  <header><span class="badge" aria-hidden="true">8</span><hgroup><p class="eyebrow">Week 8</p><h2>Demand forecasting</h2></hgroup></header>
+  <p>Forecast a demand series with a fixed procedure and time-series methods. Midterm on Wednesday.</p>
+  <footer><a class="chip notes" href="lectures/05-demand-forecasting/Forecasting-Standard-Procedure.html">Procedure</a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/05-demand-forecasting/Forecasting-Champagne-Lecture.ipynb" target="_blank" rel="noopener">Champagne lab<span class="sr"> (opens in Colab)</span></a><a class="chip slides" href="lectures/05-demand-forecasting/Forecasting-Champagne-Case.pdf">Champagne case</a><a class="chip data" href="lectures/05-demand-forecasting/data/champagne_sales.csv">champagne_sales.csv</a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/05-demand-forecasting/Forecasting-Template.ipynb" target="_blank" rel="noopener">Template<span class="sr"> (opens in Colab)</span></a><a class="chip extra" href="lectures/05-demand-forecasting/forecast_toolkit.py">forecast_toolkit.py</a></footer>
+</article><article class="week p2" id="w9">
+  <header><span class="badge" aria-hidden="true">9</span><hgroup><p class="eyebrow">Week 9</p><h2>Forecasting with machine learning; aggregate planning</h2></hgroup></header>
+  <p>Demand forecasting as supervised learning, then aggregate planning as a linear program.</p>
+  <footer><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/05-demand-forecasting/Forecasting-ML-Dominicks-OJ-Lecture.ipynb" target="_blank" rel="noopener">Dominick&#x27;s lab<span class="sr"> (opens in Colab)</span></a><a class="chip slides" href="lectures/05-demand-forecasting/Forecasting-ML-Dominicks-OJ-Slides.pdf">Slides</a><a class="chip data" href="lectures/05-demand-forecasting/data/dominicks_frj_4upc.csv">Sales</a><a class="chip data" href="lectures/05-demand-forecasting/data/dominicks_store_demographics.csv">Demographics</a><a class="chip data" href="lectures/05-demand-forecasting/data/dominicks_store_traffic.csv">Traffic</a><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/06-aggregate-planning/ISYE466-566_Ch7_AMPL_RedTomato_AggregatePlanning.ipynb" target="_blank" rel="noopener">Red Tomato lab<span class="sr"> (opens in Colab)</span></a><a class="chip hw" href="homework/HW-Forecasting-Plastics.html">HW F</a></footer>
+</article><article class="week p2" id="w10">
+  <header><span class="badge" aria-hidden="true">10</span><hgroup><p class="eyebrow">Week 10</p><h2>Sales and operations planning; cycle inventory</h2></hgroup></header>
+  <p>Extend aggregate planning to promotions, then derive the economic order quantity.</p>
+  <footer><a class="chip lab" href="https://colab.research.google.com/github/zworie/ISYE466-F26/blob/main/lectures/06-aggregate-planning/ISYE466-566_Ch8_AMPL_RedTomato_SalesOperationsPlanning.ipynb" target="_blank" rel="noopener">S&amp;OP lab<span class="sr"> (opens in Colab)</span></a><a class="chip notes" href="lectures/07-inventory/ch10-L1-cycle-inventory-fixed-costs-lecture-note.html">Cycle inventory I</a><a class="chip hw" href="homework/2026 Fall ISYE 466 566 Homework 5.html">HW 5</a></footer>
+</article><article class="week p2" id="w11">
+  <header><span class="badge" aria-hidden="true">11</span><hgroup><p class="eyebrow">Week 11</p><h2>Cycle and safety inventory</h2></hgroup></header>
+  <p>Quantity discounts and trade promotions, then safety inventory.</p>
+  <footer><a class="chip notes" href="lectures/07-inventory/ch10-L2-cycle-inventory-price-discounts-lecture-note.html">Cycle inventory II</a><a class="chip exercise" href="handouts/ch10-fridge-discussion-handout.html">Refrigerator handout</a><a class="chip extra" href="handouts/ch10-concept-map-handout.html">Ch. 10 map</a><a class="chip extra" href="handouts/ch11-concept-map-handout.html">Ch. 11 map</a></footer>
+</article><article class="week p2" id="w12">
+  <header><span class="badge" aria-hidden="true">12</span><hgroup><p class="eyebrow">Week 12</p><h2>Product availability; transportation</h2></hgroup></header>
+  <p>Product availability, then transportation chosen jointly with inventory and facilities.</p>
+  <footer><a class="chip extra" href="handouts/ch12-concept-map-handout.html">Ch. 12 map</a><a class="chip notes" href="lectures/08-transportation/ch13-transportation-lecture-note.html">Transportation</a><a class="chip hw" href="homework/2026 Fall ISYE 466 566 Homework 6.html">HW 6</a></footer>
+</article><article class="week p2" id="w13">
+  <header><span class="badge" aria-hidden="true">13</span><hgroup><p class="eyebrow">Week 13</p><h2>Transportation designs</h2></hgroup></header>
+  <p>Walmart and Amazon, two transportation designs for one customer.</p>
+  <footer><a class="chip notes" href="lectures/08-transportation/ch13-walmart-amazon-transportation-note.html">Walmart and Amazon</a></footer>
+</article><article class="week p2" id="w14">
+  <header><span class="badge" aria-hidden="true">14</span><hgroup><p class="eyebrow">Week 14</p><h2>Final exam review</h2></hgroup></header>
+  <p>Review for the final exam. No class Wednesday (Thanksgiving).</p>
+  <footer><a class="chip prep" href="exam-prep/ISYE466-566_Final_Study_Guide.html">Final study guide</a></footer>
+</article><article class="week p2" id="w15">
+  <header><span class="badge" aria-hidden="true">15</span><hgroup><p class="eyebrow">Week 15</p><h2>Project presentations</h2></hgroup></header>
+  <p>Advanced topics and course project presentations.</p>
+  <footer><a class="chip extra" href="project/ISYE 466 566 project requirements.html">Project requirements</a></footer>
+</article></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

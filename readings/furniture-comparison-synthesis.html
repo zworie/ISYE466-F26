@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Four furniture chains: a synthesis – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="furniture-comparison-synthesis.pdf" download>PDF</a> <a class="pill" href="furniture-comparison-synthesis.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="four-furniture-chains-five-design-variables-a-synthesis">Four furniture chains, five design variables — a synthesis</h1>
+<p>ISYE 466/566. Fall 2026.</p>
+<blockquote>
+<p><strong>Learning objective.</strong> After this reading you should be able to compare four firms that sell the <em>same product category</em> <strong>variable by variable</strong> rather than ranking them on one line; locate each firm’s push/pull boundary and defend the placement; avoid three errors that reliably trap students; and state which claims are theorems and which are practices.</p>
+<p><strong>Read first.</strong> This synthesis assumes you have read the four profiles: <strong>Ethan Allen</strong>, <strong>IKEA</strong>, <strong>Macy’s</strong>, and <strong>Wayfair</strong>.</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Chapter 1 (the cycle and push/pull views, the spine of this reading), Chapter 2 (strategic fit), Chapter 3 (the six drivers). Forward links: Chapter 4 (network design), Chapter 12 (product availability, the Macy’s backorder question), Chapter 18 (segmentation and tailoring).</p>
+<p><strong>AI use.</strong> Background reading. Use AI freely to check a term or test your answer to the closing questions.</p>
+<p><strong>A note on sources.</strong> Load-bearing facts are dated and cited in each firm’s profile (§10 of Readings 2-5); this synthesis cites the profiles rather than repeating every figure. Original figures marked. Current as of <strong>August 2026</strong>.</p>
+</blockquote>
+<p><em>This reading was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="why-hold-the-product-constant">1. Why hold the product constant</h2>
+<p>Most comparisons in a supply chain course change two things at once: a fast-fashion chain versus a grocery chain differs in its <em>product</em> as much as in its <em>design</em>, and it is hard to say which difference explains the outcome. This set removes the confound. All four firms sell <strong>furniture</strong>, an unusually good control variable: bulky, low value-to-weight ratio, high potential variety, bought infrequently, delivery-intensive. Those properties are the same for all four, so when their supply chains come out structurally opposite, and they do, the difference cannot be blamed on the product. The supply chain is the only thing that varies, so the supply chain is what we study.</p>
+<p>One firm manufactures only after you order; another manufactures months ahead and lets you carry it home; a third never touches half of what it sells; a fourth barely touches any of it. The trap this reading defuses is the urge to line the four up on a single <strong>efficiency-versus-responsiveness</strong> axis, as if there were one dial set differently at each firm. They differ on <strong>at least five independent design variables</strong>, and two of them can sit at the same point on the responsiveness spectrum while differing completely on who owns the factory, who owns the inventory, and who carries the couch up the stairs.</p>
+<hr />
+<h2 id="the-five-design-variables">2. The five design variables</h2>
+<p>Five axes carry the real differences. They are <em>independent</em>: a firm’s setting on one does not predict its setting on the next.</p>
+<ol type="1">
+<li><strong>Where the push/pull boundary sits:</strong> how far from the customer “made to forecast” gives way to “made or moved in response to a real order.”</li>
+<li><strong>Variety offered:</strong> from a deliberately narrow range to an essentially unbounded long tail.</li>
+<li><strong>Who owns production:</strong> whether the firm manufactures, designs only, or sells only.</li>
+<li><strong>Who owns inventory, and where:</strong> who bears finished-goods risk, and whether the stock is centralized or decentralized.</li>
+<li><strong>Who performs the last mile and final assembly:</strong> the firm, a carrier, or the customer.</li>
+</ol>
+<!-- FIGURE: original, five-variable comparison matrix -->
+<p><img src="img/five-variable-matrix.png" alt="The four firms compared on the five independent design variables" /></p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design variable</th>
+<th><strong>Ethan Allen</strong></th>
+<th><strong>IKEA</strong></th>
+<th><strong>Macy’s</strong></th>
+<th><strong>Wayfair</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Push/pull boundary</strong></td>
+<td>Upstream of manufacturing; only component/fabric procurement is push</td>
+<td>At finished-goods stock in the store (make-to-stock)</td>
+<td><strong>Two</strong>: at Macy’s DC (stocked) and at the vendor’s stock (vendor-direct)</td>
+<td>At the supplier’s finished-goods stock, for almost the whole catalogue</td>
+</tr>
+<tr>
+<td><strong>2. Variety offered</strong></td>
+<td>High, but built to order (not stocked)</td>
+<td>Deliberately <strong>narrow</strong> (~9,500 articles)</td>
+<td>Broad; core stocked + long tail vendor-held</td>
+<td><strong>Unbounded</strong> (~40M items)</td>
+</tr>
+<tr>
+<td><strong>3. Who owns production</strong></td>
+<td>The firm; ~75% made in North America</td>
+<td>No (designs; buys from ~800 suppliers)</td>
+<td>No (buys from a diversified vendor base)</td>
+<td>No (sells; ~20,000 suppliers)</td>
+</tr>
+<tr>
+<td><strong>4. Who owns inventory, where</strong></td>
+<td>Inputs/components, centralized at production</td>
+<td>Finished goods, <strong>decentralized to every store</strong></td>
+<td>Finished goods for core (own DCs); vendor holds the tail</td>
+<td>Almost none (~0.6% of sales); suppliers hold it</td>
+</tr>
+<tr>
+<td><strong>5. Last mile &amp; final assembly</strong></td>
+<td>Firm; white-glove delivery of an assembled piece</td>
+<td><strong>Customer</strong> transports and assembles</td>
+<td>Firm delivers stocked; vendor ships the rest</td>
+<td>Carrier/Wayfair network; <strong>customer assembles</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the table by <strong>columns</strong> and you get four coherent, opposite designs. Read it by <strong>rows</strong> and no single ranking survives: Ethan Allen is the most vertically integrated (variable 3) but not the most responsive; IKEA is the most efficient (variables 1 and 5) but decentralizes inventory in a way that looks inefficient until you see why; Wayfair owns the least yet is the least profitable. The five-variable view lets all of that be true at once. The sections below walk down the variables and spring the traps hidden in the table.</p>
+<hr />
+<h2 id="variable-1-the-pushpull-boundary-marches-downstream">3. Variable 1: the push/pull boundary marches downstream</h2>
+<p>Order the four by where the boundary sits and you get the spine of the set. This is Chopra’s Chapter 1 push/pull view, and the four firms are four positions of the boundary on one diagram: Ethan Allen farthest upstream (only procurement is push, so the factory is on the pull side); IKEA at store finished-goods stock (the customer pulls only the act of picking the box off the shelf); Wayfair at the supplier’s stock for essentially the whole catalogue; and Macy’s holding <strong>two</strong> boundaries at once, its own DC for stocked items and the vendor’s stock, one echelon upstream, for vendor-direct.</p>
+<!-- FIGURE: original, four firms' push/pull boundaries on one axis -->
+<p><img src="img/four-firm-pushpull.png" alt="The push/pull boundary in four positions: Ethan Allen, IKEA, Macy’s (two), Wayfair" /></p>
+<p><em>Figure 1 (original). A single supply-chain axis runs from raw material through manufacturing, finished-goods stock, distribution, and the customer. Each firm’s boundary, the point where push (speculative, made to forecast) becomes pull (reactive, triggered by a real order), sits in a different place. The boundary marches downstream, away from the customer’s leverage over what gets made, as you move across the set.</em></p>
+<p>Two traps live in this variable.</p>
+<p><strong>Trap 1: lead time does not locate the boundary.</strong> Students read “long wait” as “pull.” A customer waiting six weeks for an Ethan Allen sofa waits on the <strong>pull</strong> side: the wait <em>is</em> the manufacturing their order triggered. A customer waiting six weeks for an item from a pure retailer may wait entirely on the <strong>push</strong> side, for transit and for the vendor to replenish stock it made speculatively. Same wait, opposite meaning. Only <em>what the customer is waiting for</em> locates the boundary. <em>(definitional: a point about what “push” and “pull” mean, not an empirical one.)</em></p>
+<p><strong>Trap 2: skipping an echelon is not the same as pulling.</strong> On Macy’s vendor-direct path, removing Macy’s own DC from the flow looks like a move toward pull. It is not. The vendor still made the goods to a forecast and holds them speculatively, so the chain is still <strong>push</strong>. Removing the DC made the push chain <em>shorter</em> and moved the <em>inventory risk</em> onto the vendor; it did not convert speculation into response. A shorter push chain is still a push chain. <em>(mechanism with boundary conditions: relocating who holds the speculative stock changes who bears the risk and how many echelons sit between speculation and customer; it does not change the speculative nature of the stock.)</em></p>
+<hr />
+<h2 id="variable-2-variety-and-ikeas-precondition">4. Variable 2: variety, and IKEA’s precondition</h2>
+<p>The four span the whole variety range: IKEA narrow (~9,500 articles); Ethan Allen high but <em>built</em> rather than <em>stocked</em>; Macy’s a stocked core plus a vendor-held tail; Wayfair unbounded (~40 million items). The content is not the ranking but one mechanism the IKEA profile established.</p>
+<p><strong>Narrow variety is a precondition, not a sacrifice, and this is a derived result.</strong> Spread a fixed total demand across <em>fewer</em> products and each absorbs more of it; a higher-volume item has a lower <strong>coefficient of variation</strong>; lower coefficient of variation means a more accurate forecast; and an accurate forecast is what make-to-stock needs. So IKEA’s narrow range is what makes its stock-everything model possible. This is the statistics of aggregation, <strong>true regardless of whether IKEA exists</strong>, which earns the derived-result tag.</p>
+<p>The generalization: <strong>variety choice and push/pull boundary are locked together by this one piece of statistics.</strong> IKEA can make to stock <em>because</em> it narrowed variety enough to forecast. Wayfair cannot, <em>because</em> unbounded variety leaves per-item demand too thin to forecast, so it pushes the boundary to the supplier and holds nothing. Ethan Allen escapes from a third direction: high variety, but refuses to <em>stock</em> it, converting an unforecastable finished-goods problem into a forecastable <em>components</em> problem by making to order. Three variety choices, three boundary placements, one theorem underneath.</p>
+<hr />
+<h2 id="variables-3-and-4-ownership-and-a-theorem-meeting-its-boundary">5. Variables 3 and 4: ownership, and a theorem meeting its boundary</h2>
+<p><strong>Who owns production</strong> (variable 3) sorts the four cleanly: Ethan Allen makes (~75% North American); the other three make nothing. That is the reason Ethan Allen’s boundary can sit upstream of manufacturing at all, since you cannot trigger production from a customer order unless you control the production.</p>
+<p><strong>Who owns inventory, and where</strong> (variable 4) hides the most rewarding result, and it is about <em>where</em> the stock sits, not how much. <strong>Ethan Allen centralizes production; IKEA decentralizes finished goods to hundreds of stores.</strong> A student who has just met the <strong>square-root law</strong>, that pooling inventory in fewer locations cuts the safety stock needed for a given service level, will expect centralization to dominate and IKEA’s decentralization to be a costly mistake. It is not, and the reason is a derived result meeting its boundary condition. The law holds, but the <em>size</em> of the pooling benefit depends on the demand regime: gains from aggregation are large when per-SKU demand is <strong>low and variable</strong> and shrink toward nothing when it is <strong>high and stable</strong>. IKEA engineered itself into the high-and-stable regime (that is what narrow variety does), so the pooling prize is small and decentralizing to every store costs little. The theorem is applied at the edge of its range, where its savings are tiny. <em>(derived result + boundary condition: the square-root law holds; whether it </em>forces* centralization depends on a demand regime the firm can shape.)*</p>
+<p>The transferable idea is that <strong>theorems have domains.</strong> “Pooling reduces safety stock” is true, but “therefore centralize” depends on conditions a firm can engineer around. Watch for the same move everywhere: a correct theorem, applied where its assumptions barely hold, yielding advice the data then contradict.</p>
+<hr />
+<h2 id="variable-5-the-last-mile-and-flat-pack-as-the-hinge">6. Variable 5: the last mile, and flat-pack as the hinge</h2>
+<p><strong>Ethan Allen</strong> delivers an assembled piece to your room; <strong>Macy’s</strong> delivers stocked items and lets the vendor ship the rest; <strong>Wayfair</strong> hands a large-parcel shipment to its delivery network and leaves assembly to you; <strong>IKEA</strong> hands you the entire last mile <em>and</em> the assembly.</p>
+<p>The general form of the IKEA point: <strong>customer assembly is a consequence of flat-pack, not an independent decision to shift labor onto the customer.</strong> Flat-pack is a <em>transportation</em> choice that converts furniture from low-density freight into dense, stackable freight, which makes it economic to source cheaply from far away and stock every store. But once a product must ship flat to be cheap freight, it must be assembled <em>somewhere</em>, and the cheapest somewhere is the customer’s living room. <em>(mechanism with boundary conditions: the cube-utilization benefit holds for products that can be sold flat and assembled later; that same “assembled later” forces assembly onto whoever unpacks it.)</em></p>
+<p>This is also why Wayfair cannot copy IKEA’s best cost move. With 40 million heterogeneous items from 20,000 suppliers, no standardized flat-pack system, and no store to visit, it cannot push the last mile onto the customer. It must ship bulky goods to doorsteps, the expensive path, which connects variable 5 to Wayfair’s losses.</p>
+<hr />
+<h2 id="the-counterexample-that-matters-wayfair-and-asset-light-wins">7. The counterexample that matters: Wayfair and “asset-light wins”</h2>
+<p>Read the first six sections quickly and you might conclude that owning less is better, so the asset-light firm should be the best-designed of the four. Wayfair is in this set to stop that conclusion.</p>
+<p><strong>“Asset-light wins” is a codified practice, not a derived result,</strong> and confusing the two is the error the epistemic labels exist to prevent. Asset-light removes <strong>inventory</strong> risk, and Wayfair removed almost all of it (inventory about 0.6% of sales). But it does nothing about the <strong>transportation and returns</strong> economics, which are set by the <em>physics of the product</em>: furniture has a low value-to-weight ratio (freight is a big share of price), it is bulky and fragile, and a return can cost more than the item’s margin. None of that is fixed by owning less. So the firm that owns the least is the least profitable: a single profitable year against sustained losses (a 2022 loss of about $1.33 billion, narrowing to about $313 million in 2025) and three rounds of layoffs. <em>(codified practice meeting its boundary condition: the asset-light advantage is real for high value-to-weight ratio goods and evaporates as value-to-weight falls and fragility rises; furniture sits at the wrong end of both.)</em></p>
+<p>Keep Reading 5’s honesty flag in view: Wayfair discloses <strong>no</strong> furniture return or damage rate, so the argument rests on its disclosed loss record and its own risk language, never an invented percentage. The general lesson: <strong>being well-fit on Chopra’s responsiveness spectrum is necessary but not sufficient.</strong> Strategic fit measures the <em>match</em> between responsiveness and implied uncertainty; it does not measure whether the physical unit economics can ever be profitable. Wayfair is arguably well-fit and still loses money, because the axis it fits on is not the axis its losses live on.</p>
+<hr />
+<h2 id="the-through-line-there-is-no-dominant-design">8. The through-line: there is no dominant design</h2>
+<p>Put the five variables back together and the conclusion is not “one of these firms is right.” It is that <strong>the same product supports at least four internally coherent, mutually opposite supply chains, each fit to a different competitive strategy, and none dominates.</strong> Ethan Allen’s upstream boundary fits customization; IKEA’s make-to-stock fits low price; Macy’s two paths fit a broad-assortment retailer tailoring to a split demand profile; Wayfair’s asset-light limit fits unbounded selection and pays for it where the physics is unkind. Strategic fit is <strong>contingent</strong>: a design is good <em>relative to a strategy and a set of conditions</em>, and the right question is never “which chain is best” but “best for what, and for how long.”</p>
+<p>That last clause is where Ethan Allen earns a final word. The course repeats that <strong>strategic fit expires</strong>: a design tuned to yesterday’s conditions can become tomorrow’s liability (the LEGO crisis of Reading 1 is the canonical case). Ethan Allen is the corrective. Its North American, vertically integrated design looked like an expensive handicap for decades; then the tariff environment shifted through 2025 and the same design became <em>more</em> valuable, a partial buffer against import costs (partial, as Reading 2 is careful to say: “North American” is not “U.S.,” and imported inputs are still exposed). The point is not that Ethan Allen is safe; it is that <strong>fit moves in both directions.</strong> “Strategic fit expires” and “strategic fit can appreciate” are the same law read forward and backward. Hold both, or you will mistake a temporary advantage for a permanent one, and a temporary handicap for a permanent one.</p>
+<hr />
+<h2 id="questions-to-think-about">9. Questions to think about</h2>
+<p>These force judgment, not recall. Several have no single right answer, which is deliberate.</p>
+<ol type="1">
+<li><strong>The ambiguous boundary.</strong> A customer orders a Macy’s furniture item that is out of stock at Macy’s own DC <em>and</em> backordered from the vendor. Where is the push/pull boundary now? Make the strongest case for one answer, then against it, and say what the difficulty reveals about the push/pull view itself.</li>
+<li><strong>Two firms, same axis point, opposite chains.</strong> Find two of the four you could place at nearly the same spot on a single efficiency-responsiveness line, then show how completely they differ on the other four variables. Use this to argue for or against the one-line view.</li>
+<li><strong>Theorems have domains.</strong> The square-root law says centralize; IKEA decentralizes and is not punished. State the boundary condition that makes this consistent, and name one other place in this comparison where a correct theorem gives bad advice if you ignore its domain.</li>
+<li><strong>Label the claims.</strong> Assign each an epistemic label, with one sentence of justification: (a) “pooling inventory reduces required safety stock”; (b) “flat-pack lets IKEA source from far away”; (c) “asset-light beats owning inventory”; (d) “a co-worker once removed a table’s legs to fit it in a car, and flat-pack was born.”</li>
+<li><strong>Move a boundary.</strong> Pick one firm and move its push/pull boundary one step toward or away from the customer. Trace what would have to change in at least three of the six drivers to make the new boundary viable, and say what it would cost.</li>
+<li><strong>The counterexample’s limit.</strong> Wayfair shows asset-light does not guarantee profit for bulky goods. Does it show asset-light is <em>wrong</em>? Specify the product characteristics under which Wayfair’s model would be clearly <em>right</em>, and explain why furniture is not that product.</li>
+<li><strong>Fit in both directions.</strong> Ethan Allen’s design became more valuable as tariffs rose; LEGO’s became a near-fatal liability as variety exploded. Are these the same phenomenon or two different ones? What single early-warning signal would tell you whether a firm’s fit is currently <em>appreciating</em> or <em>expiring</em>?</li>
+</ol>
+<hr />
+<h2 id="sources-verification">10. Sources &amp; verification</h2>
+<p><strong>Well-sourced (with dates).</strong> All firm-level facts are dated and cited in §10 of the respective profiles (Readings 2-5): Ethan Allen’s ~75% North American manufacturing and upstream boundary (fiscal 2025 filings; Chopra Figure 1-7); IKEA’s ~9,500-article range, ~800 suppliers, and make-to-stock model (FY25 IKEA/Inter IKEA/Ingka disclosures); Macy’s two fulfillment paths and the ~$3.4 billion Home line (fiscal 2024-2025 filings and program materials); Wayfair’s ~$71 million inventory (~0.6% of sales), ~40 million products / ~20,000 suppliers, and multi-year loss record (fiscal 2025 10-K and EDGAR data). The push/pull view and the L.L. Bean / Ethan Allen figures are from the publisher’s Chopra 8th-edition Chapter 1 deck.</p>
+<p><strong>Generated for this course (analysis and framing).</strong> The five-variable framework and the choice to compare by row rather than column; the “boundary marches downstream” ordering; the two traps as explicit teaching devices; the narrow-variety-as-precondition generalization via coefficient of variation; the “square-root law meeting its boundary condition” reading of IKEA’s decentralization; “flat-pack as the hinge, assembly as consequence”; the “asset-light is a practice, not a theorem” argument and its role as the counterexample; the “no dominant design / fit is contingent / fit moves both directions” through-line; and both original figures (<code>four-firm-pushpull</code>, <code>five-variable-matrix</code>).</p>
+<p><strong>Thinner or contested.</strong> Carried forward from the profiles: Ethan Allen publishes no made-to-order-versus-stocked share (the 75% is manufacturing origin) and holds some production buffer, so its upstream boundary is a well-supported <em>model</em>, not a measured fact; the “odd sizes / unique colors” rationale for Macy’s vendor-direct is industry-typical language, not a Macy’s quote; the claim that Macy’s store closures are shifting furniture toward vendor-direct is instructor inference; Wayfair discloses <strong>no</strong> return or damage rate, and the drop-ship-versus-CastleGate split is undisclosed; IKEA’s figures are round numbers across separately reporting entities, not a consolidated audited set. The epistemic labels themselves are a course convention, applied by the instructor.</p>
+<p><strong>Further reading.</strong> - Readings 2-5 of this set (the four firm profiles), each with its own dated sources. - Chopra, <em>Supply Chain Management</em>, 8th ed., Chapters 1-3 (push/pull and cycle views; strategic fit; the six drivers), with Figures 1-5 through 1-7.</p>
+<hr />
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

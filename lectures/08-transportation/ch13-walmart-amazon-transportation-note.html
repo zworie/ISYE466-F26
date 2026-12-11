@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Week 13: Transportation designs – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../../index.html">Home</a></li><li><a href="../../weeks.html" aria-current="page">Weeks</a></li><li><a href="../../homework.html">Homework</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../../weeks.html">← Weeks</a><span class="dl"><a class="pill" href="ch13-walmart-amazon-transportation-note.pdf" download>PDF</a> <a class="pill" href="ch13-walmart-amazon-transportation-note.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="walmart-and-amazon-two-transportation-designs-for-one-customer">Walmart and Amazon: Two Transportation Designs for One Customer</h1>
+<p><em>ISYE 466/566 · Lecture note · Companion to Chopra (8th ed.) Ch. 13</em></p>
+<p><strong>Why this pair.</strong> Both firms sell overlapping assortments to the same U.S. households and both promise fast delivery. Demand is roughly held constant while the network varies, so differences in transportation design trace to where inventory sits and who performs the last mile.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Walmart</th>
+<th>Amazon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network origin</td>
+<td>Store replenishment network; e-commerce added on top</td>
+<td>Parcel network built for individual orders</td>
+</tr>
+<tr>
+<td>U.S. nodes</td>
+<td>192 distribution facilities; 4,611 stores</td>
+<td>Fulfillment centers, sortation centers, delivery stations; eight regions since 2023</td>
+</tr>
+<tr>
+<td>Middle mile</td>
+<td>Private truck fleet plus common carriers; largest U.S. private fleet (13,589 tractors)</td>
+<td>Own transportation systems, including Amazon Air, plus third-party carriers</td>
+</tr>
+<tr>
+<td>Unit moved</td>
+<td>Truckloads to stores</td>
+<td>Parcels, one per order</td>
+</tr>
+<tr>
+<td>Last mile</td>
+<td>Customer drives to the store, or store-fulfilled delivery</td>
+<td>Delivery Service Partners (since 2018)</td>
+</tr>
+<tr>
+<td>Scale indicator</td>
+<td>Same-day delivery reaches 93% of U.S. households (Feb. 2025)</td>
+<td>6.7 billion U.S. parcels in 2025; shipping costs $102.7 billion</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>This lecture note was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<h2 id="last-mile-proximity-bought-in-advance">1. Last mile: proximity bought in advance</h2>
+<p>In the last-mile cost formula, drive time <em>T</em> and stops per route <em>N</em> set the cost per delivery. Roughly 90% of U.S. residents live within 10 miles of a Walmart store, so Walmart’s <em>T</em> is short because its stores already stand near customers. Historically the customer performed the last mile and paid its cost. Amazon had no stores, so it built delivery stations to shorten <em>T</em> and relies on parcel density to raise <em>N</em>. Its $4 billion rural program extends that build to sparse areas, where Walmart’s stores already are.</p>
+<h2 id="inventory-placement-disaggregated-versus-aggregated">2. Inventory placement: disaggregated versus aggregated</h2>
+<p>Walmart holds inventory in thousands of stores, which suits high-demand, low-value goods such as groceries (Table 13-11: stock locally, replenish by a cheap mode). Amazon holds a very large assortment in fewer fulfillment centers, which suits the long tail of low-demand items (centralize, ship fast). Regionalization moved Amazon partway toward disaggregation: in-region fulfillment rose from 62% to 76%.</p>
+<h2 id="load-size-and-freight-cost">3. Load size and freight cost</h2>
+<p>Walmart moves full truckloads to stores on regular routes, the cheapest road option per unit, with inventory held in stores. Amazon ships each order separately, which raises freight cost per unit. Its reported shipping costs, which include sortation and delivery centers, rose from $95.8 billion in 2024 to $102.7 billion in 2025.</p>
+<h2 id="convergence-toward-a-tailored-network">4. Convergence toward a tailored network</h2>
+<p>Each firm is adding the other’s design. Walmart ships e-commerce orders from stores and from dedicated fulfillment centers. Amazon adds same-day sites near dense markets and a grocery tier. Both are moving toward the tailored network of Table 13-2, matching each product and customer to its own path, at the price of the highest coordination complexity.</p>
+<p><strong>Discussion.</strong> (a) Which firm faces higher marginal cost to serve one additional rural household, and why? (b) Which Ch. 13 parameter does each firm’s largest recent investment target?</p>
+<p><em>Sources:</em> Walmart Form 10-K, FY ended Jan. 31, 2026 (facilities, stores, fleet use); Walmart Q4 FY25 earnings release, via Supply Chain Dive (93%); Transport Topics Top 100 Private Carriers, 2026 (tractors); Morgan Stanley via AP, May 2026 (10-mile figure); Amazon Form 10-K, FY2025 (shipping costs); Amazon Science (regions, 62% to 76%); Amazon DSP program page; Amazon, Apr. 30, 2025 ($4 billion); ShipMatrix, Mar. 16, 2026 (parcels). Sections 1 to 4 are instructor analysis.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

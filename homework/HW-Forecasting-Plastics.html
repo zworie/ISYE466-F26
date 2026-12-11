@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Homework F: Forecasting demand for a plastics product (Chopra Ch. 6) – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html" aria-current="page">Homework</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../homework.html">← Homework</a><span class="dl"><a class="pill" href="HW-Forecasting-Plastics.pdf" download>PDF</a> <a class="pill" href="HW-Forecasting-Plastics.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="homework-forecasting-demand-for-a-plastics-product">Homework: Forecasting Demand for a Plastics Product</h1>
+<p><strong>ISYE 466/566 · Analysis and Design of Supply Chain Systems · Fall 2026</strong></p>
+<p><strong>Learning objective.</strong> Apply the standard forecasting procedure to a new demand series in Colab: identify its components, initialize and tune five time-series methods on a training window, diagnose the selected smoothing constants, evaluate the methods on a separate test window, and forecast the next twelve months with the selected method.<br />
+<strong>Textbook.</strong> Chopra, <em>Supply Chain Management</em>, 8th ed., Chapter 6 (Demand Forecasting).<br />
+<strong>AI use.</strong> Permitted throughout, under the course AI policy. Disclose every use and attach the complete chat and prompt history (see <em>Submission</em>). Every submitted answer is the student’s responsibility, and any part of it may be discussed briefly in class; the explanation of a result counts as much as the result.<br />
+<strong>Due.</strong> As announced on the course site. Individual work; no late submissions.</p>
+<p><em>This assignment was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="the-data">The data</h2>
+<p>A plastics manufacturer records monthly sales of one product (product A) for five years: 60 months, periods 1–60, in <code>plastics_product_A.csv</code> (columns <code>period</code>, <code>year</code>, <code>month</code>, <code>sales</code>; month 1 is the first month of each year). The task is to forecast the next twelve months (periods 61–72).</p>
+<p><em>Source:</em> Makridakis, Wheelwright and Hyndman (1998), <em>Forecasting: Methods and Applications</em>, 3rd ed., John Wiley &amp; Sons, Exercise 3.5, as distributed in the R package <code>fma</code>.</p>
+<h2 id="materials">Materials</h2>
+<ul>
+<li><code>Forecasting-Standard-Procedure.md</code>: the ten-step procedure and the function reference.</li>
+<li><code>forecast_toolkit.py</code>: the functions. Upload it to the Colab session or load it from Google Drive (procedure note, Section 5).</li>
+<li><code>Forecasting-Template.ipynb</code>: the notebook skeleton. Its default settings reproduce the champagne case; change the settings cell for this data set.</li>
+</ul>
+<p>Work from a copy of the template. Use the toolkit’s functions unless a question asks otherwise. Use a test window of the last 12 months and, within the training window, an initialization window of two whole cycles. Use the separate initialization and tuning windows (approach A of the procedure, Steps 5–6) for every question; Steps 7 and 8 of the template are not part of this homework.</p>
+<hr />
+<h2 id="questions">Questions</h2>
+<p><strong>1. Data and components.</strong> Plot the series and its seasonal profile. Identify the level, trend, and seasonality, with approximate values read from the data (for example, average monthly sales in the first and last years). State the periodicity <span class="math inline">\(p\)</span> and the months with the lowest and highest sales.</p>
+<p><strong>2. Windows.</strong> (a) Report the training window (with its initialization and tuning windows) and the test window. (b) Explain why an initialization window of one cycle (12 months) cannot be used for Winters’ model with these data. (c) A seasonal factor revised in period <span class="math inline">\(t\)</span> is first used in period <span class="math inline">\(t + p\)</span>. In which tuning periods can the value of <span class="math inline">\(\gamma\)</span> change the forecast, and therefore the tuning MSE?</p>
+<p><strong>3. Estimates and tuning.</strong> Report, in one table each: the static model’s <span class="math inline">\(L\)</span>, <span class="math inline">\(T\)</span>, and twelve seasonal factors; the initial estimates of simple exponential smoothing, Holt’s model, and Winters’ model; and the selected smoothing constants and tuning MSE of all four adaptive methods.</p>
+<p><strong>4. Diagnosing the tuning.</strong> (a) Two of the methods produce identical forecasts. Identify them and explain why, from their selected smoothing constants. (b) Rerun the Winters’ tuning with <code>scipy.optimize.minimize</code> (method <code>"L-BFGS-B"</code>, bounds <span class="math inline">\([0, 1]\)</span>) from at least three different starting points, and report the smoothing constants and tuning MSE reached from each. Then compute the tuning MSE at the selected <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> with <span class="math inline">\(\gamma = 0\)</span> and with <span class="math inline">\(\gamma = 1\)</span>. What do these results say about how well the data determine <span class="math inline">\(\gamma\)</span>? Connect the answer to Question 2(c).</p>
+<p><strong>5. Test-window evaluation.</strong> (a) Fix every method at the end of the training window and forecast all test periods from its final estimates. Report the error table and plot actual demand against the forecasts of at least three methods. (b) Report the alternative evaluation, in which the adaptive methods keep updating through the test window so that every forecast is one period ahead. Which method is best in each evaluation? Explain why the ranking changes, referring to the selected smoothing constants of the methods involved. (c) For the best method in each evaluation, interpret the bias and the tracking-signal range.</p>
+<p><strong>6. Forecast.</strong> Select a method and justify the choice in two or three sentences, stating which evaluation in Question 5 the choice rests on. Run the selected method through period 60 with its selected smoothing constants and forecast periods 61–72 from the estimates at the end of period 60. Report the twelve forecasts and a plot of the history and the forecast.</p>
+<hr />
+<h2 id="submission">Submission</h2>
+<ol type="1">
+<li>The completed notebook (<code>.ipynb</code>), run from top to bottom so every output is visible, and a PDF export of it.</li>
+<li><strong>AI disclosure</strong>, in the notebook’s final section: which tools were used, for which questions, and how their output was checked.</li>
+<li><strong>Chat and prompt history</strong>, as the course AI policy requires: a shareable link for tools that provide one; otherwise a transcript (copied text or screenshots) appended to the PDF. This applies to Colab’s built-in AI assistant, which does not produce a shareable link.</li>
+</ol>
+<p>A submission without the disclosure and history is incomplete.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

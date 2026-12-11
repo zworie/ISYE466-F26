@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tallgrass Pump Company: one network, four models – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="tallgrass-linked-network-design-exercise.pdf" download>PDF</a> <a class="pill" href="tallgrass-linked-network-design-exercise.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="one-network-four-models-tallgrass-pump-company">One Network, Four Models: Tallgrass Pump Company</h1>
+<p><em>ISYE 466/566 · Analysis and Design of Supply Chain Systems · In-class exercise, S11–S12</em></p>
+<blockquote>
+<p><strong>Learning objective.</strong> Carry a single network design study from baseline to final configuration, using the output of each model as the input of the next: demand allocation (baseline), capacitated plant location on regional data (Phase II), gravity location and site screening (Phase III), and capacitated plant location on site data (Phase IV).</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Ch. 4, Learning Objectives 4.3 and 4.5–4.7. Companion note: <code>network-design-procedure-lecture-note.md</code>.</p>
+<p><strong>AI use.</strong> Permitted for building the spreadsheet models and the code. Each prompt marked <strong>Predict</strong> is answered on paper, without AI and before the corresponding model is run; the predictions are the basis of the in-class discussion.</p>
+<p><strong>Tools.</strong> Either path, with identical part numbering: <code>Tallgrass-Linked-Network-Design.xlsx</code> (Excel with Solver) or <code>ISYE466-566_S11_Lab_AMPL_Tallgrass_LinkedNetworkDesign.ipynb</code> (AMPL in Colab).</p>
+<p><strong>Sessions.</strong> Parts A–C in S11; Parts D–E in S12.</p>
+</blockquote>
+<p><em>This handout was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<p><strong>Public edition.</strong> The Excel workbooks named in this handout are not part of this public edition. Workbooks for textbook examples are distributed by the publisher with the textbook; the course workbooks were distributed to enrolled students.</p>
+<hr />
+<h2 id="the-company">The company</h2>
+<p>Tallgrass Pump Company is a fictional manufacturer of residential and light-commercial water pumps. It operates two plants, in Allentown, Pennsylvania, and Dayton, Ohio, each with an annual capacity of 500 thousand units, and serves eight U.S. demand zones. Demand has been moving south and west for a decade. The five-year forecast exceeds the capacity of the existing plants, and management has commissioned a network design study.</p>
+<p>All data are invented for this exercise. City names fix geography only; the site attributes in Table 5 are illustrative and are not assessments of the actual cities.</p>
+<p><strong>Units throughout.</strong> Quantities in thousand units per year; unit costs in dollars per unit; annual costs in thousand dollars. A unit cost multiplied by a quantity is therefore directly in thousand dollars.</p>
+<h2 id="data">Data</h2>
+<p><strong>Table 1. Demand zones</strong> (coordinates in miles on a planar grid)</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Census region</th>
+<th style="text-align: right;">x</th>
+<th style="text-align: right;">y</th>
+<th style="text-align: right;">Demand now</th>
+<th style="text-align: right;">Demand, 5-year forecast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New York</td>
+<td>Northeast</td>
+<td style="text-align: right;">2770</td>
+<td style="text-align: right;">1089</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">140</td>
+</tr>
+<tr>
+<td>Philadelphia</td>
+<td>Northeast</td>
+<td style="text-align: right;">2716</td>
+<td style="text-align: right;">1035</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td>Chicago</td>
+<td>Midwest</td>
+<td style="text-align: right;">2037</td>
+<td style="text-align: right;">1168</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">170</td>
+</tr>
+<tr>
+<td>Columbus</td>
+<td>Midwest</td>
+<td style="text-align: right;">2289</td>
+<td style="text-align: right;">1035</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td>Atlanta</td>
+<td>South</td>
+<td style="text-align: right;">2213</td>
+<td style="text-align: right;">606</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">170</td>
+</tr>
+<tr>
+<td>Dallas</td>
+<td>South</td>
+<td style="text-align: right;">1537</td>
+<td style="text-align: right;">538</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr>
+<td>Los Angeles</td>
+<td>West</td>
+<td style="text-align: right;">368</td>
+<td style="text-align: right;">626</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr>
+<td>Denver</td>
+<td>West</td>
+<td style="text-align: right;">1091</td>
+<td style="text-align: right;">1020</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>900</strong></td>
+<td style="text-align: right;"><strong>1,070</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 2. Transportation rates</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flow</th>
+<th style="text-align: right;">Rate ($ per unit per mile)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outbound, plant to demand zone</td>
+<td style="text-align: right;">0.012</td>
+</tr>
+<tr>
+<td>Inbound castings, from the supplier in Gary, IN (2052, 1148)</td>
+<td style="text-align: right;">0.004</td>
+</tr>
+<tr>
+<td>Inbound motors, from the supplier in Toledo, OH (2260, 1152)</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+</tbody>
+</table></div>
+<p>Distances are straight-line (Euclidean) distances on the grid. The unit cost of supplying zone <span class="math inline">\(j\)</span> from site <span class="math inline">\(i\)</span> is</p>
+<p><span class="math display">\[c_{ij} = p_i + 0.004\,d(i,\text{Gary}) + 0.002\,d(i,\text{Toledo}) + 0.012\,d(i,j),\]</span></p>
+<p>where <span class="math inline">\(p_i\)</span> is the conversion cost at site <span class="math inline">\(i\)</span> (Table 4).</p>
+<p><strong>Table 3. Regional data for Phase II.</strong> Aggregate estimates prepared before any site data exist: each region is represented by the demand-weighted centroid of its zones, and unit cost <span class="math inline">\(c_{ij}\)</span> ($ per unit) combines a regional average production cost, including inbound materials, with outbound freight between centroids at the Table 2 rate.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>From  To</th>
+<th style="text-align: right;">Northeast</th>
+<th style="text-align: right;">Midwest</th>
+<th style="text-align: right;">South</th>
+<th style="text-align: right;">West</th>
+<th style="text-align: right;">Small plant: fixed / capacity</th>
+<th style="text-align: right;">Large plant: fixed / capacity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Northeast</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">4,000 / 300</td>
+<td style="text-align: right;">6,000 / 600</td>
+</tr>
+<tr>
+<td>Midwest</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">3,500 / 300</td>
+<td style="text-align: right;">5,250 / 600</td>
+</tr>
+<tr>
+<td>South</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">3,200 / 300</td>
+<td style="text-align: right;">4,800 / 600</td>
+</tr>
+<tr>
+<td>West</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">4,200 / 300</td>
+<td style="text-align: right;">6,300 / 600</td>
+</tr>
+<tr>
+<td><strong>Forecast demand</strong></td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>At most one plant per region. Fixed costs are in thousand dollars per year.</p>
+<p><strong>Table 4. Sites for Phase IV</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Site</th>
+<th>Status</th>
+<th style="text-align: right;">x</th>
+<th style="text-align: right;">y</th>
+<th style="text-align: right;">Conversion cost <span class="math inline">\(p_i\)</span> (<span class="math inline">\(/unit) | Options: fixed cost (\)</span>K/yr) / capacity</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allentown, PA</td>
+<td>Existing</td>
+<td style="text-align: right;">2698</td>
+<td style="text-align: right;">1080</td>
+<td style="text-align: right;">121</td>
+<td>keep: 4,200 / 500</td>
+</tr>
+<tr>
+<td>Dayton, OH</td>
+<td>Existing</td>
+<td style="text-align: right;">2224</td>
+<td style="text-align: right;">1021</td>
+<td style="text-align: right;">105</td>
+<td>keep: 3,000 / 500</td>
+</tr>
+<tr>
+<td>Nashville, TN</td>
+<td>New</td>
+<td style="text-align: right;">2083</td>
+<td style="text-align: right;">772</td>
+<td style="text-align: right;">104</td>
+<td>small 3,400 / 300 · large 5,100 / 600</td>
+</tr>
+<tr>
+<td>Memphis, TN</td>
+<td>New</td>
+<td style="text-align: right;">1905</td>
+<td style="text-align: right;">702</td>
+<td style="text-align: right;">101</td>
+<td>small 3,200 / 300 · large 4,800 / 600</td>
+</tr>
+<tr>
+<td>Birmingham, AL</td>
+<td>New</td>
+<td style="text-align: right;">2082</td>
+<td style="text-align: right;">590</td>
+<td style="text-align: right;">100</td>
+<td>small 3,200 / 300 · large 4,800 / 600</td>
+</tr>
+<tr>
+<td>Phoenix, AZ</td>
+<td>New</td>
+<td style="text-align: right;">705</td>
+<td style="text-align: right;">585</td>
+<td style="text-align: right;">110</td>
+<td>small 4,200 / 300 · large 6,300 / 600</td>
+</tr>
+<tr>
+<td><em>Midwest shortlist</em></td>
+<td>New</td>
+<td style="text-align: right;"><em>from Part C</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>An existing plant is either kept, at the fixed cost shown, or closed, at zero fixed cost. Closure costs are ignored. The South and West sites have already passed Phase III screening.</p>
+<p><strong>Table 5. Candidate Midwest sites for Phase III</strong> (illustrative attributes)</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr>
+<th>Site</th>
+<th style="text-align: right;">x</th>
+<th style="text-align: right;">y</th>
+<th style="text-align: center;">Interstate within 10 mi</th>
+<th style="text-align: center;">Class I rail</th>
+<th style="text-align: center;">Certified site ≥ 60 acres</th>
+<th style="text-align: center;">Manufacturing labor pool</th>
+<th style="text-align: center;">Technical college within 30 mi</th>
+<th style="text-align: center;">Incentive offered</th>
+<th style="text-align: right;"><span class="math inline">\(p_i\)</span></th>
+<th>Small / large fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lima, OH</td>
+<td style="text-align: right;">2229</td>
+<td style="text-align: right;">1089</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: right;">104</td>
+<td>3,500 / 5,250</td>
+</tr>
+<tr>
+<td>Toledo, OH</td>
+<td style="text-align: right;">2260</td>
+<td style="text-align: right;">1152</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: right;">104</td>
+<td>3,500 / 5,250</td>
+</tr>
+<tr>
+<td>Fort Wayne, IN</td>
+<td style="text-align: right;">2172</td>
+<td style="text-align: right;">1113</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: right;">105</td>
+<td>3,500 / 5,250</td>
+</tr>
+<tr>
+<td>Elkhart, IN</td>
+<td style="text-align: right;">2127</td>
+<td style="text-align: right;">1154</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: right;">104</td>
+<td>3,500 / 5,250</td>
+</tr>
+<tr>
+<td>Muncie, IN</td>
+<td style="text-align: right;">2159</td>
+<td style="text-align: right;">1051</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: right;">103</td>
+<td>3,600 / 5,400</td>
+</tr>
+<tr>
+<td>Kokomo, IN</td>
+<td style="text-align: right;">2118</td>
+<td style="text-align: right;">1072</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: right;">104</td>
+<td>3,500 / 5,250</td>
+</tr>
+<tr>
+<td>Indianapolis, IN</td>
+<td style="text-align: right;">2117</td>
+<td style="text-align: right;">1022</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: right;">106</td>
+<td>3,700 / 5,550</td>
+</tr>
+</tbody>
+</table></div>
+<p>Capacities are 300 (small) and 600 (large) at every candidate site.</p>
+<hr />
+<h2 id="part-a-baseline-the-current-network">Part A — Baseline: the current network</h2>
+<p>A1. <strong>Predict.</strong> Using current demand, which plant will serve the South and West zones, and roughly how full will each plant be?</p>
+<p>A2. Solve the demand allocation model for the two existing plants and current demand. Report the total annual cost (fixed plus variable), the cost per unit, and the allocation.</p>
+<p>A3. Re-solve with forecast demand. Report what the solver returns and state in one sentence what that result establishes for the study.</p>
+<h2 id="part-b-phase-ii-regional-configuration">Part B — Phase II: regional configuration</h2>
+<p>B1. <strong>Predict.</strong> From Table 3 alone, which region has the lowest production-plus-local-delivery cost, and which region’s demand is most expensive to serve from outside it?</p>
+<p>B2. Solve the capacitated plant location model on the regional data. Report the regions and plant sizes chosen, the regional flows, and the total annual cost.</p>
+<p>B3. Which markets does the Midwest plant serve, and in what quantities? These quantities are the input to Part C.</p>
+<h2 id="part-c-phase-iii-from-a-point-to-a-shortlist">Part C — Phase III: from a point to a shortlist</h2>
+<p>C1. <strong>Predict.</strong> Before computing anything, mark on a sketch of Table 1 and Table 2 where you expect the Midwest plant’s gravity point to fall, and name the flow that will pull it hardest.</p>
+<p>C2. Using the Midwest plant’s flows from B3 as outbound quantities, and that plant’s total output as the quantity for each inbound flow, compute the gravity location: the point <span class="math inline">\((x, y)\)</span> minimizing <span class="math inline">\(\sum_n F_n D_n d_n\)</span> over the six supply and market nodes. Report the coordinates and the minimum annual transportation cost.</p>
+<p>C3. Apply the screening rule to Table 5: a site passes if it meets <strong>all three</strong> hard requirements and <strong>at least two of the three</strong> soft requirements. List the passing sites.</p>
+<p>C4. The shortlist is the three passing sites nearest the gravity point. List them with their distance from the point.</p>
+<h2 id="part-d-phase-iv-site-level-location-and-allocation">Part D — Phase IV: site-level location and allocation</h2>
+<p>D1. <strong>Predict.</strong> Of the shortlisted sites and Dayton, which will serve the Midwest and Northeast? State the reason in one sentence.</p>
+<p>D2. Solve the capacitated plant location model over Allentown, Dayton, the three shortlisted sites, and the four sites of Table 4 with forecast demand. Report the sites kept or opened, their sizes, the allocation, and the total annual cost.</p>
+<p>D3. Compare the Part D cost with the Part B estimate and with the Part A baseline cost per unit. Account for the difference between Parts B and D.</p>
+<p>D4. Close Dayton and re-solve. Which new Midwest site is chosen? Is it the site nearest the gravity point? Explain, using the cost components the gravity model omits.</p>
+<h2 id="part-e-robustness-and-iteration">Part E — Robustness and iteration</h2>
+<p>E1. How high could Dayton’s annual fixed cost rise before the model prefers to close it? Locate the breakpoint by re-solving; a shadow price will not give it.</p>
+<p>E2. Suppose West demand grows 50 percent above forecast (Los Angeles 240, Denver 105). Solve again. Which decisions of D2 survive, and which change?</p>
+<p>E3. In two or three sentences, state which Part D decision the firm should commit to now and which it should keep open, and identify the phase to which the study should return if the West forecast is revised upward.</p>
+<p><strong>Graduate students (ISYE 566).</strong> Add single sourcing to the Part D model, so that each zone is served by exactly one site, and report whether it changes the D2 or E2 network and what it costs.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

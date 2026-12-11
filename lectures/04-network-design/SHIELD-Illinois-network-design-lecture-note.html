@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Week 6–7: Network design – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../../index.html">Home</a></li><li><a href="../../weeks.html" aria-current="page">Weeks</a></li><li><a href="../../homework.html">Homework</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../../weeks.html">← Weeks</a><span class="dl"><a class="pill" href="SHIELD-Illinois-network-design-lecture-note.pdf" download>PDF</a> <a class="pill" href="SHIELD-Illinois-network-design-lecture-note.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="network-design-from-a-blank-sheet-shield-illinois">Network Design From a Blank Sheet: SHIELD Illinois</h1>
+<p><em>ISYE 466/566 · Analysis and Design of Supply Chain Systems · Lecture note</em></p>
+<blockquote>
+<p><strong>Learning objective.</strong> State the four network design decisions — number, location, capacity, allocation — and the transportation decision that binds them; apply them to an operation with no incumbent network; and read a capacitated location model with a service -time constraint, including what its infeasibility reports.</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Ch. 4, Learning Objectives 4.1–4.4, and the capacitated plant location model of §4.5. Builds on Ch. 2 (responsiveness) and Ch. 3 (facilities, transportation). Forward links: Ch. 13 (cross-docking, milk runs), Ch. 19 (resilience).</p>
+<p><strong>AI use.</strong> Permitted without restriction for this note. Graded work states its own rule.</p>
+<p><strong>Expected time on task.</strong> 20–25 minutes. Companion reading: <code>SHIELD-Illinois-network-design-reading.md</code>.</p>
+</blockquote>
+<p><em>This lecture note was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="the-case-in-one-paragraph">1. The case in one paragraph</h2>
+<p>In 2021 the University of Illinois System undertook to deliver its covidSHIELD saliva test to schools, universities, and employers across Illinois. No network existed: no designated laboratories, no couriers under contract, no warehouse, no assignment of schools to laboratories, and no demand history. By October 2022 the program reports serving more than 1,700 sites, and it performed more than seven million assays before closing in June 2023.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Every node and every arc in that network was chosen deliberately, recently, and under time pressure. The design reasoning is therefore recoverable in a way that it is not for a retail network assembled over forty years.</p>
+<h2 id="two-networks-over-one-geography">2. Two networks over one geography</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Specimen network</th>
+<th>Supply network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>Converging, many-to-few</td>
+<td>Diverging, one-to-many</td>
+</tr>
+<tr>
+<td>Origins → destinations</td>
+<td>~1,700 sites → ~12 labs</td>
+<td>1 warehouse → ~1,700 sites</td>
+</tr>
+<tr>
+<td>Cargo</td>
+<td>Perishable, unique, unsubstitutable</td>
+<td>Storable, fungible, months of shelf life</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Impossible</td>
+<td>Possible anywhere</td>
+</tr>
+<tr>
+<td>Binding constraint</td>
+<td>Time</td>
+<td>Cost</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first analytical move is to see these as two networks. The second is to see that they are one design problem, because the same vehicles traverse the same roads between the same points in opposite directions on the same days.</p>
+<h2 id="the-four-decisions-in-this-setting">3. The four decisions, in this setting</h2>
+<p><strong>Number of facilities.</strong> Determined by the service promise, not by cost. A result is useful only if it arrives before the tested person returns to a classroom. That deadline, less assay and handling time, bounds road time, and that bound sets how far apart laboratories may be.</p>
+<p><strong>Location.</strong> The candidate set was not the state of Illinois. A diagnostic laboratory must be CLIA- or CAP-certified, which is a property of an organization rather than a building and cannot be created in weeks. Feasible locations were the institutions that already held certification and would host — hospitals, universities, a tissue bank. The seven laboratories operating in August 2021 were sited at Itasca, Decatur, Normal, Maywood, Springfield, Rockford, and North Chicago.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> In this case the candidate set was the binding constraint on the entire design.</p>
+<p><strong>Capacity.</strong> Lumpy, instrument-determined, and expensive whether used or not. Adding a shift and opening a laboratory both add throughput, but only the second also shortens transport time. When response time binds, they are not substitutes. In the short run capacity was bought through host partnerships rather than built, which is what made an eighteen-month network possible.</p>
+<p><strong>Allocation.</strong> Not proximity. If the nearest laboratory is full, the marginal specimen travels further by definition. The deadline is a constraint; among feasible assignments, cost decides. And the assignment was not static — the program’s operating records document daily re-routing of consolidated shipments from the Depot to laboratories against that day’s actual volume and laboratory availability. Design produced the option set; operations chose within it each morning.</p>
+<h2 id="the-intermediate-echelon">4. The intermediate echelon</h2>
+<p>No courier collects from 1,700 sites and delivers to twelve laboratories in one day.</p>
+<p><strong>The Depot</strong>, a Chicagoland hub, consolidates and cross-docks specimens from the dense northeast of the state into a small number of full, direct, long-haul runs. Nothing is stored there. <strong>Funnel sites</strong> perform the same aggregation for regions too far from the Depot or a central-Illinois laboratory for a single vehicle to reach within the window. The reported network comprised roughly forty vehicles covering about 80,000 square miles.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>The funnel site is the structural insight of the case. When a location model reports that a remote region cannot be served within the promise, there are exactly three responses: open a facility nearer it, relax the promise for it, or insert an intermediate node that changes the transport structure. SHIELD chose the third, and the third is the one a single-echelon model cannot see.</p>
+<h2 id="who-drives">5. Who drives</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Cost structure</th>
+<th>What it buys</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contracted courier</td>
+<td>Variable, scales with volume</td>
+<td>No asset commitment</td>
+<td>Reliability is purchased, not controlled</td>
+</tr>
+<tr>
+<td>Depot-operated vehicle</td>
+<td>Largely fixed</td>
+<td>Routing, sequencing, priority</td>
+<td>Economic only where volume is dense</td>
+</tr>
+<tr>
+<td>Site-operated vehicle</td>
+<td>Free to the program</td>
+<td>Capacity at no cost</td>
+<td>Heterogeneous arrival times; compliance not enforceable</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third is structurally identical to retail customer pickup, with the same virtues and the same exposure. The program offered it on the outbound side as well: sites could collect supplies from the Depot rather than receive delivery.</p>
+<h2 id="the-outbound-network-in-chopras-taxonomy">6. The outbound network in Chopra’s taxonomy</h2>
+<p>A central warehouse fulfilling site orders, with delivery or customer pickup, is distributor storage in both of Table 4-1’s variants. The design questions are the standard ones. Centralizing kit inventory pools demand across 1,700 sites and cuts safety stock; positioning forward at the Depot and funnel sites cuts response time. Kits are cheap, compact, non-perishable and undifferentiated, and a kit stockout shuts a site down for a day. The inventory is cheap and the stockout is not, which settles the question in the direction of holding more than the theoretical minimum and holding some of it close.</p>
+<h2 id="the-model-and-what-it-shows">7. The model, and what it shows</h2>
+<p>Capacitated laboratory location with allocation and a road-time window. Full statement, data, and script in the companion reading and in <code>shield_network.py</code>.</p>
+<p><span class="math display">\[\min \sum_i f_i y_i + \sum_i \sum_j (c_{ij}+a_i) d_j x_{ij}\]</span></p>
+<p><span class="math display">\[\text{s.t.}\quad \sum_i x_{ij}=1\ \forall j; \qquad \sum_j d_j x_{ij}\le K_i y_i\ \forall i;
+\qquad x_{ij}\le y_i; \qquad x_{ij}=0 \text{ if } t_{ij}&gt;T\]</span></p>
+<p>Everything the case contributes sits in the last constraint and in the composition of the candidate set. Run on a nine-region, six-candidate instance at 45,000 specimens per day (figures illustrative, not SHIELD data):</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span> (h)</th>
+<th>Labs open</th>
+<th style="text-align: right;">$ per assay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">6.0–4.5</td>
+<td>1</td>
+<td style="text-align: right;">7.462</td>
+</tr>
+<tr>
+<td style="text-align: right;">4.0</td>
+<td>2</td>
+<td style="text-align: right;">7.524</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5–3.0</td>
+<td>3</td>
+<td style="text-align: right;">7.635</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.5–2.0</td>
+<td>5</td>
+<td style="text-align: right;">7.818</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.75</td>
+<td>6</td>
+<td style="text-align: right;">7.964</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.5</td>
+<td><em>infeasible</em></td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three readings. First, cost minimization alone centralizes everything into the largest, cheapest laboratory; every additional facility is bought by the promise, not by freight. Second, the whole responsiveness range costs 6.7 percent on unit cost — small in percentage, roughly $22,600 per day in absolute terms, and the choice between those two framings is the strategic-fit argument of Ch. 2, not an output of the model. Third, infeasibility below 1.75 hours is a statement about the candidate set and the absence of an intermediate echelon, not a failure of the solver.</p>
+<p>Forcing single sourcing at <span class="math inline">\(T = 4\)</span> costs 0.13 percent and yields a network a courier schedule can actually execute. That is a bargain, and it is the kind of trade a model reports but does not make.</p>
+<h2 id="board-plan">8. Board plan</h2>
+<ol type="1">
+<li>Draw Illinois. Mark 1,700 site dots and 12 lab squares. Ask which way the arrows point.</li>
+<li>Erase and redraw with one warehouse and 1,700 dots. Ask which way the arrows point now.</li>
+<li>Overlay. Ask what is standing next to the specimens at 10 a.m.</li>
+<li>Introduce the deadline. Ask what it constrains — and get to “how many labs” rather than “how fast the van drives.”</li>
+<li>Put up the <span class="math inline">\(T\)</span> table. Let the room explain the monotonicity before it is explained to them.</li>
+<li>Ask what happens at <span class="math inline">\(T = 1.5\)</span>. Take all three answers; name the third one funnel site.</li>
+</ol>
+<h2 id="sources-and-status">9. Sources and status</h2>
+<p>All costs, capacities, volumes, and distances in §7 are constructed for teaching and are not SHIELD Illinois data. Numerical results are reproducible from <code>shield_network.py</code>.</p>
+<p><em>Draft 1, September 14, 2026.</em></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>University of Illinois System, “SHIELD.” https://www.uillinois.edu/shield (accessed September 14, 2026).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>“Shield Illinois,” Wikipedia (accessed September 14, 2026) — the Depot, funnel sites, forty vehicles, 80,000 square miles, twelve laboratories, 7.2 million assays. Secondary source; figures not independently verified.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>“SHIELD Illinois Establishes 7th COVID-Test Laboratory at Rosalind Franklin University Innovation and Research Park,” PR Newswire, August 3, 2021.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>“Shield Illinois,” Wikipedia (accessed September 14, 2026) — the Depot, funnel sites, forty vehicles, 80,000 square miles, twelve laboratories, 7.2 million assays. Secondary source; figures not independently verified.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Week 12: Product availability; transportation – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../../index.html">Home</a></li><li><a href="../../weeks.html" aria-current="page">Weeks</a></li><li><a href="../../homework.html">Homework</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../../weeks.html">← Weeks</a><span class="dl"><a class="pill" href="ch13-transportation-lecture-note.pdf" download>PDF</a> <a class="pill" href="ch13-transportation-lecture-note.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="transportation-in-a-supply-chain">Transportation in a Supply Chain</h1>
+<p><em>ISYE 466/566 · Lecture note · Chopra (8th ed.) Ch. 13, LO 13.1–13.7</em></p>
+<p><strong>Central idea.</strong> Freight cost alone is the wrong objective. Cheaper modes move larger, slower, less frequent loads, which raises cycle, safety, and in-transit inventory. Transportation is chosen jointly with inventory and facilities to minimize total cost at a required response time.</p>
+<p><em>This lecture note was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<h2 id="modes-lo-13.113.2">1. Modes (LO 13.1–13.2)</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Strength</th>
+<th>Weakness</th>
+<th>Fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package, air</td>
+<td>Fast, reliable</td>
+<td>Highest unit cost</td>
+<td>Small, high-value, urgent</td>
+</tr>
+<tr>
+<td>Truck (TL, LTL)</td>
+<td>Flexible</td>
+<td>TL needs full loads; LTL slower via hubs</td>
+<td>Regional, mid-size lots</td>
+</tr>
+<tr>
+<td>Rail, water</td>
+<td>Lowest cost for bulk</td>
+<td>Slow, variable</td>
+<td>Low value-to-weight, large lots</td>
+</tr>
+<tr>
+<td>Intermodal</td>
+<td>One container across modes</td>
+<td>Handoff information</td>
+<td>Global trade</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table 13-3 ranks modes in opposite orders on freight cost and on inventory. Public infrastructure priced at average cost is overused, hence congestion pricing.</p>
+<h2 id="network-design-lo-13.3">2. Network design (LO 13.3)</h2>
+<p>Design choices: direct or via an intermediate site; storage or cross-dock there; one or several stops per route (Table 13-2). Direct shipping suits destinations that fill a truck; consolidation suits small ones. In Example 13-1 stores already fill trucks, so milk runs halve store inventory but raise total cost from $972,800 to $985,600.</p>
+<h2 id="tradeoffs-lo-13.5">3. Tradeoffs (LO 13.5)</h2>
+<ul>
+<li><strong>Mode vs. inventory (Ex. 13-3).</strong> The lowest freight bill ($67,500) is not the lowest total cost; 500-motor truck lots are ($152,820, against $186,900 for rail).</li>
+<li><strong>Inventory aggregation (Ex. 13-4).</strong> Centralizing 24 territories cuts inventory cost from $54,395 to $8,473 while transport rises from $530 to $14,464. Aggregation pays when value-to-weight and uncertainty are high (Table 13-7).</li>
+<li><strong>Responsiveness (Ex. 13-5).</strong> Two-, three-, and four-day response cost $4,164.46, $3,464.46, and $3,264.46: temporal aggregation saves at a diminishing rate.</li>
+</ul>
+<h2 id="last-mile-and-tailoring-lo-13.4-13.613.7">4. Last mile and tailoring (LO 13.4, 13.6–13.7)</h2>
+<p>Cost per delivery equals daily vehicle cost divided by deliveries per day. With Example 13-2 parameters, one order per route costs $35.75 against a $10 price; three orders per route give $13.90, and a depot 10 minutes away gives $11.92 (computed). Density and proximity drive last-mile economics. Tailoring matches the network to customer density and to product value and demand (Tables 13-10, 13-11). Machine learning supports routing and arrival-time prediction.</p>
+<h2 id="current-examples">5. Current examples</h2>
+<ul>
+<li><strong>Red Sea.</strong> Since late 2023, Asia–Europe services have rerouted around the Cape of Good Hope, adding about 10 days to two weeks; the 2026 return to Suez has been partial and reversible. Longer, less certain lead time raises in-transit and safety inventory.</li>
+<li><strong>Amazon regionalization (2023).</strong> Regional networks shortened transport distances, and per-unit cost to serve fell for the first time since 2018.</li>
+<li><strong>U.S. de minimis ends (2025).</strong> Duty on parcels of $800 or less shifts sellers from individual air parcels to bulk ocean shipments into U.S. warehouses.</li>
+</ul>
+<p><strong>Further study.</strong> Vehicle routing; LTL and parcel hub network design; Michaels Hardware case (Ch. 13).</p>
+<p><em>Sources:</em> Chopra 8e Ch. 13 slides and <code>Chapter13-examples.xlsx</code>; Amazon 2023 shareholder letter; Drewry, Seatrade Maritime, Gulf News (2025–26); Retail Dive, GEODIS (2025).</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

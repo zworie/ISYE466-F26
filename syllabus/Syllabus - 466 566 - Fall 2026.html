@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Syllabus – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="Syllabus - 466 566 - Fall 2026.html" aria-current="page">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../index.html">← Home</a><span class="dl"><a class="pill" href="Syllabus - 466 566 - Fall 2026.pdf" download>PDF</a> <a class="pill" href="Syllabus - 466 566 - Fall 2026.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="isye-466566-analysis-and-design-of-supply-chain-systems">ISYE 466/566: Analysis and Design of Supply Chain Systems</h1>
+<p><strong>Syllabus · Fall 2026 · Public edition</strong></p>
+<p><em>This syllabus is archived as distributed in Fall 2026, except that teaching assistant details have been removed. This syllabus was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<p><strong>Term</strong>: Fall 2026</p>
+<p><strong>Credit hours</strong>: 3</p>
+<p><strong>Classroom</strong>: Engineering Building 358 and Logistics Lab (EB 251)</p>
+<p><strong>Days and times</strong>: Monday/Wednesday, 12:30 pm – 1:45 pm</p>
+<p><strong>Format</strong>: In person</p>
+<p><strong>Instructor</strong>:</p>
+<ul>
+<li><p>Name: Dr. Ziteng Wang</p></li>
+<li><p>Office: EB 240</p></li>
+<li><p>Email: <a href="mailto:zwang3@niu.edu" class="email">zwang3@niu.edu</a></p></li>
+<li><p>Phone: (815) 753-9971</p></li>
+<li><p>Office hours: Wednesday 2:00 pm – 3:00 pm, or by appointment</p></li>
+</ul>
+<p><strong>Course description</strong>: (from the NIU catalog) Analysis of material and information flows in complex production-distribution networks. Provide the knowledge and the tools necessary to develop, implement, and sustain strategies for designing supply chains, with a focus on the use of analytical modeling techniques to understand and manage supply chains. Topics include planning demand and supply, inventory management, transportation, network design and facilities decisions, and coordination in a supply chain.</p>
+<p><strong>Fall 2026 course description</strong>: This course develops the analytical toolkit for designing and operating supply chains: strategic fit and supply chain drivers, network design and facility location, demand forecasting, aggregate planning, cycle and safety inventory, product availability, transportation, and coordination. Each topic is taught as a modeling problem — what decision is being made, what data it requires, and what the model can and cannot tell you. To build these models, the course integrates generative AI tools alongside Excel with Solver and Python in Google Colab.</p>
+<p><strong>Prerequisites</strong>:</p>
+<ul>
+<li><p>(Catalog requirement) ISYE 440 or consent of department (for ISYE 466); ISYE 540 or consent of department (for ISYE 566)</p></li>
+<li><p>(Highly necessary) Spreadsheet skills (Microsoft Excel or equivalent)</p></li>
+<li><p>(Highly necessary) Basic generative AI skills (AI-assisted coding, prompt writing, etc.)</p></li>
+<li><p>(Recommended) Basic computer coding skills — no prior Python experience is assumed</p></li>
+<li><p>(Recommended) Probability and statistics</p></li>
+</ul>
+<p><strong>Textbook</strong>:</p>
+<ul>
+<li><a href="https://www.pearson.com/en-us/subject-catalog/p/supply-chain-management-strategy-planning-and-operation/P200000012829/9780135350294">Supply Chain Management: Strategy, Planning, and Operation</a>, 8th Edition, Sunil Chopra, Pearson Education, 2026.</li>
+</ul>
+<blockquote>
+<p>Note: The 8th edition renumbers several chapters relative to the 7th. All chapter references in this syllabus and in course materials follow the <strong>8th</strong> edition.</p>
+</blockquote>
+<p><strong>Software</strong>:</p>
+<ul>
+<li><p><strong>Microsoft Excel with the Solver add-in.</strong> Available to all NIU students. This is the textbook’s native environment and the format of most in-class examples.</p></li>
+<li><p><strong>Python in Google Colab.</strong> No installation required; runs in a browser with a Google account. Used for larger models, data handling, and optimization.</p></li>
+<li><p><strong>Generative AI tools</strong> (ChatGPT, Gemini, Claude, or equivalent). See the AI policy below.</p></li>
+</ul>
+<p><strong>Course objective</strong>: To provide students with the ability to analyze complex production-distribution networks, to teach the use of mathematical models to solve the strategic, tactical, and operational decision problems associated with supply chains, and to develop the skill of building and verifying those models with modern computational and AI tools.</p>
+<p><strong>Learning outcomes</strong>: Upon completion of this course, a student should be able to do the following:</p>
+<ul>
+<li><p>Describe the structure, strategy, drivers, and metrics of a supply chain.</p></li>
+<li><p>Understand and use quantitative models for supply chain network design.</p></li>
+<li><p>Understand and use quantitative models for demand and supply planning.</p></li>
+<li><p>Understand and use quantitative models for inventory management.</p></li>
+<li><p>Understand and use quantitative models for transportation decisions.</p></li>
+<li><p>Build supply chain models in Excel and Python with the assistance of AI tools.</p></li>
+</ul>
+<p><strong>Relation to undergraduate program outcomes.</strong> This course contributes to the following outcomes of the undergraduate program:</p>
+<ol type="1">
+<li><p>An ability to identify, formulate, and solve complex Industrial and Systems Engineering problems by applying principles of engineering, science, and mathematics.</p></li>
+<li><p>An ability to apply engineering design to produce solutions that meet specified needs with consideration of public health, safety, and welfare, as well as global, cultural, social, environmental, and economic factors.</p></li>
+<li><p>An ability to communicate effectively with a range of audiences.</p></li>
+<li><p>An ability to recognize ethical and professional responsibilities in engineering situations and make informed judgements, which must consider the impact of engineering solutions in global, economic, environmental, and societal contexts.</p></li>
+<li><p>An ability to function effectively on a team whose members together provide leadership, create a collaborative and inclusive environment, establish goals, plan tasks and meet objectives.</p></li>
+<li><p>An ability to acquire and apply new knowledge as needed, using appropriate learning strategies.</p></li>
+</ol>
+<p><strong>Relation to graduate program outcomes.</strong> This course contributes to the following outcomes of the graduate program:</p>
+<ol type="A">
+<li><p>An ability to define and formulate Industrial and Systems Engineering problems.</p></li>
+<li><p>An ability to apply math and scientific tools to define, design, predict, improve, and optimize system performance.</p></li>
+<li><p>An ability to independently learn advanced topics in Industrial and Systems Engineering.</p></li>
+<li><p>An ability to conduct research or a project professionally and ethically.</p></li>
+<li><p>An ability to effectively communicate ideas/concepts and research findings through technical reports and professional presentations.</p></li>
+</ol>
+<p><strong>Assignments and Grading</strong>:</p>
+<ul>
+<li><p><strong>Homework: 25%</strong></p>
+<ul>
+<li><p>Homework must be completed individually.</p></li>
+<li><p>No late homework will be accepted.</p></li>
+</ul></li>
+<li><p><strong>Midterm exam: 25%</strong></p>
+<ul>
+<li><p>Time: Wednesday, October 14, in class (12:30 pm – 1:45 pm).</p></li>
+<li><p>Location: EB 251.</p></li>
+</ul></li>
+<li><p><strong>Final exam: 25%</strong></p>
+<ul>
+<li><p>Time: Monday, December 7, 12:00 pm – 1:50 pm (university exam schedule).</p></li>
+<li><p>Location: EB 251.</p></li>
+</ul></li>
+<li><p><strong>Project: 25%</strong></p>
+<ul>
+<li><p>Students may complete the project individually or in teams of two.</p></li>
+<li><p>A list of case studies will be provided. Students may choose a case study from the list or use one found elsewhere, which must be approved by the instructor.</p></li>
+<li><p>Project sign-up and proposal due: Friday, October 30, 11:59 pm.</p></li>
+<li><p>Project presentation: Wednesday, December 2, in class.</p></li>
+<li><p>Project report due: Friday, December 11, 11:59 pm.</p></li>
+</ul></li>
+<li><p><strong>Bonus: 0 – 4 points</strong></p>
+<ul>
+<li><p>The bonus assignment is optional.</p></li>
+<li><p>The bonus assignment is a 15-minute in-class presentation. The topic is the supply chain strategy, planning, and operation of a well-known company (such as Apple, IKEA, or Zara). Present your findings to the class.</p></li>
+<li><p>The bonus assignment can be done individually or by a group of two students.</p></li>
+<li><p>Students should sign up with the instructor and get approval for the topic to be presented.</p></li>
+<li><p>There will be no more than one presentation in each class. Once all available spots are signed up, no more presentations will be accepted.</p></li>
+</ul></li>
+<li><p>Each student will receive a letter grade based on their cumulative percentage score according to the following scale:</p>
+<ul>
+<li><p>A 94 – 100</p></li>
+<li><p>A- 88 – 93.99</p></li>
+<li><p>B+ 82 – 87.99</p></li>
+<li><p>B 76 – 81.99</p></li>
+<li><p>B- 70 – 75.99</p></li>
+<li><p>C+ 64 – 69.99</p></li>
+<li><p>C 58 – 63.99</p></li>
+<li><p>C- 52 – 57.99</p></li>
+<li><p>D 46 – 51.99</p></li>
+<li><p>F 0 – 45.99</p></li>
+</ul></li>
+<li><p><strong>Exam policies:</strong></p>
+<ul>
+<li><p>Students must complete the exams individually. Receiving help from others or giving help to others is strictly prohibited. No late work will be accepted.</p></li>
+<li><p>Students must contact the instructor ahead of time if unable to take an exam within its specified time frame, except for medical or other emergencies, after which proper documentation will be required.</p></li>
+<li><p>No make-up exams will be allowed without the instructor’s approval.</p></li>
+<li><p>Specific instructions for each exam — including what materials and tools are permitted — will be announced in advance of the exam.</p></li>
+</ul></li>
+</ul>
+<p><strong>Tentative course schedule</strong>: All chapter numbers refer to Chopra, 8th edition.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Week</th>
+<th>Date(s)</th>
+<th>Monday</th>
+<th>Wednesday</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>08/24, 08/26</td>
+<td>Course overview. Tools and AI workflow for this course.</td>
+<td>Introduction to supply chain.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>08/31, 09/02</td>
+<td>Review of optimization modeling</td>
+<td>Understand the supply chain</td>
+</tr>
+<tr>
+<td>3</td>
+<td>09/07, 09/09</td>
+<td><strong>No class. Labor Day.</strong></td>
+<td>Review of linear programming solver and computation</td>
+</tr>
+<tr>
+<td>4</td>
+<td>09/14, 09/16</td>
+<td>Strategic fit</td>
+<td>Supply chain drivers and metrics</td>
+</tr>
+<tr>
+<td>5</td>
+<td>09/21, 09/23</td>
+<td>Distribution network</td>
+<td>Distribution network</td>
+</tr>
+<tr>
+<td>6</td>
+<td>09/28, 09/30</td>
+<td>Network design</td>
+<td>Network design</td>
+</tr>
+<tr>
+<td>7</td>
+<td>10/05, 10/07</td>
+<td>Network design</td>
+<td>Midterm exam review</td>
+</tr>
+<tr>
+<td>8</td>
+<td>10/12, 10/14</td>
+<td>Demand forecasting</td>
+<td><strong>Midterm exam. In class.</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>10/19, 10/21</td>
+<td>Demand forecasting</td>
+<td>Aggregate planning. <strong>Project sign-up and proposal due 10/23.</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>10/26, 10/28</td>
+<td>Aggregate planning</td>
+<td>Inventory</td>
+</tr>
+<tr>
+<td>11</td>
+<td>11/02, 11/04</td>
+<td>Inventory</td>
+<td>Inventory</td>
+</tr>
+<tr>
+<td>12</td>
+<td>11/09, 11/11</td>
+<td>Inventory</td>
+<td>Transportation</td>
+</tr>
+<tr>
+<td>13</td>
+<td>11/16, 11/18</td>
+<td>Transportation</td>
+<td>Advanced topics</td>
+</tr>
+<tr>
+<td>14</td>
+<td>11/23, 11/25</td>
+<td>Final exam review</td>
+<td><strong>No class. Thanksgiving break.</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>11/30, 12/02</td>
+<td>Advanced topics</td>
+<td><strong>Project presentations.</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td>12/07 – 12/11</td>
+<td><strong>Final exam: Monday, December 7, 12:00 pm – 1:50 pm, EB 211.</strong></td>
+<td><strong>Project report due Friday, December 11, 11:59 pm.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Policy on artificial intelligence and generative tools</strong>:</p>
+<ul>
+<li><p><strong>Encouraged and integrated use.</strong> In this course, students are permitted and encouraged to use Artificial Intelligence (AI) tools, including generative AI (e.g., ChatGPT, Gemini, Claude), AI coding assistants, and other automated systems. Learning to leverage AI effectively is an emerging and essential skill; therefore, you are expected to experiment with these tools to identify their benefits and limitations.</p></li>
+<li><p><strong>Student responsibility for content.</strong> While AI is a powerful tool for augmenting human decision-making and brainstorming, it is not a replacement for your own critical thinking. You are fully responsible for any work you submit, including AI-generated content. You must verify all information to ensure it does not contain “hallucinations,” factual errors, biased information, or unethical content. You are required to thoroughly read and certify the accuracy and suitability of every submission.</p></li>
+<li><p><strong>Disclosure of usage.</strong> To maintain academic transparency, you must disclose if you used AI in your work. Every assignment that utilizes AI must include a clear explanation of how the tool was used in your process (e.g., for brainstorming, drafting, debugging code, or refining style) and which specific platforms were employed. Failure to acknowledge the use of these tools may be considered a violation of academic honesty policies.</p></li>
+<li><p><strong>Scientific defense of work.</strong> You must be prepared to explain and scientifically defend all aspects of your work product, including content originally generated by an AI. Because AI often lacks critical thinking and can produce inaccurate outputs, you must be able to argue a rationale for why the AI-generated portions of your assignment are appropriate, accurate, and scientifically sound.</p></li>
+<li><p><strong>Documentation and chat history requirements.</strong> For any work involving chat-based AI tools (such as ChatGPT, Gemini, Claude, or Grok), you must provide a sharable link to the complete chat and prompt history. This documentation must:</p>
+<ul>
+<li><p>Be referred to directly within your assignment.</p></li>
+<li><p>Include the entire exchange and the specific input parameters/prompts used to guide the tool.</p></li>
+<li><p>Remain accessible for the duration of the entire semester for instructor review.</p></li>
+</ul></li>
+</ul>
+<p><strong>Academic integrity statement</strong>: Good academic work must be based on honesty. The attempt of any student to present as his or her own work that which he or she has not produced is regarded by the faculty and administration as a serious offense. Students are considered to have cheated if they copy the work of another during an examination or turn in a paper or an assignment written, in whole or in part, by someone else. Students are guilty of plagiarism, intentional or not, if they copy material from books, magazines, or other sources without identifying and acknowledging those sources or if they paraphrase ideas from such sources without acknowledging them. Students guilty of, or assisting others in, either cheating or plagiarism on an assignment, quiz, or examination may receive a grade of F for the course involved and may be suspended or dismissed from the university.</p>
+<p><strong>Americans with disabilities and non-discrimination statement</strong>: If you need an accommodation for this class, please contact the Disability Resource Center as soon as possible. The DRC coordinates accommodations for students with disabilities. It is located in the Campus Life Building, Suite 180, and can be reached at 815-753-1303 or drc@niu.edu.</p>
+<p>Also, please contact me privately as soon as possible so we can discuss your accommodations. Please note that you will not be required to disclose your disability, only your accommodations. The sooner you let me know your needs, the sooner I can assist you in achieving your learning goals in this course.</p>
+<p><strong>Active-duty military and veterans statement</strong>: If you are a veteran, on active duty, in the reserves, or a spouse or dependent, and an aspect of your present or prior service makes it difficult for you to fulfill the requirements of the course, keep me informed about your situation and I will work with you. For service members, should you receive military orders during the semester or know of classes that will be missed due to service commitments, please speak with your instructor as soon as possible to request accommodations. The Office of Military and Veteran Services serve as a central resource for our unique and diverse population of students at Northern Illinois University. By developing student-centered programming and providing excellent customer service, we strive to enhance the learning environment and develop a culture of inclusion for all military students. The Military and Veteran Services department can be reached at (815) 753-0691, mss@niu.edu, or Military and Veteran Services - NIU - Northern Illinois University.</p>
+<p><strong>Syllabus change policy statement</strong>: This syllabus is a guide and every attempt is made to provide an accurate overview of the course and its requirements. However, certain circumstances may make it necessary for me to modify the syllabus during the semester for your benefit, and the changes may depend, in part, on course progress and our needs. I will announce any change to the syllabus as early as possible so that you can adjust your schedule. The department/school will also be notified of any change.</p>
+<p><strong>Mental health and well-being statement</strong>: I understand that college students may experience a range of academic, social, and personal stressors, which can be overwhelming. You are not alone. Well-being at NIU offers resources, programs, and services. If you or someone you know need assistance with comprehensive or crisis mental health support, Counseling and Consultation Services (CCS) at 815-753-1206 is ready to help 24 hours a day, 7 days a week. Additionally, the National Suicide Prevention Lifeline can be reached at 988.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

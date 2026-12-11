@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Homework 1: A supply chain perspective from your own experience (discussion forum) – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html" aria-current="page">Homework</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../homework.html">← Homework</a><span class="dl"><a class="pill" href="2026 Fall ISYE 466 566 Homework 1.pdf" download>PDF</a> <a class="pill" href="2026 Fall ISYE 466 566 Homework 1.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="isye-466566-analysis-and-design-of-supply-chain-systems">ISYE 466/566: Analysis and Design of Supply Chain Systems</h1>
+<p><strong>Homework 1 · Due date: Thursday, 9/2/2026, 11:59 pm</strong></p>
+<p><em>This assignment was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<p>Post your answer to the following question in the course discussion forum.</p>
+<ol type="1">
+<li>Share an example of your experience in which there can be a supply chain perspective. Such examples can be a story in your life, a company you worked for, a brand you like, a news article that left you some thoughts, a video you watched, etc. The supply chain perspective can be how you understand the experience through the lens of the supply chain, why the supply chain of a certain company is designed in their way, what is good or bad about the supply chain decisions, etc.</li>
+</ol>
+<p>Instructions and requirements for posting in the discussion forum:</p>
+<ul>
+<li>Start a new post under “Homework 1 Posts” in the course discussion forum.
+<ul>
+<li>There is no word limit. But you do not need to write a long essay.</li>
+<li>There is no minimum requirement for words. But please explain and support your points. Informative discussion will help everyone learn.</li>
+<li>Proofread your answer before posting. Minimize spelling and grammatical errors.</li>
+<li>This course’s AI policy applies. Be sure to disclose your AI usage, if any.</li>
+</ul></li>
+<li>Reply to at least 1 post by another student.
+<ul>
+<li>Be kind. Be appropriate. Be constructive and supportive.</li>
+<li>Feel free to use memes, gifs, videos, or anything fun as long as they are not inappropriate.</li>
+</ul></li>
+<li>Feel free to reply to anyone and participate in any discussion.</li>
+</ul>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

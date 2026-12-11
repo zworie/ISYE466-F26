@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The refrigerator as an inventory system – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="ch10-fridge-discussion-handout.pdf" download>PDF</a> <a class="pill" href="ch10-fridge-discussion-handout.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="the-refrigerator-as-an-inventory-system">The Refrigerator as an Inventory System</h1>
+<p><em>ISYE 466/566 · Analysis and Design of Supply Chain Systems · Discussion handout · S20</em></p>
+<blockquote>
+<p><strong>Learning objective.</strong> Identify the costs that determine how much to buy and how often, using a household refrigerator as the system, and compute the resulting purchase quantity with the cycle inventory models of Chopra Ch. 10.</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Ch. 10, Learning Objectives 10.1–10.4.</p>
+<p><strong>AI use.</strong> Not needed for the discussion. Permitted for the case study.</p>
+</blockquote>
+<p><em>This handout was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="the-system">The system</h2>
+<p>A refrigerator in a student apartment holds milk, eggs, bread, produce, leftovers, condiments, and drinks. It is restocked by trips to a grocery store or by orders placed through a delivery app. Between restocks, the contents are used up at a fairly steady rate. Each restocking decision answers two questions: how much to buy, and how often.</p>
+<h2 id="discussion">Discussion</h2>
+<ol type="1">
+<li><strong>Costs.</strong> What does one grocery trip or delivery order cost, in money and in time? What does keeping food in the refrigerator cost? Which of these costs rise with the amount bought per trip, and which do not?</li>
+<li><strong>Limits.</strong> Refrigerator space and shelf life both cap how much can be bought at once. For which items does each cap bind?</li>
+<li><strong>One trip, many items.</strong> Which items are bought on every trip, and which only every few trips? Why? What changes if two roommates combine their shopping?</li>
+<li><strong>Price.</strong> A gallon of milk costs less per ounce than a half gallon, and yogurt is buy one get one free this week. When is buying more worth it, and what happens to waste?</li>
+<li><strong>Changing plans.</strong> The household leaves for a long weekend. Which household adjusts more easily: one that keeps the refrigerator full, or one that restocks small amounts often?</li>
+</ol>
+<h2 id="case-study-how-much-milk-to-buy">Case study: how much milk to buy</h2>
+<p>All values are hypothetical, chosen for illustration.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Milk use, D</td>
+<td>2 gallons per week (104 gallons per year)</td>
+</tr>
+<tr>
+<td>Cost of one trip, S (time and gas)</td>
+<td>$12.50</td>
+</tr>
+<tr>
+<td>Holding cost, H (waste risk and space)</td>
+<td>$0.50 per gallon per week ($26 per gallon per year)</td>
+</tr>
+<tr>
+<td>Shelf life after purchase</td>
+<td>1.5 weeks</td>
+</tr>
+<tr>
+<td>Refrigerator space available for milk</td>
+<td>4 gallons</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>$4.00 per gallon</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>(a) Milk alone, no limits.</strong> Find the economic order quantity, the number of trips per year, the average amount of milk in the refrigerator, and the annual cost of trips plus holding. Then find the annual cost if 8 gallons are bought per trip instead. What does the comparison show about the shape of the cost curve?</p>
+<p><strong>(b) Apply the limits.</strong> What is the largest amount of milk that can be bought per trip without waste and within the available space? Find the trips per year and the annual cost at that amount, and compare them with part (a).</p>
+<p><strong>(c) Share the trip.</strong> Each trip actually restocks 10 items, each with the same use and holding cost as milk, and the trip cost is shared equally among them. Recompute the economic order quantity for milk. Does the shelf-life limit still bind? Find the annual cost for milk and compare it with part (b).</p>
+<p><strong>(d) A bulk price.</strong> The store offers $3.60 per gallon on purchases of 6 gallons or more. Under the conditions of part (c), is the offer worth taking? Compare the cost per gallon actually consumed.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

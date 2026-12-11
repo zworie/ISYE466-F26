@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Week 4: Strategic fit and drivers – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../../index.html">Home</a></li><li><a href="../../weeks.html" aria-current="page">Weeks</a></li><li><a href="../../homework.html">Homework</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../../weeks.html">← Weeks</a><span class="dl"><a class="pill" href="indexing-convention-capacitated-plant-location.pdf" download>PDF</a> <a class="pill" href="indexing-convention-capacitated-plant-location.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="indexing-in-the-capacitated-plant-location-model">Indexing in the Capacitated Plant Location Model</h1>
+<p><strong>Learning objective.</strong> State the capacitated plant location model with an unambiguous index set, and read the textbook formulation, the author’s spreadsheet, and the course AMPL notebook as three encodings of one model.<br />
+<strong>Chopra 8e.</strong> Chapter 4 (Network Design in the Supply Chain), SunOil example, Figures 4-1 to 4-5.<br />
+<strong>AI use.</strong> Unrestricted; this note carries no assessed work.</p>
+<p><em>This lecture note was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<h2 id="the-ambiguity">1. The ambiguity</h2>
+<p>The textbook defines the model size as the number of potential plant <em>locations/capacity</em> — that is, the subscript <span class="math inline">\(i\)</span> is intended to enumerate location–capacity combinations, of which SunOil has ten (five regions, each small or large). The same subscript then appears in <span class="math inline">\(c_{ij}\)</span> and <span class="math inline">\(x_{ij}\)</span>, where the entity that matters is the supply <em>region</em>: the cost of producing in North America and shipping to Europe does not depend on whether the North American plant was built small or large. One subscript is therefore carrying two distinct meanings, and the reader is left to infer which is intended at each occurrence.</p>
+<h2 id="three-encodings-of-the-same-model">2. Three encodings of the same model</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Binary variable indexed by</th>
+<th>Shipment variable indexed by</th>
+<th>Capacity constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Textbook, read literally</td>
+<td>plant = (region, size), <span class="math inline">\(n = 10\)</span></td>
+<td>the same index, implying ten supply rows</td>
+<td>one per plant: <span class="math inline">\(\sum_j x_{ij} \le K_i y_i\)</span></td>
+</tr>
+<tr>
+<td>Author’s spreadsheet</td>
+<td>(region, size), cells <code>G14:H18</code></td>
+<td>region only, <code>B14:F18</code>, a 5×5 block</td>
+<td>one per region, combining both sizes: <code>B22 = G14*H4 + H14*J4 - SUM(B14:F14)</code></td>
+</tr>
+<tr>
+<td>Course notebook (<code>..._S7_Lab_AMPL_...</code>)</td>
+<td><span class="math inline">\((i,\ell)\)</span></td>
+<td><span class="math inline">\((i,j)\)</span></td>
+<td>one per region: <span class="math inline">\(\sum_j x_{ij} \le \sum_\ell K_{i\ell}\, y_{i\ell}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The literal textbook reading is not what any implementation does. It would require the shipment variable to carry the size subscript as well, producing ten supply rows whose cost coefficients are duplicated in pairs — additional variables that cannot change the optimal cost. The spreadsheet avoids this, but silently: nothing in cell <code>B22</code> announces that it is summing capacity across two plant sizes in one region. The notebook makes the same resolution explicit by introducing a third index.</p>
+<h2 id="the-convention-adopted-in-this-course">3. The convention adopted in this course</h2>
+<p><span class="math display">\[i \in I \ \text{supply regions} \qquad j \in J \ \text{demand markets} \qquad \ell \in L \ \text{plant sizes available within a region}\]</span></p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(D_j\)</span></td>
+<td>annual demand of market <span class="math inline">\(j\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(c_{ij}\)</span></td>
+<td>production plus transportation cost per unit shipped from region <span class="math inline">\(i\)</span> to market <span class="math inline">\(j\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(K_{i\ell}\)</span></td>
+<td>capacity of a size-<span class="math inline">\(\ell\)</span> plant in region <span class="math inline">\(i\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(f_{i\ell}\)</span></td>
+<td>annualized fixed cost of a size-<span class="math inline">\(\ell\)</span> plant in region <span class="math inline">\(i\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(y_{i\ell} \in \{0,1\}\)</span></td>
+<td>1 if a size-<span class="math inline">\(\ell\)</span> plant is built in region <span class="math inline">\(i\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(x_{ij} \ge 0\)</span></td>
+<td>quantity shipped from region <span class="math inline">\(i\)</span> to market <span class="math inline">\(j\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math display">\[\min \ \sum_{i}\sum_{\ell} f_{i\ell}\,y_{i\ell} \ + \ \sum_{i}\sum_{j} c_{ij}\,x_{ij}\]</span></p>
+<p><span class="math display">\[\sum_{i} x_{ij} = D_j \quad \forall j \qquad\qquad \sum_{j} x_{ij} \le \sum_{\ell} K_{i\ell}\,y_{i\ell} \quad \forall i \qquad\qquad \sum_{\ell} y_{i\ell} \le 1 \quad \forall i\]</span></p>
+<p>The decisive line is the capacity constraint. Its right-hand side is the <strong>total capacity of region <span class="math inline">\(i\)</span></strong>, obtained by summing over the sizes built there; it is a variable expression that collapses to zero when the region holds no plant. This is exactly the quantity the spreadsheet computes in <code>B22:B26</code>, and it is why the region, not the plant, is the correct index for the shipment variables.</p>
+<h2 id="reading-the-spreadsheet-against-the-formulation">4. Reading the spreadsheet against the formulation</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model object</th>
+<th>Spreadsheet range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(c_{ij}\)</span></td>
+<td><code>B4:F8</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(f_{i,\text{small}}\)</span>, <span class="math inline">\(f_{i,\text{large}}\)</span></td>
+<td><code>G4:G8</code>, <code>I4:I8</code> (the latter computed as <span class="math inline">\(1.5 \times\)</span> the former)</td>
+</tr>
+<tr>
+<td><span class="math inline">\(K_{i,\text{small}}\)</span>, <span class="math inline">\(K_{i,\text{large}}\)</span></td>
+<td><code>H4:H8</code>, <code>J4:J8</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(D_j\)</span></td>
+<td><code>B9:F9</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(x_{ij}\)</span></td>
+<td><code>B14:F18</code></td>
+</tr>
+<tr>
+<td><span class="math inline">\(y_{i,\text{small}}\)</span>, <span class="math inline">\(y_{i,\text{large}}\)</span></td>
+<td><code>G14:G18</code>, <code>H14:H18</code></td>
+</tr>
+<tr>
+<td>capacity constraint</td>
+<td><code>B22:B26</code> <span class="math inline">\(\ge 0\)</span></td>
+</tr>
+<tr>
+<td>demand constraint</td>
+<td><code>B28:F28</code> <span class="math inline">\(= 0\)</span></td>
+</tr>
+<tr>
+<td>objective</td>
+<td><code>B31</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-second-discrepancy-the-one-plant-per-region-constraint">5. A second discrepancy: the one-plant-per-region constraint</h2>
+<p>Column <code>I</code> of the spreadsheet, labelled <em>Total Plants</em>, computes <span class="math inline">\(y_{i,\text{small}} + y_{i,\text{large}}\)</span>, but no Solver constraint references it. The declared Solver constraints are only: adjustable cells <span class="math inline">\(\ge 0\)</span>; <code>B22:B26</code> <span class="math inline">\(\ge 0\)</span>; <code>B28:F28</code> <span class="math inline">\(= 0\)</span>; and <code>G14:H18</code> binary. The spreadsheet therefore permits a region to hold both a small and a large plant, for a regional capacity of 30 million units, whereas the stated problem allows at most one plant per region.</p>
+<p>For the SunOil data the omission is harmless. Solving both versions returns the same optimum — $23,751 thousand, with large plants in South America, Asia and Africa — so <span class="math inline">\(\sum_\ell y_{i\ell} \le 1\)</span> is redundant here. It is not redundant in general: it becomes binding when the fixed costs are such that two co-located plants are cheaper than the alternatives, which the assumed <span class="math inline">\(1.5\times\)</span> cost ratio for double capacity rules out in this data set. The constraint belongs in the formulation because it is part of the stated problem, and the course notebook enforces it.</p>
+<h2 id="summary">6. Summary</h2>
+<p>When reading Chopra’s chapter 4 formulation, interpret <span class="math inline">\(y_i\)</span> as <span class="math inline">\(y_{i\ell}\)</span> and <span class="math inline">\(K_i\)</span> as <span class="math inline">\(K_{i\ell}\)</span>, and read <span class="math inline">\(c_{ij}\)</span> and <span class="math inline">\(x_{ij}\)</span> as indexed by supply region. In coursework, use the three-index convention of §3: <span class="math inline">\(i\)</span> for supply regions, <span class="math inline">\(j\)</span> for demand markets, and <span class="math inline">\(\ell\)</span> for plant sizes within a region.</p>
+<hr />
+<h2 id="sources-and-references">Sources and References</h2>
+<p><strong>Origin.</strong> Written for this course by the instructor, with the assistance of Claude (Anthropic). No passage is copied from a textbook.</p>
+<p><strong>Textbook.</strong> Chopra, S. <em>Supply Chain Management: Strategy, Planning, and Operation</em>, 8th ed. Pearson Education, 2026. Ch. 4 (Network Design in the Supply Chain): the capacitated plant location model and the SunOil example, Figures 4-1 to 4-5, and the publisher’s companion spreadsheet for those figures. The note discusses the textbook formulation and spreadsheet; it does not reproduce them.</p>
+<p><strong>Generated by the instructor.</strong> The diagnosis of the double-duty subscript, the three-index convention, and the check that the one-plant-per-region constraint is redundant for the SunOil data.</p>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>

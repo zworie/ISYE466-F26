@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SHIELD Illinois – ISYE 466/566</title>
+<meta name="description" content="Analysis and Design of Supply Chain Systems">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">466</span><span class="brand-text"><b>ISYE 466/566</b><small>Analysis and Design of Supply Chain Systems</small></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+      <ul id="site-menu" class="site-menu" popover="auto"><li><a href="../index.html">Home</a></li><li><a href="../weeks.html">Weeks</a></li><li><a href="../homework.html">Homework</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../project/ISYE 466 566 project requirements.html">Project</a></li><li><a href="../syllabus/Syllabus - 466 566 - Fall 2026.html">Syllabus</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<div class="docbar"><a class="back" href="../resources.html">← Resources</a><span class="dl"><a class="pill" href="SHIELD-Illinois-network-design-reading.pdf" download>PDF</a> <a class="pill" href="SHIELD-Illinois-network-design-reading.md" download>Markdown</a></span></div>
+<article class="prose">
+<h1 id="designing-a-supply-chain-network-from-nothing-shield-illinois">Designing a Supply Chain Network From Nothing: SHIELD Illinois</h1>
+<p><em>ISYE 466/566 · Analysis and Design of Supply Chain Systems · Reading</em></p>
+<blockquote>
+<p><strong>Learning objective.</strong> Decompose an unfamiliar operation into the four network design decisions — number of facilities, location, capacity, and market allocation — plus the transportation decision that binds them; recognize when two networks running in opposite directions over the same geography are one design problem; and formulate and interpret a capacitated facility location model with a service-time restriction.</p>
+<p><strong>Maps to Chopra (8th ed.).</strong> Ch. 4 (network design in the supply chain), principally Learning Objectives 4.1–4.4 and the capacitated plant location model of §4.5. Draws on Ch. 2 (implied demand uncertainty, responsiveness) and Ch. 3 (facilities and transportation as drivers). Forward links: Ch. 13 (transportation, consolidation, milk runs), Ch. 19 (resilience).</p>
+<p><strong>AI use.</strong> Permitted without restriction for this reading. Graded work states its own rule.</p>
+<p><strong>Expected time on task.</strong> 50–60 minutes, including the numerical example.</p>
+</blockquote>
+<p><em>This reading was prepared with the assistance of Claude (Anthropic). The instructor is responsible for all content and any errors.</em></p>
+<hr />
+<h2 id="why-this-case">1. Why this case</h2>
+<p>Most network design cases are studies of revision. A firm has twenty distribution centers and asks whether it should have fourteen; the existing network supplies the starting point, the cost baseline, and most of the parameters. The interesting structural questions have already been answered, decades earlier, by people who left no record of their reasoning.</p>
+<p>SHIELD Illinois is the rarer case in which nothing existed. In the spring of 2021 the University of Illinois System undertook to make its saliva-based covidSHIELD assay available to K-12 schools, colleges and universities, and employers throughout the state. There was no network. There were no facilities designated for the purpose, no couriers under contract, no warehouse, no allocation of schools to laboratories, and no history from which to forecast volume. Within roughly eighteen months the program was serving more than 1,700 sites and, by its own count, had performed over seven million assays. Every element of the network that carried those specimens was chosen by someone, under time pressure, from a blank sheet.</p>
+<p>That is what makes the case useful. The design decisions are visible because they were made recently and deliberately, and because the operation is unfamiliar enough that no student can substitute intuition about retail for analysis.</p>
+<h2 id="what-the-program-was">2. What the program was</h2>
+<p>The publicly documented facts are these. SHIELD Illinois was the University of Illinois System’s initiative to distribute the covidSHIELD saliva test statewide, and it reports having assisted more than 1,700 schools, colleges and universities.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> By August 2021 it operated seven laboratories, hosted inside existing institutions: Gift of Hope Organ and Tissue Donor Network in Itasca, HSHS St. Mary’s in Decatur, Illinois State University in Normal, Loyola Medical Center in Maywood, the SIU School of Medicine with Memorial Medical Center in Springfield, the UIC Health Sciences Campus in Rockford, and the Rosalind Franklin University Innovation and Research Park in North Chicago. The service commitment was results within 24 hours of a specimen reaching a laboratory, and the program had by then administered more than 500,000 tests.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>The consolidated public account of the logistics network describes twelve CLIA- or CAP-certified laboratories at peak, a Chicagoland central distribution hub referred to as <strong>the Depot</strong>, a set of <strong>funnel sites</strong> serving as drop points for collection sites far from either the Depot or a central-Illinois laboratory, a fleet of roughly forty vehicles, and a courier network covering about 80,000 square miles. The same account reports 853 school districts and approximately 1.9 million students within scope as of October 2022, and more than 7.2 million assays performed before the final test on June 30, 2023.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Figures in the preceding paragraph come from a single secondary source and have not been independently verified. Treat them as the order of magnitude of the problem rather than as audited quantities. The numerical example in §7 is separately constructed and explicitly illustrative.</p>
+<h2 id="two-networks-pointing-in-opposite-directions">3. Two networks, pointing in opposite directions</h2>
+<p>The operation contains two distinct flow networks over the same geography, and the first analytical move is to see them separately before seeing that they are coupled.</p>
+<p><strong>The specimen network converges.</strong> Saliva specimens originate at roughly 1,700 collection sites — individual schools, campuses, workplaces, public sites — and must arrive at one of a dozen laboratories. Many origins, few destinations. Flow is many-to-few, volume consolidates as it moves, and the product is perishable, unique, and cannot be substituted: a specimen that is lost or spoiled cannot be replaced from stock, because the person it came from has gone home.</p>
+<p><strong>The supply network diverges.</strong> Collection kits, tubes, barcode labels, racks, and transport containers originate at a central warehouse and must reach the same 1,700 sites. One origin, many destinations. Flow is one-to-many, volume disperses as it moves, and the product is an ordinary storable good with a shelf life measured in months.</p>
+<p>The networks are mirror images in structure and opposites in nearly every attribute that matters to design. The specimen network is time-critical and its cargo is irreplaceable; the supply network is not time-critical and its cargo is fungible. The specimen network cannot hold inventory at all; the supply network can hold inventory anywhere. This is worth stating precisely, because students frequently assume that a fast network and a cheap network are two settings of one dial. Here they are two networks, and the program ran both.</p>
+<h2 id="the-specimen-network-five-decisions">4. The specimen network: five decisions</h2>
+<h3 id="how-many-laboratories-and-where">4.1 How many laboratories, and where</h3>
+<p>The number of facilities is not primarily a cost question in this network. It is a consequence of the service commitment. A result is useful to a school only if it arrives before the person tested returns to a classroom, which in practice means the specimen must be collected in the morning, reach a laboratory the same day, be assayed overnight, and be reported by the following morning. That deadline, minus assay time, minus handling, leaves a bounded number of hours for road transport, and that bound — not distance, and not freight cost — determines how far apart the laboratories may be.</p>
+<p>Chopra’s standard result, that the number of facilities rises sharply as required response time falls, appears here in a stark form. Section 7 derives it numerically for this case.</p>
+<p>Location was additionally constrained in a way that textbook models do not represent. A laboratory performing diagnostic testing must be CLIA- or CAP-certified, which is a property of an organization and its staff, not of a building. Standing up a certified laboratory from scratch takes months the program did not have. The feasible set of locations was therefore not the state of Illinois but the much smaller set of institutions that already held certification, had physical space, and were willing to host — hospitals, universities, and a tissue bank. The candidate set in a location model is rarely a modeling convenience; here it was the binding constraint on the whole design.</p>
+<h3 id="how-much-capacity-and-of-what-kind">4.2 How much capacity, and of what kind</h3>
+<p>Laboratory capacity is lumpy. Throughput is set by the number of extraction and PCR instruments and by staffed shifts, so capacity arrives in discrete blocks rather than continuously, and a block is expensive whether or not it is used. Adding a second shift at an existing laboratory and opening a new laboratory are both capacity decisions, but they differ in what else they buy: the second shift adds throughput at the existing location only; the new laboratory adds throughput <em>and</em> shortens transport time for the sites nearest it. When response time binds, the two are not substitutes.</p>
+<p>Capacity was also, in the short run, a sourcing decision rather than a construction decision. The program bought throughput by partnering with institutions that already had it. That converts a multi-year capital decision into a contracting decision and is the principal reason the network could exist at all within a single school year.</p>
+<h3 id="which-sites-are-served-by-which-laboratory">4.3 Which sites are served by which laboratory</h3>
+<p>Allocation is the decision students most often overlook, because once facilities are placed the assignment appears to follow automatically from proximity. It does not, for three reasons.</p>
+<p>First, capacity. If the nearest laboratory is full, the marginal specimen travels further by definition. The allocation that minimizes total cost will routinely send some volume past a closer facility, and in the example of §7 a substantial share of suburban Cook County volume is assigned to Champaign for exactly this reason.</p>
+<p>Second, the deadline is a constraint, not an objective. Any assignment that meets the time window is admissible; among admissible assignments, cost decides. Proximity matters only through feasibility and through the modest per-specimen transport cost.</p>
+<p>Third, allocation here is not a one-time design output. The program’s operating records document daily <strong>re-routing</strong> of consolidated shipments from the Depot to laboratories. The static assignment is a plan; the daily decision is a reassignment of that day’s actual volume against that day’s actual laboratory availability, instrument uptime, and staffing. Network design produced the option set; operations chose within it each morning.</p>
+<h3 id="the-role-of-the-depot-and-the-funnel-sites">4.4 The role of the Depot and the funnel sites</h3>
+<p>A courier cannot collect from 1,700 sites and deliver to a dozen laboratories in a single day of driving. The network therefore contains an intermediate echelon.</p>
+<p>The <strong>Depot</strong> is a consolidation and cross-dock point in the Chicago area, where specimens collected across the dense northeastern part of the state are aggregated, sorted, and dispatched onward to laboratories. Nothing is stored there. Its function is to convert many small, low-value, geographically scattered pickups into a small number of full, direct, long-haul runs — precisely the economics Chopra develops for cross-docking in Ch. 13.</p>
+<p><strong>Funnel sites</strong> perform the same aggregation for regions too far from the Depot or from a central-Illinois laboratory to be reached by a single vehicle within the window. A collection site in a thinly populated county delivers to a nearby funnel site; the funnel site’s consolidated volume justifies one long run to a laboratory. The funnel site is, in optimization terms, a way of making an otherwise infeasible assignment feasible without building a laboratory.</p>
+<p>That observation is worth holding onto. When a location model returns <em>infeasible</em> for a remote region, there are exactly three responses: open a facility nearer that region, relax the service promise for that region, or insert an intermediate node that changes the transport structure. SHIELD used the third.</p>
+<h3 id="who-drives">4.5 Who drives</h3>
+<p>Three transportation modes coexisted in this network, and the choice among them is a genuine design decision rather than a procurement detail.</p>
+<p>A <strong>contracted courier</strong> offers variable cost with no asset commitment and scales up and down with volume, but its schedule serves many customers and its reliability on a hard deadline is bought rather than controlled.</p>
+<p>A <strong>program-operated vehicle</strong> dispatched from the Depot gives direct control of routing, sequencing, and priority, and allows a single vehicle to serve several sites in one multi-stop run. It requires owning and staffing a fleet — the reported forty vehicles — and its cost is largely fixed, so it is economic only on routes with dense, stable volume.</p>
+<p>A <strong>school- or site-operated vehicle</strong>, in which the collection site itself drives specimens to a funnel site or the Depot, costs the program nothing and is therefore always tempting. It shifts the cost onto a party that did not choose it and whose compliance the program cannot enforce, and it makes arrival times heterogeneous in a system whose entire value depends on arrival time. It is the same structural move as retail customer pickup, with the same virtues and the same exposure.</p>
+<p>Real networks mix all three by geography and volume, and the mix follows from density: owned vehicles where routes are dense, couriers where they are thin, site-operated movement where the site is close to a funnel point and the volume is small.</p>
+<h2 id="the-supply-network-a-distribution-problem-in-chopras-standard-form">5. The supply network: a distribution problem in Chopra’s standard form</h2>
+<p>The outbound network is more familiar, and mapping it onto Chopra’s Ch. 4 taxonomy is a useful exercise precisely because it is familiar.</p>
+<p>A central warehouse holds collection kits and consumables and fulfills orders placed by testing sites. Two fulfillment modes were offered: <strong>delivery</strong>, in which the program moves the order to the site, and <strong>customer pickup</strong>, in which a site’s own vehicle collects from the Depot. These correspond to distributor storage with delivery, and to distributor storage with customer pickup, in Table 4-1’s vocabulary.</p>
+<p>The design questions are the standard ones and can be answered with the standard framework. Should inventory be centralized in one warehouse or positioned forward at the Depot and the funnel sites? Centralizing pools demand across 1,700 sites and reduces the safety stock required for a given availability, at the cost of longer replenishment lead times. Positioning forward does the reverse. Because collection kits are inexpensive, compact, non-perishable, and undifferentiated, and because a stockout of kits shuts down testing at a site for a day, the economics favor holding more than the theoretical minimum and holding some of it close to the customer. The inventory is cheap; the stockout is not.</p>
+<p>The pickup option deserves separate attention. It appears to be free capacity, and for the program it nearly is. But every site that picks up is a site whose arrival time the program does not control and whose vehicle is not carrying anything on the return leg. Which raises the question the rest of the case has been building toward.</p>
+<h2 id="the-two-networks-are-one-design">6. The two networks are one design</h2>
+<p>The vehicles that carry supplies outward and the vehicles that carry specimens inward traverse the same roads between the same pairs of points, in opposite directions, on the same days. A vehicle that delivers kits to a cluster of schools in the morning is, at the moment it finishes, an empty vehicle standing next to the specimens it could carry back.</p>
+<p>Designing the two networks jointly turns each outbound delivery into a backhaul opportunity and each inbound collection run into a delivery opportunity. The combined route is a milk run with two commodities. The prize is substantial: empty running is the single largest avoidable cost in most road networks.</p>
+<p>The obstacles are equally real, and they are what makes this a design question rather than an obvious improvement. The two flows have different time signatures — supplies can move any day, specimens must move within hours of collection — so a joint route is constrained by the tighter of the two. The two flows have different volumes, and a vehicle sized for kits may not be the vehicle sized for specimen racks. Specimens are a regulated biological material with handling requirements that consumables do not share. And the two networks were, in many organizations, run by different people with different budgets, which is a coordination problem of the kind Ch. 9 treats and no routing model solves.</p>
+<p>The point to carry out of this section: whether the two networks are designed together is itself a design decision, and it is made — sometimes by default — before any routing is done.</p>
+<h2 id="a-model-for-the-specimen-network">7. A model for the specimen network</h2>
+<h3 id="formulation">7.1 Formulation</h3>
+<p>The decision is which laboratories to operate and how to allocate each region’s specimen volume among them, subject to laboratory capacity and to a maximum allowable road time from collection region to laboratory.</p>
+<p><strong>Sets.</strong> <span class="math inline">\(I\)</span>, candidate laboratory sites, indexed <span class="math inline">\(i\)</span>. <span class="math inline">\(J\)</span>, collection regions, indexed <span class="math inline">\(j\)</span>.</p>
+<p><strong>Parameters.</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(f_i\)</span></td>
+<td>fixed cost of operating laboratory <span class="math inline">\(i\)</span></td>
+<td>$ per day</td>
+</tr>
+<tr>
+<td><span class="math inline">\(K_i\)</span></td>
+<td>capacity of laboratory <span class="math inline">\(i\)</span></td>
+<td>assays per day</td>
+</tr>
+<tr>
+<td><span class="math inline">\(a_i\)</span></td>
+<td>variable assay cost at laboratory <span class="math inline">\(i\)</span></td>
+<td>$ per specimen</td>
+</tr>
+<tr>
+<td><span class="math inline">\(d_j\)</span></td>
+<td>specimen volume originating in region <span class="math inline">\(j\)</span></td>
+<td>specimens per day</td>
+</tr>
+<tr>
+<td><span class="math inline">\(c_{ij}\)</span></td>
+<td>transport cost, region <span class="math inline">\(j\)</span> to laboratory <span class="math inline">\(i\)</span></td>
+<td>$ per specimen</td>
+</tr>
+<tr>
+<td><span class="math inline">\(t_{ij}\)</span></td>
+<td>road time, region <span class="math inline">\(j\)</span> to laboratory <span class="math inline">\(i\)</span></td>
+<td>hours</td>
+</tr>
+<tr>
+<td><span class="math inline">\(T\)</span></td>
+<td>maximum allowable road time</td>
+<td>hours</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision variables.</strong> <span class="math inline">\(y_i \in \{0,1\}\)</span> equals 1 if laboratory <span class="math inline">\(i\)</span> operates. <span class="math inline">\(x_{ij} \in [0,1]\)</span> is the fraction of region <span class="math inline">\(j\)</span>’s volume assigned to laboratory <span class="math inline">\(i\)</span>.</p>
+<p><strong>Model.</strong></p>
+<p><span class="math display">\[\min \; \sum_{i \in I} f_i y_i \;+\; \sum_{i \in I}\sum_{j \in J} (c_{ij} + a_i)\, d_j\, x_{ij}\]</span></p>
+<p>subject to</p>
+<p><span class="math display">\[\sum_{i \in I} x_{ij} = 1 \qquad \forall j \in J \tag{1}\]</span> <span class="math display">\[\sum_{j \in J} d_j x_{ij} \;\le\; K_i y_i \qquad \forall i \in I \tag{2}\]</span> <span class="math display">\[x_{ij} \le y_i \qquad \forall i \in I,\ j \in J \tag{3}\]</span> <span class="math display">\[x_{ij} = 0 \quad \text{whenever } t_{ij} &gt; T \tag{4}\]</span> <span class="math display">\[x_{ij} \ge 0,\qquad y_i \in \{0,1\}\]</span></p>
+<p>Constraint (1) requires every specimen to be assigned somewhere. Constraint (2) enforces capacity and simultaneously forbids assignment to a closed laboratory. Constraint (3) is redundant given (2) but tightens the linear relaxation and is worth including. Constraint (4) is the service promise, and it is the only part of the model that is specific to this case: it converts a soft preference for proximity into a hard feasibility restriction.</p>
+<p>This is Chopra’s capacitated plant location model with one addition. Everything the case contributes is in constraint (4) and in the composition of the candidate set <span class="math inline">\(I\)</span>.</p>
+<p>Two variants are worth running. Replacing <span class="math inline">\(x_{ij} \in [0,1]\)</span> with <span class="math inline">\(x_{ij} \in \{0,1\}\)</span> forces <strong>single sourcing</strong> — each region is served by exactly one laboratory — which is operationally simpler, easier for a courier schedule to execute, and weakly more expensive. Adding an intermediate echelon of funnel sites, with flow conservation at each, produces the two-stage model that represents the real network; the single-stage version above is the right place to start.</p>
+<h3 id="a-small-instance">7.2 A small instance</h3>
+<p>The instance below uses the real host cities of SHIELD laboratories and approximate road distances between Illinois city pairs. <strong>All volumes, capacities, and costs are constructed for teaching and are not SHIELD figures.</strong> One candidate, Carbondale, was never a SHIELD laboratory and is included as a hypothetical southern-Illinois option.</p>
+<p>Statewide volume is set at 45,000 specimens per day across nine collection regions. Transport cost is derived rather than assumed: a van costing $1.20 per mile carrying 200 specimens per run gives $0.006 per specimen-mile. Road time assumes an average of 45 mph for a multi-stop run.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate laboratory</th>
+<th style="text-align: right;">Capacity/day</th>
+<th style="text-align: right;">Fixed $/day</th>
+<th style="text-align: right;">Assay $</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Urbana-Champaign (CMI)</td>
+<td style="text-align: right;">45,000</td>
+<td style="text-align: right;">9,000</td>
+<td style="text-align: right;">6.50</td>
+</tr>
+<tr>
+<td>Maywood (MAY)</td>
+<td style="text-align: right;">18,000</td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">7.00</td>
+</tr>
+<tr>
+<td>North Chicago (NCH)</td>
+<td style="text-align: right;">12,000</td>
+<td style="text-align: right;">6,500</td>
+<td style="text-align: right;">7.00</td>
+</tr>
+<tr>
+<td>Springfield (SPI)</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">5,500</td>
+<td style="text-align: right;">7.25</td>
+</tr>
+<tr>
+<td>Rockford (RFD)</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">7.50</td>
+</tr>
+<tr>
+<td>Carbondale (CBD, hypothetical)</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">4,800</td>
+<td style="text-align: right;">7.50</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Collection region</th>
+<th style="text-align: right;">Volume/day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 Chicago city</td>
+<td style="text-align: right;">12,000</td>
+</tr>
+<tr>
+<td>R2 West and south suburban Cook</td>
+<td style="text-align: right;">8,000</td>
+</tr>
+<tr>
+<td>R3 Lake County</td>
+<td style="text-align: right;">4,000</td>
+</tr>
+<tr>
+<td>R4 Fox Valley</td>
+<td style="text-align: right;">5,000</td>
+</tr>
+<tr>
+<td>R5 Rockford region</td>
+<td style="text-align: right;">3,000</td>
+</tr>
+<tr>
+<td>R6 Peoria–Bloomington</td>
+<td style="text-align: right;">4,000</td>
+</tr>
+<tr>
+<td>R7 Champaign–Danville</td>
+<td style="text-align: right;">3,500</td>
+</tr>
+<tr>
+<td>R8 Springfield–Decatur</td>
+<td style="text-align: right;">3,000</td>
+</tr>
+<tr>
+<td>R9 Southern Illinois</td>
+<td style="text-align: right;">2,500</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full distance matrix and the solver script are in <code>shield_network.py</code>, which reproduces every number below.</p>
+<h3 id="what-the-model-returns">7.3 What the model returns</h3>
+<p>At <span class="math inline">\(T = 4\)</span> hours the optimum operates two laboratories, Champaign and Maywood, at a total of $338,602 per day, or $7.524 per assay. Maywood runs at capacity; Champaign absorbs everything else, including all of southern Illinois and a portion of Chicago city volume. The allocation is not the proximity allocation, and it is not close to it.</p>
+<p>Varying the service promise produces the structural result:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(T\)</span> (hours)</th>
+<th>Laboratories operating</th>
+<th style="text-align: right;">Total $/day</th>
+<th style="text-align: right;">$ per assay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">6.0</td>
+<td>CMI</td>
+<td style="text-align: right;">335,790</td>
+<td style="text-align: right;">7.462</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.0</td>
+<td>CMI</td>
+<td style="text-align: right;">335,790</td>
+<td style="text-align: right;">7.462</td>
+</tr>
+<tr>
+<td style="text-align: right;">4.5</td>
+<td>CMI</td>
+<td style="text-align: right;">335,790</td>
+<td style="text-align: right;">7.462</td>
+</tr>
+<tr>
+<td style="text-align: right;">4.0</td>
+<td>CMI, MAY</td>
+<td style="text-align: right;">338,602</td>
+<td style="text-align: right;">7.524</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5</td>
+<td>CMI, MAY, CBD</td>
+<td style="text-align: right;">343,577</td>
+<td style="text-align: right;">7.635</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.0</td>
+<td>CMI, MAY, CBD</td>
+<td style="text-align: right;">343,667</td>
+<td style="text-align: right;">7.637</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.5</td>
+<td>CMI, MAY, NCH, RFD, CBD</td>
+<td style="text-align: right;">351,809</td>
+<td style="text-align: right;">7.818</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.0</td>
+<td>CMI, MAY, NCH, RFD, CBD</td>
+<td style="text-align: right;">351,809</td>
+<td style="text-align: right;">7.818</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.75</td>
+<td>CMI, MAY, NCH, SPI, RFD, CBD</td>
+<td style="text-align: right;">358,389</td>
+<td style="text-align: right;">7.964</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.5</td>
+<td><em>infeasible</em></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four observations deserve emphasis.</p>
+<p><strong>The count of facilities is driven by the deadline, not by cost.</strong> Left alone, cost minimization centralizes everything into the largest and cheapest laboratory. Each tightening of <span class="math inline">\(T\)</span> forces another facility open, and total cost rises monotonically. This is Chopra’s response-time curve, derived rather than asserted, and it is the reason a diagnostic network looks nothing like a consumer-goods network despite having similar freight economics.</p>
+<p><strong>The cost of responsiveness is small in percentage terms and large in absolute terms.</strong> Moving from a 6-hour promise to a 1.75-hour promise raises cost per assay by 6.7 percent. On 45,000 specimens a day that is roughly $22,600 per day. Whether that is worth paying is not a question the model answers; it is the strategic-fit question of Ch. 2.</p>
+<p><strong>Infeasibility is information.</strong> Below 1.75 hours no assignment satisfies the window, because at least one region has no candidate laboratory within reach at any cost. The model is not failing; it is reporting that the promise cannot be kept with this candidate set and this transport structure. The three available responses are the ones listed in §4.4, and the one SHIELD actually chose — funnel sites — is invisible to this model because the model has no intermediate echelon. A model’s infeasibility is frequently a statement about the model.</p>
+<p><strong>Single sourcing costs little here.</strong> Forcing each region to one laboratory at <span class="math inline">\(T = 4\)</span> raises cost from $338,602 to $339,050, about 0.13 percent, and changes which laboratories open. That is the price of an operationally simpler network, and it is small enough that the simpler network is almost certainly the better one. The fractional solution also contains an artifact worth noticing: at <span class="math inline">\(T=4\)</span> the model splits Chicago city volume 92/8 between Maywood and Champaign, purely to fill capacity. No courier schedule would be written that way.</p>
+<h2 id="what-the-model-does-not-see">8. What the model does not see</h2>
+<p>The model prices a structure. It does not represent the daily re-routing that actually allocated volume, the variability of arrival times, the risk that one laboratory’s instruments go down, the fixed cost of <em>negotiating</em> with a host institution, the political constraint that every region of a state be seen to be served, or the possibility that demand triples in three weeks because a variant arrived. It also treats demand as known, when in this program demand was set by policy — by testing mandates, consent models, and school district decisions — and was neither forecastable from history nor under the program’s control.</p>
+<p>Every one of those omissions is a legitimate extension, and several become tractable later in the course. None of them changes the structural conclusion of §7.3.</p>
+<h2 id="questions">9. Questions</h2>
+<ol type="1">
+<li>The specimen network converges and the supply network diverges. For each of Chopra’s six drivers, state which network is more constrained by that driver and why.</li>
+<li>A school offers to drive its own specimens to a funnel site. Identify the cost that moves, the cost that is created, and the risk that is transferred. Under what conditions should the program accept?</li>
+<li>The model in §7 assigns southern Illinois volume to Champaign, 180 miles away. Reformulate with a funnel site at Effingham and explain what changes in the constraint set.</li>
+<li>Suppose laboratory capacity could be added only in blocks of 5,000 assays per day at a fixed cost of $2,200 per day per block. Write the modified model. Is it still a linear program?</li>
+<li>The program’s service promise is stated as results within 24 hours of a specimen reaching a laboratory. A school’s promise to its parents is results before the next school day. These are different promises. Which one should constrain the network design, and what does the difference cost?</li>
+</ol>
+<hr />
+<h2 id="sources">Sources</h2>
+<p>All costs, capacities, volumes, and distances in §7 are constructed for teaching and are not SHIELD Illinois data. The model and its numerical results are reproducible from <code>shield_network.py</code>.</p>
+<p><em>Draft 1, September 14, 2026.</em></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>University of Illinois System, “SHIELD.” https://www.uillinois.edu/shield (accessed September 14, 2026).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>“SHIELD Illinois Establishes 7th COVID-Test Laboratory at Rosalind Franklin University Innovation and Research Park,” PR Newswire, August 3, 2021. https://www.prnewswire.com/news-releases/shield-illinois-establishes-7th-covid-test-laboratory-at-rosalind-franklin-university-innovation-and-research-park-301347430.html<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>“Shield Illinois,” Wikipedia. https://en.wikipedia.org/wiki/Shield_Illinois (accessed September 14, 2026). The Depot, the funnel sites, the forty-vehicle fleet, the 80,000-square-mile courier coverage, the twelve laboratories, the 853 districts and 1.9 million students, and the 7.2 million assays are reported there. This is a secondary source and the figures are not independently verified.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>NIU · Fall 2026 · Dr. Ziteng Wang</span>
+    <span><a href="https://github.com/zworie/ISYE466-F26">GitHub</a> · <a href="../LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a> · <a href="https://github.com/zworie/ISYE466-F26/blob/main/LICENSE">MIT (code)</a></span>
+  </div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const inner = header.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  const setHeight = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  new ResizeObserver(setHeight).observe(header);
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    menu.removeAttribute('popover');
+    header.classList.add('is-wide', 'no-popover');
+    return;
+  }
+  let lastWidth = 0;
+  const layout = () => {
+    const width = header.clientWidth;
+    const wide = header.classList.contains('is-wide');
+    if (!wide && width <= lastWidth) return;
+    lastWidth = width;
+    const wasOpen = menu.matches(':popover-open');
+    header.classList.add('is-measuring', 'is-wide');
+    menu.removeAttribute('popover');
+    if (inner.scrollWidth > inner.clientWidth) {
+      header.classList.remove('is-wide');
+      menu.setAttribute('popover', 'auto');
+      if (wasOpen) menu.showPopover();
+    }
+    requestAnimationFrame(() => header.classList.remove('is-measuring'));
+  };
+  const ro = new ResizeObserver(layout);
+  ro.observe(header);
+  ro.observe(menu);
+})();
+</script>
+</body>
+</html>
